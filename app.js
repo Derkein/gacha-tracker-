@@ -54,7 +54,10 @@ function artFit(img){
 // Every rebuilt game has the choice. By Month and the Monthly graph set the two figures side by
 // side (the month's total against what its banners earned), so they carry no toggle and always
 // read game-i's daily rule.
-const revSplit = data => !!data && data.banners_from==="official";
+// the Daily / Monthly-share choice: official-source games only, and only once a few banners have
+// run (GRNOTE_MIN, see grNote) -- before that the box is hidden, so the game stays on the daily rule
+const revSplit = data => !!data && data.banners_from==="official" && !data.awaiting_gamei
+  && (data.banners||[]).filter(b=>!b._synthetic && !b.pending).length >= 4;
 const revBothShown = () => state.mode==="month" || (state.mode==="graph" && state.graphUnit==="month");
 const revModeOf = data => revSplit(data) && !revBothShown() ? state.revMode : "daily";
 // rebuild from the new figures without moving the page: what's on screen stays until the new
@@ -80,10 +83,14 @@ function applyRevMode(data){
 const RECON_WARN = `<p class="bm-note bm-warn recon-warn">⚠ <b>Reconstruction.</b> game-i doesn't list this game's banners (or stopped listing them), so these banner figures are <b>rebuilt by this site</b> from game-i's daily ranks and monthly totals — an estimate of what game-i would show, not game-i's own numbers. <button class="infolink reconlink" type="button">How it's rebuilt ›</button></p>`;
 // why game-i's two numbers differ — the short version of "How these numbers work"
 const grWhy = `<span class="grwhy"><b>Why the two differ:</b> game-i's <b>monthly total</b> and its <b>banner figures</b> come from two parts of its system. Since 2021 the monthly total is built from a <b>"virtual top 1000"</b> (Apple's games and genre charts fill in places below #200), so it keeps counting a game that has left the overall chart. The banner analysis (2019) still uses the game's <b>overall top-200 rank</b>, so a banner stops growing the day its game drops below #200. The more time a game spends below #200, the bigger the gap. <button class="infolink grwhylink" type="button">More in How these numbers work ›</button></span>`;
+const GRNOTE_MIN = 4;      // keep in step with revSplit
 function grNote(show){
   const el=$("#grnote"); if(!el) return;
-  // a game game-i hasn't logged yet has nothing to compare: the chart's "New game" note says it
-  const on = show && state.data && state.data.banners_from==="official" && !state.data.awaiting_gamei;
+  // a game game-i hasn't logged yet has nothing to compare (the chart's "New game" note says it),
+  // and one with only a banner or two (a game just added) has too little for the comparison to mean
+  // anything: the box waits until GRNOTE_MIN banners have run
+  const nB = state.data ? state.data.banners.filter(b=>!b._synthetic && !b.pending).length : 0;
+  const on = show && state.data && state.data.banners_from==="official" && !state.data.awaiting_gamei && nB>=GRNOTE_MIN;
   el.hidden=!on; if(!on) return;
   const B=state.data.banners.filter(b=>!b._synthetic), mo=state.data.monthly||{};
   const daily=B.reduce((a,b)=>a+(b._revDaily??b.rev),0), month=Object.values(mo).reduce((a,v)=>a+v,0);
