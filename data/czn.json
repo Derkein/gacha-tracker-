@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://page.onstove.com/chaoszeronightmare/jp",
  "banners_from": "official",
- "updated": "2026-11-28T22:36:09Z",
+ "updated": "2026-11-29T17:54:37Z",
  "count": 20,
  "now": {
   "ios": null,
-  "android": 153,
-  "month": 194,
-  "next_add": 4603569,
+  "android": 158,
+  "month": 195,
+  "next_add": 5477024,
   "ym": "2026/11",
   "ranks": {
    "prev": [
@@ -83,7 +83,7 @@
   }
  },
  "monthly": {
-  "2026-11": 2.22,
+  "2026-11": 2.27,
   "2026-10": 2.64,
   "2026-09": 1.19,
   "2026-08": 1.76,
@@ -1106,17 +1106,18 @@
     null,
     null,
     null,
+    null,
     null
    ],
-   "rev": 2.2756,
-   "rev_month": 3.027,
+   "rev": 2.2719,
+   "rev_month": 3.0402,
    "rev_ym": {
     "2026-10": 1.5701,
-    "2026-11": 0.7055
+    "2026-11": 0.7018
    },
    "rev_month_ym": {
     "2026-10": 1.6199,
-    "2026-11": 1.4071
+    "2026-11": 1.4202
    },
    "cum": 2,
    "cumtot": 20,
@@ -1160,15 +1161,16 @@
     null,
     null,
     null,
+    null,
     null
    ],
-   "rev": 0.3232,
-   "rev_month": 0.7078,
+   "rev": 0.3215,
+   "rev_month": 0.7246,
    "rev_ym": {
-    "2026-11": 0.3232
+    "2026-11": 0.3215
    },
    "rev_month_ym": {
-    "2026-11": 0.7078
+    "2026-11": 0.7246
    },
    "cum": 13,
    "cumtot": 20,
@@ -1194,12 +1196,12 @@
    "rerun": true,
    "ongoing": true,
    "rev": 0.0,
-   "rev_month": 0.1052,
+   "rev_month": 0.1252,
    "rev_ym": {
     "2026-11": 0.0
    },
    "rev_month_ym": {
-    "2026-11": 0.1052
+    "2026-11": 0.1252
    },
    "cum": 20,
    "cumtot": 20,
