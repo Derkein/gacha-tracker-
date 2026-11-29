@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://azurpromilia.jp/news",
  "banners_from": "official",
- "updated": "2026-11-29T17:57:41Z",
+ "updated": "2026-11-29T22:15:25Z",
  "count": 1,
  "now": {
-  "ios": 120,
-  "android": 45,
+  "ios": 116,
+  "android": 38,
   "month": 458,
-  "next_add": 14281561,
+  "next_add": 14343652,
   "ym": "2026/11",
   "ranks": {
    "prev": [
