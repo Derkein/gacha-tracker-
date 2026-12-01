@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://game-i.daa.jp/?%E3%82%AC%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90/%E5%B4%A9%E5%A3%8A%EF%BC%9A%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%AC%E3%82%A4%E3%83%AB",
  "banners_from": "game-i",
- "updated": "2026-11-30T19:00:38Z",
+ "updated": "2026-12-01T05:43:46Z",
  "count": 65,
  "now": {
-  "ios": 66,
-  "android": 30,
+  "ios": 33,
+  "android": 28,
   "month": 70,
-  "next_add": 38357489,
+  "next_add": 70388811,
   "ym": "2026/12",
   "ranks": {
    "prev": [
