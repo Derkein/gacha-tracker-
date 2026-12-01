@@ -4965,6 +4965,15 @@
    "det": true,
    "name": "ブレイズベル",
    "v": 2
+  },
+  "https://d2x8kymwjom7h7.cloudfront.net/live/application_no/96001/default/1e484d87e143429897d499ffb794f5c9.jpg": {
+   "x": 51.5,
+   "y": 25.9,
+   "w": 1700,
+   "h": 2550,
+   "det": true,
+   "name": "ダリア",
+   "v": 2
   }
  },
  "lads": {

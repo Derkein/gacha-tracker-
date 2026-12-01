@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://page.onstove.com/chaoszeronightmare/jp",
  "banners_from": "official",
- "updated": "2026-12-01T14:26:14Z",
+ "updated": "2026-12-01T19:16:44Z",
  "count": 20,
  "now": {
   "ios": null,
-  "android": 136,
-  "month": 241,
-  "next_add": 8581268,
+  "android": 127,
+  "month": 228,
+  "next_add": 5792653,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -83,7 +83,7 @@
   }
  },
  "monthly": {
-  "2026-12": 0.0533,
+  "2026-12": 0.1391,
   "2026-11": 2.27,
   "2026-10": 2.64,
   "2026-09": 1.19,
@@ -1066,7 +1066,7 @@
    "en": "Rossweisse",
    "source_url": "https://page.onstove.com/chaoszeronightmare/jp/view/14592683",
    "rerun": false,
-   "ongoing": true,
+   "ongoing": false,
    "rank_series": [
     null,
     21,
@@ -1109,10 +1109,11 @@
     null,
     null,
     null,
+    null,
     null
    ],
    "rev": 2.2719,
-   "rev_month": 3.0579,
+   "rev_month": 3.1431,
    "rev_ym": {
     "2026-10": 1.5701,
     "2026-11": 0.7018,
@@ -1120,8 +1121,8 @@
    },
    "rev_month_ym": {
     "2026-10": 1.6199,
-    "2026-11": 1.4202,
-    "2026-12": 0.0178
+    "2026-11": 1.4828,
+    "2026-12": 0.0404
    },
    "cum": 2,
    "cumtot": 20,
@@ -1145,7 +1146,7 @@
    "en": "Blazebell",
    "source_url": "https://page.onstove.com/chaoszeronightmare/jp/view/14620164",
    "rerun": false,
-   "ongoing": true,
+   "ongoing": false,
    "rank_series": [
     null,
     47,
@@ -1167,17 +1168,18 @@
     null,
     null,
     null,
+    null,
     null
    ],
    "rev": 0.3215,
-   "rev_month": 0.7424,
+   "rev_month": 0.8275,
    "rev_ym": {
     "2026-11": 0.3215,
     "2026-12": 0.0
    },
    "rev_month_ym": {
-    "2026-11": 0.7246,
-    "2026-12": 0.0178
+    "2026-11": 0.7872,
+    "2026-12": 0.0404
    },
    "cum": 13,
    "cumtot": 20,
@@ -1189,37 +1191,35 @@
    "bar": "#795d76"
   },
   {
-   "name": "リタ",
-   "start": "2026-11-25",
-   "end": "2026-12-16",
+   "name": "ダリア",
+   "start": "2026-12-02",
+   "end": "2026-12-23",
    "year": 2026,
    "related": "",
-   "banner_img": "https://d2x8kymwjom7h7.cloudfront.net/live/application_no/96001/default/09c76c241fe5455db7f27adbb5c015c0.jpg",
+   "banner_img": "https://d2x8kymwjom7h7.cloudfront.net/live/application_no/96001/default/1e484d87e143429897d499ffb794f5c9.jpg",
    "agents": [
-    "Rita"
+    "Dahlia"
    ],
-   "en": "Rita",
-   "source_url": "https://page.onstove.com/chaoszeronightmare/jp/view/14625543",
-   "rerun": true,
+   "en": "Dahlia",
+   "source_url": "https://page.onstove.com/chaoszeronightmare/jp/view/14659039",
+   "rerun": false,
    "ongoing": true,
    "rev": 0.0,
-   "rev_month": 0.143,
+   "rev_month": 0.0584,
    "rev_ym": {
-    "2026-11": 0.0,
     "2026-12": 0.0
    },
    "rev_month_ym": {
-    "2026-11": 0.1252,
-    "2026-12": 0.0178
+    "2026-12": 0.0584
    },
    "cum": 20,
    "cumtot": 20,
    "yrank": 16,
    "ytot": 16,
    "icons": [
-    "icons/faces/czn/2026-11-25-938e39.webp"
+    "icons/faces/czn/2026-12-02-15fd60.webp"
    ],
-   "bar": "#d96d82"
+   "bar": "#6a6d9a"
   }
  ]
 }
