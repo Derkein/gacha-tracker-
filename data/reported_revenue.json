@@ -638,31 +638,44 @@
    "lads": 19442500
   },
   "2026-10": {
-   "wuwa": 28000000,
-   "genshin": 26000000,
-   "arknights": 20000000,
-   "lads": 17000000,
-   "fgo": 17000000,
-   "zzz": 16000000,
-   "hsr": 15000000,
-   "uma": 9000000,
-   "endfield": 8000000,
-   "czn": 7000000,
-   "nte": 5000000,
-   "bluearchive": 3000000,
-   "stellasora": 1000000,
+   "wuwa": 29847500,
+   "genshin": 27515000,
+   "arknights": 20412500,
+   "fgo": 17447500,
+   "lads": 15082000,
+   "hsr": 14502500,
+   "zzz": 14410000,
+   "endfield": 10210000,
+   "uma": 9235000,
+   "nte": 6535000,
+   "czn": 6180000,
+   "bluearchive": 2876500,
+   "stellasora": 1082500,
+   "_rough": true
+  },
+  "2026-11": {
+   "hsr": 57050000,
+   "genshin": 37982500,
+   "arknights": 34542500,
+   "fgo": 26305000,
+   "lads": 19415000,
+   "wuwa": 12452500,
+   "uma": 10582500,
+   "endfield": 9364500,
+   "zzz": 7439000,
+   "nte": 5400000,
+   "czn": 4522500,
+   "bluearchive": 3642500,
+   "azurp": 2012500,
+   "stellasora": 655000,
    "_rough": true
   }
  },
  "per_game_source": {
   "czn": "Sensor Tower via revenue.ennead.cc (GLOBAL + CN apps, summed)",
   "stellasora": "Sensor Tower via revenue.ennead.cc (JP + GLOBAL + KR + HK + CN apps, summed)",
-  "lads": "Sensor Tower via revenue.ennead.cc (JP + GLOBAL + KR + HK/TW/MO + CN apps, summed; CN = iOS only); from Sep 2026 the published report's COMBINED figure, which includes its CN Android estimate"
+  "lads": "Sensor Tower via revenue.ennead.cc (JP + GLOBAL + KR + HK/TW/MO + CN apps, summed; CN = iOS only); from Sep 2026 the published report's COMBINED figure, which includes its CN Android estimate",
+  "azurp": "Sensor Tower via revenue.ennead.cc (COMBINED: JP + KR + TW + CN; no global server yet)"
  },
- "month_notes": {
-  "2026-10": {
-   "title": "October 2026's figures from revenue.ennead.cc (r/gachagaming's Gacha Revenue Monthly Report) are rough.",
-   "text": "The report's main data source changed, so this month has no per-app breakdown or download estimates: each game is one rounded total for iOS and Android across all regions, and it can't be split by region. Read it as a general trend only, not a precise figure. The report's publishers are looking at how to continue it and expect to give an update before the end of November."
-  }
- }
+ "month_notes": {}
 }
