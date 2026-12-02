@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://game-i.daa.jp/?%E3%82%AC%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90/%E9%B3%B4%E6%BD%AE",
  "banners_from": "game-i",
- "updated": "2026-12-02T14:00:23Z",
+ "updated": "2026-12-02T19:39:38Z",
  "count": 44,
  "now": {
-  "ios": 158,
-  "android": 46,
-  "month": 159,
-  "next_add": 12710986,
+  "ios": 137,
+  "android": 40,
+  "month": 156,
+  "next_add": 12683470,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -50,7 +50,7 @@
    "cur": [
     null,
     150,
-    null,
+    158,
     null,
     null,
     null,
@@ -83,7 +83,7 @@
   }
  },
  "monthly": {
-  "2026-12": 0.3419,
+  "2026-12": 0.469,
   "2026-11": 3.69,
   "2026-10": 7.75,
   "2026-09": 3.7,
@@ -748,7 +748,7 @@
    "rev": 2.52,
    "yrank": 13,
    "ytot": 19,
-   "cum": 30,
+   "cum": 31,
    "cumtot": 44,
    "year": 2025,
    "related": "",
@@ -1244,7 +1244,7 @@
    "rev": 2.58,
    "yrank": 12,
    "ytot": 19,
-   "cum": 29,
+   "cum": 30,
    "cumtot": 44,
    "year": 2025,
    "related": "ルパ",
@@ -1608,9 +1608,9 @@
    "start": "2026-03-19",
    "end": "2026-04-09",
    "rev": 2.52,
-   "yrank": 12,
+   "yrank": 13,
    "ytot": 15,
-   "cum": 31,
+   "cum": 32,
    "cumtot": 44,
    "year": 2026,
    "related": "",
@@ -2131,16 +2131,16 @@
    "name": "リリー",
    "start": "2026-11-12",
    "end": "2026-12-03",
-   "rev": 2.5,
-   "yrank": 13,
+   "rev": 2.63,
+   "yrank": 12,
    "ytot": 15,
-   "cum": 32,
+   "cum": 29,
    "cumtot": 44,
    "year": 2026,
    "related": "",
    "banner_img": "https://i.mopix.cc/PH8ghr.jpg",
    "rerun": false,
-   "ongoing": true,
+   "ongoing": false,
    "rank_series": [
     80,
     17,
@@ -2162,7 +2162,8 @@
     null,
     null,
     null,
-    150
+    150,
+    158
    ],
    "agents": [
     "Lily"

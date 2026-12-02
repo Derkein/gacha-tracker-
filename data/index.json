@@ -5,8 +5,8 @@
    "name": "Zenless Zone Zero",
    "jp": "ゼンレスゾーンゼロ",
    "count": 42,
-   "total_oku": 231.5,
-   "updated": "2026-12-02T13:59:27Z",
+   "total_oku": 233.7,
+   "updated": "2026-12-02T19:38:50Z",
    "icon": "icons/games/zzz.png"
   },
   {
@@ -14,8 +14,8 @@
    "name": "Honkai: Star Rail",
    "jp": "崩壊：スターレイル",
    "count": 65,
-   "total_oku": 834.0,
-   "updated": "2026-12-02T13:59:56Z",
+   "total_oku": 834.5,
+   "updated": "2026-12-02T19:39:15Z",
    "icon": "icons/games/hsr.png"
   },
   {
@@ -23,8 +23,8 @@
    "name": "Wuthering Waves",
    "jp": "鳴潮",
    "count": 44,
-   "total_oku": 166.4,
-   "updated": "2026-12-02T14:00:23Z",
+   "total_oku": 166.5,
+   "updated": "2026-12-02T19:39:38Z",
    "icon": "icons/games/wuwa.png"
   },
   {
@@ -32,8 +32,8 @@
    "name": "Genshin Impact",
    "jp": "原神",
    "count": 109,
-   "total_oku": 1126.5,
-   "updated": "2026-12-02T14:00:55Z",
+   "total_oku": 1126.6,
+   "updated": "2026-12-02T19:40:05Z",
    "icon": "icons/games/genshin.png"
   },
   {
@@ -41,8 +41,8 @@
    "name": "Arknights: Endfield",
    "jp": "アークナイツ：エンドフィールド",
    "count": 17,
-   "total_oku": 48.1,
-   "updated": "2026-12-02T14:01:09Z",
+   "total_oku": 48.2,
+   "updated": "2026-12-02T19:40:16Z",
    "icon": "icons/games/endfield.png"
   },
   {
@@ -50,8 +50,8 @@
    "name": "Neverness to Everness",
    "jp": "NTE： Neverness to Everness",
    "count": 11,
-   "total_oku": 34.4,
-   "updated": "2026-12-02T14:01:20Z",
+   "total_oku": 35.0,
+   "updated": "2026-12-02T19:40:25Z",
    "icon": "icons/games/nte.png"
   },
   {
@@ -60,7 +60,7 @@
    "jp": "ステラソラ",
    "count": 24,
    "total_oku": 5.5,
-   "updated": "2026-12-02T14:03:44Z",
+   "updated": "2026-12-02T19:42:15Z",
    "icon": "icons/games/stellasora.png"
   },
   {
@@ -68,8 +68,8 @@
    "name": "Chaos Zero Nightmare",
    "jp": "カオスゼロナイトメア",
    "count": 20,
-   "total_oku": 17.7,
-   "updated": "2026-12-02T14:05:09Z",
+   "total_oku": 17.9,
+   "updated": "2026-12-02T19:43:48Z",
    "icon": "icons/games/czn.png"
   },
   {
@@ -78,7 +78,7 @@
    "jp": "恋と深空",
    "count": 83,
    "total_oku": 108.5,
-   "updated": "2026-12-02T14:08:11Z",
+   "updated": "2026-12-02T19:46:53Z",
    "icon": "icons/games/lads.png"
   },
   {
@@ -87,7 +87,7 @@
    "jp": "アズールプロミリア",
    "count": 1,
    "total_oku": 0.8,
-   "updated": "2026-12-02T14:08:21Z",
+   "updated": "2026-12-02T19:47:00Z",
    "icon": "icons/games/azurp.png"
   },
   {
@@ -95,8 +95,8 @@
    "name": "Umamusume: Pretty Derby",
    "jp": "ウマ娘 プリティーダービー",
    "count": 222,
-   "total_oku": 2821.0,
-   "updated": "2026-12-02T14:08:54Z",
+   "total_oku": 2821.3,
+   "updated": "2026-12-02T19:47:28Z",
    "icon": "icons/games/uma.png"
   }
  ]
