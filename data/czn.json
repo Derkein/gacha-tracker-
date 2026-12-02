@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://page.onstove.com/chaoszeronightmare/jp",
  "banners_from": "official",
- "updated": "2026-12-01T19:16:44Z",
+ "updated": "2026-12-02T13:09:09Z",
  "count": 20,
  "now": {
-  "ios": null,
-  "android": 127,
+  "ios": 94,
+  "android": 122,
   "month": 228,
-  "next_add": 5792653,
+  "next_add": 15501112,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -1201,7 +1201,7 @@
     "Dahlia"
    ],
    "en": "Dahlia",
-   "source_url": "https://page.onstove.com/chaoszeronightmare/jp/view/14659039",
+   "source_url": "https://page.onstove.com/chaoszeronightmare/jp/view/14658989",
    "rerun": false,
    "ongoing": true,
    "rev": 0.0,

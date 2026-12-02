@@ -289,6 +289,11 @@
   "accent": "#e8e7ea",
   "en": "Sigrid"
  },
+ "サンブリンガー": {
+  "icon": "https://enka.network/ui/zzz/IconRoleCircle1601.png",
+  "accent": "#e8e7ea",
+  "en": "Sunbringer"
+ },
  "クラレッタ": {
   "icon": "https://enka.network/ui/zzz/IconRoleCircle1611.png",
   "accent": "#e8e7ea",
@@ -308,5 +313,15 @@
   "icon": "https://enka.network/ui/zzz/IconRoleCircle1641.png",
   "accent": "#e8e7ea",
   "en": "Phoenix"
+ },
+ "カフカ": {
+  "icon": "https://enka.network/ui/zzz/IconRoleCircle1651.png",
+  "accent": "#e8e7ea",
+  "en": "Kafka"
+ },
+ "ロビン": {
+  "icon": "https://enka.network/ui/zzz/IconRoleCircle1661.png",
+  "accent": "#e8e7ea",
+  "en": "Robin"
  }
 }
