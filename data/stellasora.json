@@ -5,16 +5,16 @@
  "unit": "億G",
  "source": "https://stellasora.jp/news/",
  "banners_from": "official",
- "updated": "2026-12-02T19:42:15Z",
- "count": 24,
+ "updated": "2026-12-03T17:15:55Z",
+ "count": 25,
  "now": {
   "ios": null,
   "android": null,
-  "month": 488,
-  "next_add": 1326344
+  "month": 500,
+  "next_add": 1271012
  },
  "monthly": {
-  "2026-12": 0.0474,
+  "2026-12": 0.0601,
   "2026-11": 0.9287,
   "2026-10": 1.08,
   "2026-09": 0.5061,
@@ -81,7 +81,7 @@
     "2025-11": 0.4747
    },
    "cum": 1,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 1,
    "ytot": 5,
    "icons": [
@@ -138,7 +138,7 @@
     "2025-11": 0.9818
    },
    "cum": 2,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 2,
    "ytot": 5,
    "icons": [
@@ -195,7 +195,7 @@
     "2025-12": 0.394
    },
    "cum": 3,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 3,
    "ytot": 5,
    "icons": [
@@ -250,7 +250,7 @@
     "2025-12": 0.91
    },
    "cum": 4,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 4,
    "ytot": 5,
    "icons": [
@@ -307,7 +307,7 @@
     "2026-01": 0.5767
    },
    "cum": 7,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 5,
    "ytot": 5,
    "icons": [
@@ -364,9 +364,9 @@
     "2026-02": 0.071
    },
    "cum": 5,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 1,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-01-13-6f4568.webp"
    ],
@@ -419,9 +419,9 @@
     "2026-02": 0.6157
    },
    "cum": 9,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 4,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/overrides/92b0eaa8.webp"
    ],
@@ -476,9 +476,9 @@
     "2026-03": 0.3396
    },
    "cum": 8,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 3,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/overrides/72aa7e39.webp"
    ],
@@ -510,9 +510,9 @@
     "2026-04": 0.0636
    },
    "cum": 11,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 6,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-03-17-7bf00e.webp"
    ],
@@ -543,9 +543,9 @@
     "2026-04": 0.2625
    },
    "cum": 12,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 7,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-03-31-b40fd4.webp"
    ],
@@ -576,9 +576,9 @@
     "2026-05": 0.0913
    },
    "cum": 13,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 8,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-04-16-717999.webp"
    ],
@@ -609,9 +609,9 @@
     "2026-05": 0.2969
    },
    "cum": 14,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 9,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-04-30-ac1cb1.webp"
    ],
@@ -642,9 +642,9 @@
     "2026-06": 0.019
    },
    "cum": 15,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 10,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-05-14-d77878.webp"
    ],
@@ -673,9 +673,9 @@
     "2026-06": 0.2847
    },
    "cum": 16,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 11,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/overrides/739ddd77.webp"
    ],
@@ -707,9 +707,9 @@
     "2026-07": 0.0708
    },
    "cum": 17,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 12,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/overrides/111bb961.webp"
    ],
@@ -741,9 +741,9 @@
     "2026-07": 0.2862
    },
    "cum": 18,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 13,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-06-30-4c477d.webp"
    ],
@@ -774,9 +774,9 @@
     "2026-08": 0.1099
    },
    "cum": 19,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 14,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-07-21-2fd563.webp"
    ],
@@ -805,9 +805,9 @@
     "2026-08": 0.2181
    },
    "cum": 20,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 15,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-08-04-c99aef.webp"
    ],
@@ -838,9 +838,9 @@
     "2026-09": 0.1206
    },
    "cum": 21,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 16,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-08-18-9fd7b0.webp"
    ],
@@ -869,9 +869,9 @@
     "2026-09": 0.344
    },
    "cum": 22,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 17,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-09-08-8bccd5.webp"
    ],
@@ -902,9 +902,9 @@
     "2026-10": 0.4938
    },
    "cum": 23,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 18,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-09-29-0eb0cd.webp"
    ],
@@ -959,9 +959,9 @@
     "2026-11": 0.1743
    },
    "cum": 6,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 2,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/overrides/d7108083.webp"
    ],
@@ -1016,9 +1016,9 @@
     "2026-11": 0.3283
    },
    "cum": 10,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 5,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-10-27-270209.webp"
    ],
@@ -1037,25 +1037,57 @@
    "en": "Leafia",
    "source_url": "https://stellasora.jp/news/5071",
    "rerun": false,
-   "ongoing": true,
+   "ongoing": false,
    "rev": 0.0,
-   "rev_month": 0.4734,
+   "rev_month": 0.4738,
    "rev_ym": {
     "2026-11": 0.0,
     "2026-12": 0.0
    },
    "rev_month_ym": {
     "2026-11": 0.426,
-    "2026-12": 0.0474
+    "2026-12": 0.0477
    },
    "cum": 24,
-   "cumtot": 24,
+   "cumtot": 25,
    "yrank": 19,
-   "ytot": 19,
+   "ytot": 20,
    "icons": [
     "icons/faces/stellasora/2026-11-13-ba20c5.webp"
    ],
    "bar": "#2b8bab"
+  },
+  {
+   "name": "カエデ",
+   "start": "2026-12-04",
+   "end": "2026-12-22",
+   "year": 2026,
+   "related": "杯に浮かぶ笑顔は茜色",
+   "banner_img": "https://webusstatic.yo-star.com/web-cms-test/upload/content/2026/11/27/0U8a_k10.png",
+   "agents": [
+    "Kaede"
+   ],
+   "en": "Kaede",
+   "source_url": "https://stellasora.jp/news/5237",
+   "rerun": false,
+   "ongoing": true,
+   "rev": 0.0,
+   "rev_month": 0.0124,
+   "rev_ym": {
+    "2026-12": 0.0
+   },
+   "rev_month_ym": {
+    "2026-12": 0.0124
+   },
+   "cum": 25,
+   "cumtot": 25,
+   "yrank": 20,
+   "ytot": 20,
+   "icons": [
+    "icons/faces/stellasora/2026-12-04-37a679.webp"
+   ],
+   "accent": "#f679ae",
+   "bar": "#9a3c3e"
   }
  ]
 }
