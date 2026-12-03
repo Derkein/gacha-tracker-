@@ -6,7 +6,7 @@
 <!-- Defense-in-depth: no remote scripts, no framing, no plugins. The one inline
      script is the pre-paint theme setter, allow-listed by its sha256 hash. Images
      may load from any HTTPS host (character art CDNs) or data: (the favicon). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <!-- apply a saved light/dark override before first paint (no flash); full toggle logic is in app.js -->
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <title>Gacha Revenue Tracker</title>
@@ -522,5 +522,6 @@
 <div class="lightbox" id="lightbox" hidden><img id="lightboxImg" src="" alt=""></div>
 
 <script src="app.js?v=438"></script>
+<!-- Cloudflare Web Analytics (cookie-free visitor counts; dashboard: Cloudflare → Web Analytics → derkein.github.io) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "792b889c446b46f9b77764b05335be45"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

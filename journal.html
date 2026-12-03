@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Same policy as the tracker: no remote scripts, no framing; art may load from any HTTPS CDN. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg='; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wBdtWdXsHnAU2DdByySW4LlXFAScrBvmBgkXtydwJdg=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'">
 <script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <title>Gacha Tracker Monthly</title>
 <meta name="description" content="A monthly journal of gacha revenue: every tracked game's month, its banners, their peak chart ranks and the characters behind them.">
@@ -41,5 +41,6 @@
   Full methods on the <a href="./">tracker</a>.</p>
 </footer>
 <script src="journal.js?v=53"></script>
+<!-- Cloudflare Web Analytics (cookie-free visitor counts; dashboard: Cloudflare → Web Analytics → derkein.github.io) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "792b889c446b46f9b77764b05335be45"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
