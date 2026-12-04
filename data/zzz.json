@@ -5,7 +5,7 @@
  "unit": "億G",
  "source": "https://game-i.daa.jp/?%E3%82%AC%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90/%E3%82%BC%E3%83%B3%E3%83%AC%E3%82%B9%E3%82%BE%E3%83%BC%E3%83%B3%E3%82%BC%E3%83%AD",
  "banners_from": "game-i",
- "updated": "2026-12-04T17:42:11Z",
+ "updated": "2026-12-04T19:40:03Z",
  "count": 42,
  "now": {
   "ios": 15,
@@ -2099,8 +2099,8 @@
     "Robin"
    ],
    "accent": "#e8e7ea",
-   "bar": "#8a8cdb",
-   "en": "Sunbringer & Robin"
+   "en": "Sunbringer & Robin",
+   "bar": "#8a8cdb"
   }
  ]
 }
