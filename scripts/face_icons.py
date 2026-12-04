@@ -462,6 +462,11 @@ def apply_overrides(cascade):
             # site show all of them (avatarHTML renders up to three). A bare string
             # keeps the old single-icon behaviour and the old filename, so crops already
             # committed are reused rather than orphaned.
+            # `icons`: ready-made icon URLs index-aligned with a list `en` (ZZZ's enka circles,
+            # which need no face crop) -- for a co-featured character game-i keeps only in
+            # 関連キャラ, e.g. Robin on the Sunbringer banner.
+            if isinstance(o.get("icons"), list) and o["icons"]:
+                b["icons"] = list(o["icons"])
             arts = o.get("art")
             if isinstance(arts, str):
                 arts, boxes = [arts], [o.get("box")]

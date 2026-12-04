@@ -106,5 +106,16 @@
    0.13
   ],
   "why": "Official banner art; the frontal face cascade misses this pose (three-quarter / hair over the face), so the fallback cropped the whole banner."
+ },
+ "サンブリンガー": {
+  "en": [
+   "Sunbringer",
+   "Robin"
+  ],
+  "icons": [
+   "https://enka.network/ui/zzz/IconRoleCircle1601.png",
+   "https://enka.network/ui/zzz/IconRoleCircle1661.png"
+  ],
+  "why": "game-i lists the 3.x double banner under Sunbringer alone, with Robin only in 関連キャラ; both are featured, as on 星見雅&浅羽悠真 and 葉瞬光 & 照"
  }
 }

@@ -2091,13 +2091,16 @@
     14
    ],
    "icons": [
-    "https://enka.network/ui/zzz/IconRoleCircle1601.png"
+    "https://enka.network/ui/zzz/IconRoleCircle1601.png",
+    "https://enka.network/ui/zzz/IconRoleCircle1661.png"
    ],
    "agents": [
-    "Sunbringer"
+    "Sunbringer",
+    "Robin"
    ],
    "accent": "#e8e7ea",
-   "bar": "#8a8cdb"
+   "bar": "#8a8cdb",
+   "en": "Sunbringer & Robin"
   }
  ]
 }
