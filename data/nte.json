@@ -5,7 +5,7 @@
  "unit": "億G",
  "source": "https://game-i.daa.jp/?%E3%82%AC%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90/NTE%EF%BC%9A%20Neverness%20to%20Everness",
  "banners_from": "game-i",
- "updated": "2026-12-05T19:44:34Z",
+ "updated": "2026-12-05T22:17:09Z",
  "count": 12,
  "now": {
   "ios": null,
@@ -612,7 +612,6 @@
    "icons": [
     "icons/faces/nte/2026-12-02-b98181.webp"
    ],
-   "accent": "#1b52e4",
    "bar": "#1f47b7"
   }
  ]
