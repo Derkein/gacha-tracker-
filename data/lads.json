@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://prtimes.jp/main/html/searchrlp/company_id/131862",
  "banners_from": "official",
- "updated": "2026-12-04T23:29:56Z",
+ "updated": "2026-12-05T19:50:39Z",
  "count": 84,
  "now": {
-  "ios": 90,
-  "android": 136,
-  "month": 176,
-  "next_add": 12930153,
+  "ios": 143,
+  "android": 132,
+  "month": 166,
+  "next_add": 10212494,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -53,7 +53,7 @@
     null,
     50,
     76,
-    null,
+    133,
     null,
     null,
     null,
@@ -83,7 +83,7 @@
   }
  },
  "monthly": {
-  "2026-12": 0.5582,
+  "2026-12": 0.6803,
   "2026-11": 2.4,
   "2026-10": 2.3,
   "2026-09": 2.84,
@@ -655,7 +655,7 @@
     "2024-05": 0.4027,
     "2024-06": 0.2476
    },
-   "cum": 72,
+   "cum": 73,
    "cumtot": 84,
    "yrank": 24,
    "ytot": 25,
@@ -1179,7 +1179,7 @@
     "2024-10": 0.053,
     "2024-11": 0.6588
    },
-   "cum": 69,
+   "cum": 70,
    "cumtot": 84,
    "yrank": 23,
    "ytot": 25,
@@ -1958,7 +1958,7 @@
     "2025-05": 0.3152,
     "2025-06": 0.3717
    },
-   "cum": 70,
+   "cum": 71,
    "cumtot": 84,
    "yrank": 27,
    "ytot": 30,
@@ -2777,7 +2777,7 @@
    "rev_month_ym": {
     "2025-12": 0.3797
    },
-   "cum": 76,
+   "cum": 77,
    "cumtot": 84,
    "yrank": 29,
    "ytot": 30,
@@ -2824,7 +2824,7 @@
    "rev_month_ym": {
     "2025-12": 0.5865
    },
-   "cum": 65,
+   "cum": 66,
    "cumtot": 84,
    "yrank": 26,
    "ytot": 30,
@@ -2870,7 +2870,7 @@
    "rev_month_ym": {
     "2025-12": 0.4352
    },
-   "cum": 73,
+   "cum": 74,
    "cumtot": 84,
    "yrank": 28,
    "ytot": 30,
@@ -3182,9 +3182,9 @@
    "rev_month_ym": {
     "2026-03": 0.8928
    },
-   "cum": 75,
+   "cum": 76,
    "cumtot": 84,
-   "yrank": 23,
+   "yrank": 24,
    "ytot": 29,
    "icons": [
     "icons/faces/lads/cast-xavier.webp"
@@ -3332,9 +3332,9 @@
    "rev_month_ym": {
     "2026-04": 0.4617
    },
-   "cum": 66,
+   "cum": 67,
    "cumtot": 84,
-   "yrank": 18,
+   "yrank": 19,
    "ytot": 29,
    "icons": [
     "icons/faces/lads/2026-04-06-a96f21.webp"
@@ -3424,9 +3424,9 @@
    "rev_month_ym": {
     "2026-04": 0.8292
    },
-   "cum": 68,
+   "cum": 69,
    "cumtot": 84,
-   "yrank": 20,
+   "yrank": 21,
    "ytot": 29,
    "icons": [
     "icons/faces/lads/2026-04-21-4e9fc1.webp"
@@ -3627,9 +3627,9 @@
     "2026-05": 0.0805,
     "2026-06": 0.6653
    },
-   "cum": 74,
+   "cum": 75,
    "cumtot": 84,
-   "yrank": 22,
+   "yrank": 23,
    "ytot": 29,
    "icons": [
     "icons/faces/lads/2026-05-31-e08815.webp"
@@ -3778,9 +3778,9 @@
    "rev_month_ym": {
     "2026-07": 0.6939
    },
-   "cum": 67,
+   "cum": 68,
    "cumtot": 84,
-   "yrank": 19,
+   "yrank": 20,
    "ytot": 29,
    "icons": [
     "icons/faces/lads/2026-07-02-0900c0.webp"
@@ -4179,9 +4179,9 @@
    "rev_month_ym": {
     "2026-10": 0.7075
    },
-   "cum": 64,
+   "cum": 65,
    "cumtot": 84,
-   "yrank": 17,
+   "yrank": 18,
    "ytot": 29,
    "icons": [
     "icons/faces/lads/2026-10-19-bf1164.webp"
@@ -4331,18 +4331,18 @@
     null
    ],
    "rev": 0.4046,
-   "rev_month": 0.6795,
+   "rev_month": 0.6838,
    "rev_ym": {
     "2026-11": 0.4046,
     "2026-12": 0.0
    },
    "rev_month_ym": {
     "2026-11": 0.5348,
-    "2026-12": 0.1446
+    "2026-12": 0.149
    },
-   "cum": 71,
+   "cum": 72,
    "cumtot": 84,
-   "yrank": 21,
+   "yrank": 22,
    "ytot": 29,
    "icons": [
     "icons/faces/lads/2026-11-25-ec5810.webp"
@@ -4367,19 +4367,20 @@
    "rank_series": [
     null,
     50,
-    76
+    76,
+    133
    ],
-   "rev": 0.3481,
-   "rev_month": 0.4136,
+   "rev": 0.464,
+   "rev_month": 0.5313,
    "rev_ym": {
-    "2026-12": 0.3481
+    "2026-12": 0.464
    },
    "rev_month_ym": {
-    "2026-12": 0.4136
+    "2026-12": 0.5313
    },
-   "cum": 77,
+   "cum": 64,
    "cumtot": 84,
-   "yrank": 24,
+   "yrank": 17,
    "ytot": 29,
    "icons": [
     "icons/faces/lads/2026-12-03-f3183e.webp"
