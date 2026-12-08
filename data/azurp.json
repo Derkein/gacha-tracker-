@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://azurpromilia.jp/news",
  "banners_from": "official",
- "updated": "2026-12-06T22:59:07Z",
+ "updated": "2026-12-08T02:15:28Z",
  "count": 1,
  "now": {
-  "ios": 187,
-  "android": 62,
-  "month": 196,
-  "next_add": 5766782,
+  "ios": 189,
+  "android": 68,
+  "month": 198,
+  "next_add": 5721543,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -83,7 +83,7 @@
   }
  },
  "monthly": {
-  "2026-12": 0.5798,
+  "2026-12": 0.6317,
   "2026-11": 0.5319
  },
  "banners": [
@@ -109,17 +109,18 @@
     null,
     null,
     null,
+    null,
     null
    ],
-   "rev": 0.7167,
-   "rev_month": 1.1117,
+   "rev": 0.7085,
+   "rev_month": 1.1636,
    "rev_ym": {
     "2026-11": 0.5319,
-    "2026-12": 0.1848
+    "2026-12": 0.1766
    },
    "rev_month_ym": {
     "2026-11": 0.5319,
-    "2026-12": 0.5798
+    "2026-12": 0.6317
    },
    "cum": 1,
    "cumtot": 1,
