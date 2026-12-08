@@ -1399,5 +1399,27 @@
 "Zayne"
 ],
 "card": "https://cdn.gamerch.com/contents/wiki/4793/entry/JuF2GGL1.png"
+},
+{
+"name": "不朽者の眠り歌",
+"start": "2026-12-03",
+"end": "2026-12-17",
+"rerun": false,
+"mem": [],
+"leads": [],
+"card": "https://cdn.gamerch.com/contents/wiki/4793/entry/DQdgmqbY.png"
+},
+{
+"name": "流れる音色",
+"start": "2026-12-10",
+"end": "2026-12-17",
+"rerun": true,
+"mem": [
+"レイ・流れる音色"
+],
+"leads": [
+"Zayne"
+],
+"card": "https://cdn.gamerch.com/contents/wiki/4793/entry/KnjOWeeZ.png"
 }
 ]
