@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://game-i.daa.jp/?%E3%82%AC%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90/%E3%82%BC%E3%83%B3%E3%83%AC%E3%82%B9%E3%82%BE%E3%83%BC%E3%83%B3%E3%82%BC%E3%83%AD",
  "banners_from": "game-i",
- "updated": "2026-12-10T06:19:13Z",
+ "updated": "2026-12-10T17:41:15Z",
  "count": 42,
  "now": {
-  "ios": 63,
-  "android": null,
+  "ios": 56,
+  "android": 13,
   "month": 19,
-  "next_add": 16529862,
+  "next_add": 19647183,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -58,7 +58,7 @@
     53,
     67,
     67,
-    null,
+    60,
     null,
     null,
     null,
@@ -83,7 +83,7 @@
   }
  },
  "monthly": {
-  "2026-12": 5.29,
+  "2026-12": 5.46,
   "2026-11": 2.79,
   "2026-10": 4.14,
   "2026-09": 3.78,
@@ -2074,7 +2074,7 @@
    "name": "サンブリンガー",
    "start": "2026-12-02",
    "end": "2027-01-12",
-   "rev": 4.68,
+   "rev": 4.85,
    "yrank": 2,
    "ytot": 16,
    "cum": 16,
@@ -2093,7 +2093,8 @@
     37,
     53,
     67,
-    67
+    67,
+    60
    ],
    "icons": [
     "https://enka.network/ui/zzz/IconRoleCircle1601.png",
