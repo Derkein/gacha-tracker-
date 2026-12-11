@@ -5,7 +5,7 @@
  "unit": "億G",
  "source": "https://azurpromilia.jp/news",
  "banners_from": "official",
- "updated": "2026-12-11T07:54:04Z",
+ "updated": "2026-12-11T08:14:30Z",
  "count": 1,
  "now": {
   "ios": null,
@@ -93,7 +93,7 @@
    "end": "2026-12-17",
    "year": 2026,
    "related": "桃花の契り",
-   "banner_img": "https://webusstatic.yo-star.com/web-cms-test/upload/content/2026/11/26/7f4FRM8B.png",
+   "banner_img": "https://webusstatic.yo-star.com/web-cms-test/upload/content/2026/11/26/7n0iaw59.png",
    "source_url": "https://azurpromilia.jp/news/5225",
    "rerun": false,
    "ongoing": true,
@@ -130,9 +130,10 @@
    "yrank": 1,
    "ytot": 1,
    "icons": [
-    "icons/faces/azurp/2026-11-26-58dfd4.webp"
+    "icons/faces/azurp/2026-11-26-df0792.webp"
    ],
-   "bar": "#cb9ac2"
+   "accent": "#b094db",
+   "bar": "#8887de"
   }
  ]
 }
