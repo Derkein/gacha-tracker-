@@ -5,8 +5,8 @@
    "name": "Zenless Zone Zero",
    "jp": "ゼンレスゾーンゼロ",
    "count": 42,
-   "total_oku": 236.6,
-   "updated": "2026-12-12T08:17:35Z",
+   "total_oku": 236.7,
+   "updated": "2026-12-12T22:15:57Z",
    "icon": "icons/games/zzz.png"
   },
   {
@@ -14,8 +14,8 @@
    "name": "Honkai: Star Rail",
    "jp": "崩壊：スターレイル",
    "count": 65,
-   "total_oku": 835.8,
-   "updated": "2026-12-12T08:17:57Z",
+   "total_oku": 836.0,
+   "updated": "2026-12-12T22:16:19Z",
    "icon": "icons/games/hsr.png"
   },
   {
@@ -24,7 +24,7 @@
    "jp": "鳴潮",
    "count": 45,
    "total_oku": 167.3,
-   "updated": "2026-12-12T08:18:18Z",
+   "updated": "2026-12-12T22:16:41Z",
    "icon": "icons/games/wuwa.png"
   },
   {
@@ -32,8 +32,8 @@
    "name": "Genshin Impact",
    "jp": "原神",
    "count": 109,
-   "total_oku": 1127.5,
-   "updated": "2026-12-12T08:18:42Z",
+   "total_oku": 1127.6,
+   "updated": "2026-12-12T22:17:06Z",
    "icon": "icons/games/genshin.png"
   },
   {
@@ -42,7 +42,7 @@
    "jp": "アークナイツ：エンドフィールド",
    "count": 17,
    "total_oku": 48.3,
-   "updated": "2026-12-12T08:18:52Z",
+   "updated": "2026-12-12T22:17:17Z",
    "icon": "icons/games/endfield.png"
   },
   {
@@ -51,7 +51,7 @@
    "jp": "NTE： Neverness to Everness",
    "count": 12,
    "total_oku": 35.5,
-   "updated": "2026-12-12T08:19:00Z",
+   "updated": "2026-12-12T22:17:26Z",
    "icon": "icons/games/nte.png"
   },
   {
@@ -60,7 +60,7 @@
    "jp": "ステラソラ",
    "count": 25,
    "total_oku": 5.5,
-   "updated": "2026-12-12T08:20:44Z",
+   "updated": "2026-12-12T22:19:15Z",
    "icon": "icons/games/stellasora.png"
   },
   {
@@ -69,7 +69,7 @@
    "jp": "カオスゼロナイトメア",
    "count": 20,
    "total_oku": 18.0,
-   "updated": "2026-12-12T08:21:51Z",
+   "updated": "2026-12-12T22:20:35Z",
    "icon": "icons/games/czn.png"
   },
   {
@@ -78,7 +78,7 @@
    "jp": "恋と深空",
    "count": 84,
    "total_oku": 109.4,
-   "updated": "2026-12-12T08:24:38Z",
+   "updated": "2026-12-12T22:22:34Z",
    "icon": "icons/games/lads.png"
   },
   {
@@ -87,7 +87,7 @@
    "jp": "アズールプロミリア",
    "count": 1,
    "total_oku": 0.7,
-   "updated": "2026-12-12T08:24:45Z",
+   "updated": "2026-12-12T22:22:41Z",
    "icon": "icons/games/azurp.png"
   },
   {
@@ -96,7 +96,7 @@
    "jp": "ウマ娘 プリティーダービー",
    "count": 222,
    "total_oku": 2822.2,
-   "updated": "2026-12-12T08:25:09Z",
+   "updated": "2026-12-12T22:23:06Z",
    "icon": "icons/games/uma.png"
   }
  ]

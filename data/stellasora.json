@@ -5,16 +5,16 @@
  "unit": "億G",
  "source": "https://stellasora.jp/news/",
  "banners_from": "official",
- "updated": "2026-12-12T08:20:44Z",
+ "updated": "2026-12-12T22:19:15Z",
  "count": 25,
  "now": {
   "ios": null,
   "android": null,
-  "month": 474,
-  "next_add": 1268150
+  "month": 477,
+  "next_add": 1220632
  },
  "monthly": {
-  "2026-12": 0.2033,
+  "2026-12": 0.2157,
   "2026-11": 0.9287,
   "2026-10": 1.08,
   "2026-09": 0.5061,
@@ -1039,14 +1039,14 @@
    "rerun": false,
    "ongoing": false,
    "rev": 0.0,
-   "rev_month": 0.4788,
+   "rev_month": 0.4784,
    "rev_ym": {
     "2026-11": 0.0,
     "2026-12": 0.0
    },
    "rev_month_ym": {
     "2026-11": 0.426,
-    "2026-12": 0.0528
+    "2026-12": 0.0524
    },
    "cum": 24,
    "cumtot": 25,
@@ -1072,12 +1072,12 @@
    "rerun": false,
    "ongoing": true,
    "rev": 0.0,
-   "rev_month": 0.1505,
+   "rev_month": 0.1633,
    "rev_ym": {
     "2026-12": 0.0
    },
    "rev_month_ym": {
-    "2026-12": 0.1505
+    "2026-12": 0.1633
    },
    "cum": 25,
    "cumtot": 25,
