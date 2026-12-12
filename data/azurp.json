@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://azurpromilia.jp/news",
  "banners_from": "official",
- "updated": "2026-12-11T17:55:50Z",
+ "updated": "2026-12-12T07:45:39Z",
  "count": 1,
  "now": {
   "ios": null,
-  "android": 77,
+  "android": 78,
   "month": 200,
-  "next_add": 5553852,
+  "next_add": 5439819,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -133,7 +133,6 @@
    "icons": [
     "icons/faces/azurp/2026-11-26-ef47e6.webp"
    ],
-   "accent": "#dd93bf",
    "bar": "#cb9ac2"
   }
  ]
