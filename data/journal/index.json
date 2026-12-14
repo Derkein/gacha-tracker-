@@ -1,6 +1,48 @@
 {
- "built": "2026-11-25",
+ "built": "2026-12-14",
  "issues": [
+  {
+   "ym": "2026-11",
+   "number": 75,
+   "cover": {
+    "label": "Aeon ★ Aha",
+    "tag": "hsr",
+    "game": "Honkai: Star Rail",
+    "img": "https://upload-os-bbs.hoyolab.com/upload/community/2026/11/09/39bcb0d81ec878677ae17bd5a3c4175c_1839383371156467265.png",
+    "face": [
+     25.1,
+     40.3
+    ],
+    "art": "assets/journal/hsr/1511.webp",
+    "art_face": [
+     38.4,
+     43.2
+    ],
+    "color": "#4a4ad8",
+    "rev_month": 15.005,
+    "rerun": false
+   },
+   "headline": null,
+   "zl": false,
+   "zl_pending": true,
+   "gcover": null,
+   "ghead": null,
+   "zl_total": null,
+   "games": [
+    "hsr",
+    "genshin",
+    "wuwa",
+    "zzz",
+    "endfield",
+    "nte",
+    "uma",
+    "lads",
+    "czn",
+    "stellasora",
+    "azurp"
+   ],
+   "written": false
+  },
   {
    "ym": "2026-10",
    "number": 74,
