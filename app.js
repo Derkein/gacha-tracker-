@@ -1,7 +1,7 @@
 // Gacha Revenue Tracker — client logic. Data comes from data/*.json (built by scripts/).
 const GAME_ACCENT = {          // per-game hue (used for bars/dots without a sampled color)
   zzz:"#e0a400", hsr:"#8a7bd8", wuwa:"#2fb6c0", genshin:"#d8a24a", endfield:"#e07b3a", nte:"#d94f8a",
-  uma:"#3fb98f", stellasora:"#5aa9e6", czn:"#d2463c", lads:"#b87ee6", azurp:"#548bcc",
+  uma:"#3fb98f", stellasora:"#5aa9e6", czn:"#d2463c", lads:"#b87ee6", azurp:"#548bcc", silverpalace:"#b4bfd4",
 };
 const state = { revMode:"daily", games:[], tag:null, data:null, reported:null, cn:null, qimai:null, mode:"time", table:false, reverse:false, bracket:0, graphDim:"year", graphUnit:"banner", graphLayout:"together", graphYearsSel:[], matchHigh:true, monthYear:"all", periodSort:"timeline", dataSource:"gamei", search:"", agreeMode:"month", compare:{picks:[], sources:{}, chart:"jp"} };
 
@@ -16,6 +16,7 @@ const VERSIONS = {
   wuwa:    [["1.X","2024-05-22"],["2.X","2025-01-02"],["3.X","2025-12-25"]],
   endfield:[["1.X","2026-01-22"]],   // launched at 1.0; still 1.x
   nte:     [["1.X","2026-04-29"]],
+  silverpalace:[["1.X","2026-12-14"]],   // launched at 1.0
 };
 const hasVersions = tag => !!VERSIONS[tag];
 function versionOf(b){
@@ -1048,7 +1049,7 @@ function gpOpt(g){
   return `<button type="button" class="gp-opt${on?" on":""}" role="option" aria-selected="${on}" data-tag="${g.game}"
     style="--gp-acc:${GAME_ACCENT[g.game]||"#e0a400"}">${gpIcon(g,"gp-oic")}
     <span class="gp-otx"><b>${esc(g.name)}</b>${g.jp&&g.jp!==g.name?`<span>${esc(g.jp)}</span>`:""}</span>
-    <span class="gp-ost"><b>${G(g.total_oku)}</b><span>${g.count} banners</span></span></button>`;
+    <span class="gp-ost"><b>${G(g.total_oku)}</b><span>${g.count} banner${g.count!==1?"s":""}</span></span></button>`;
 }
 function gpRender(){
   const q=$("#gpSearch").value.trim().toLowerCase();
@@ -1106,7 +1107,7 @@ function gpShow(tag){
   $("#gpName").textContent=g.name;
   // runs before the game's data loads, so it reads the index: no revenue at all = a game just added
   $("#gpSub").textContent = g.total_oku>0
-    ? `${g.count} banners · ${G(g.total_oku)}` : `New game · ${g.count} banner${g.count!==1?"s":""}`;
+    ? `${g.count} banner${g.count!==1?"s":""} · ${G(g.total_oku)}` : `New game · ${g.count} banner${g.count!==1?"s":""}`;
   $("#gpRail").querySelectorAll(".gp-rb").forEach(b=>{ const on=b.dataset.tag===tag;
     b.classList.toggle("on",on); b.setAttribute("aria-current", on?"true":"false"); });
   // on a narrow screen the rail scrolls sideways: bring the current game into it (rail only,
@@ -1261,7 +1262,7 @@ function renderStats(){
   };
   const tile=(l,v,n,icons="",attr="")=>`<div class="tile${attr?" tile-click":""}"${attr?" "+attr:""}><span class="l">${l}</span><span class="v">${v}</span><span class="n">${esc(n)}</span>${icons}</div>`;
   const cells=
-      tile("Total revenue", fmt(sum), `across ${real.length} banners`)
+      tile("Total revenue", fmt(sum), `across ${real.length} banner${real.length!==1?"s":""}`)
     + tile("Highest banner", fmt(val(top)), topName, icRow([top]), `data-i="${top._i}" title="Open ${esc(topName)}"`)
     + tile("Highest month", hmVal>=0?fmt(hmVal):"—", hmName, icRow(hmBanners), hmYm?`data-period="month" data-key="${hmYm}" title="Open ${esc(hmName)}"`:"")
     + tile("Average / banner", fmt(sum/real.length),
@@ -5309,6 +5310,8 @@ function tileHTML(label, value){
        + `<span class="v${plain.length>14?" long":""}">${value}</span></div>`;
 }
 function bannerSTView(b){
+  // a game no Sensor Tower report covers yet (one just launched) says so, as the main views do
+  if(!srcHasData("st")) return noDataHTML("st");
   const st=bannerST(b), na=`<span class="muted">n/a</span>`;
   const r=st.hasData?stRankInfo(b):null;
   const tiles=[

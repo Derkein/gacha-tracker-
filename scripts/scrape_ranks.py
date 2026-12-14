@@ -160,6 +160,7 @@ CN_TRACKED = {
     "czn":      "6751272153",   # 卡厄思梦境 (CN edition, Tencent, launched 2026-05-27)
     "lads":     "1618911882",   # 恋与深空 (Papergames' CN edition, live since January 2024)
     "azurp":    "6754017631",   # 蓝色星原：旅谣 (Manjuu, CN public beta from 2026-11-26)
+    "silverpalace": "6758292180",  # 白银之城 (Happy Elements' CN edition, launched 2026-12-14)
 }
 
 # Global top sellers, games only (category1=998 drops hardware such as Steam Deck).

@@ -5,7 +5,7 @@
    "name": "Zenless Zone Zero",
    "jp": "ゼンレスゾーンゼロ",
    "count": 42,
-   "total_oku": 236.8,
+   "total_oku": 236.9,
    "updated": "2026-12-14T06:33:25Z",
    "icon": "icons/games/zzz.png"
   },
@@ -32,7 +32,7 @@
    "name": "Genshin Impact",
    "jp": "原神",
    "count": 109,
-   "total_oku": 1127.8,
+   "total_oku": 1127.7,
    "updated": "2026-12-14T06:34:49Z",
    "icon": "icons/games/genshin.png"
   },
@@ -89,6 +89,15 @@
    "total_oku": 0.7,
    "updated": "2026-12-14T06:41:22Z",
    "icon": "icons/games/azurp.png"
+  },
+  {
+   "game": "silverpalace",
+   "name": "Silver Palace",
+   "jp": "白銀の城",
+   "count": 1,
+   "total_oku": 0.3,
+   "updated": "2026-12-14T18:00:03Z",
+   "icon": "icons/games/silverpalace.png"
   },
   {
    "game": "uma",

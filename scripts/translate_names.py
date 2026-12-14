@@ -213,10 +213,86 @@ def translate_endfield():
     print(f"[endfield] translated {hit}/{len(data['banners'])} banners")
 
 
+SP_API = "https://silverpalace.elementagames.com/server/index.php/home/news_list?lang={}&type=events&page={}&size=10"
+
+
+def _sp_rows(lang):
+    """Every 'events' notice of the Silver Palace news API (the server caps size at 10)."""
+    rows, page, total = [], 1, 1
+    while page <= total and page <= 20:
+        with _open(SP_API.format(lang, page)) as r:
+            d = json.loads(r.read().decode("utf-8")).get("data") or {}
+        rows += d.get("list") or []
+        total = int(d.get("total_page") or 1); page += 1
+    return rows
+
+
+def refresh_silverpalace_map():
+    """JP->EN for Silver Palace's limited ★5 characters. Each limited character banner is one
+    期間限定演目 notice in Japanese and one 'Limited-Time Repertoire' notice in English, posted
+    at the same show_time; their desc names the character (限定★5キャラクター「X」 /
+    limited 5-star character "X"). Weapon-type 'Monologue' banners are skipped. Names already
+    in the map are kept, so a hand fix there wins."""
+    mfile = NAMES / "silverpalace_map.json"
+    m = json.loads(mfile.read_text(encoding="utf-8")) if mfile.exists() else {}
+    try:
+        jp = [r for r in _sp_rows("ja-jp") if "期間限定演目" in (r.get("title") or "")]
+        en = [r for r in _sp_rows("en-us") if "Limited-Time Repertoire" in (r.get("title") or "")]
+    except Exception as e:
+        print(f"[silverpalace] news API unavailable (non-fatal): {e}")
+        return m
+    # Pair by show_time, but only when that moment has exactly one character notice on each
+    # side: two banners posted together can't be told apart (the JP/EN ids differ), and a wrong
+    # pair would stick in the map for good (setdefault), so those wait for a hand entry.
+    by_t = {}
+    for lang, rows in (("jp", jp), ("en", en)):
+        for r in rows:
+            by_t.setdefault(r.get("show_time"), {"jp": [], "en": []})[lang].append(r)
+    for t, g in by_t.items():
+        if len(g["jp"]) != 1 or len(g["en"]) != 1:
+            if g["jp"] and g["en"]:
+                print(f"[silverpalace] {len(g['jp'])} JP / {len(g['en'])} EN banner notices at {t}: "
+                      f"not paired, add the names to {mfile.name} by hand")
+            continue
+        j = re.findall(r"限定★5キャラクター「([^」]+)」", g["jp"][0].get("desc") or "")
+        k = re.findall(r'limited 5-star character "([^"]+)"', g["en"][0].get("desc") or "", re.I)
+        if len(j) == len(k):
+            for a, b in zip(j, k):
+                m.setdefault(a, b)
+    mfile.write_text(json.dumps(m, ensure_ascii=False, indent=0), encoding="utf-8")
+    return m
+
+
+_SP_STRIP = re.compile(r"復刻|ピックアップ|※.*|\d+|[（）()「」『』\s　]")
+
+
+def translate_silverpalace():
+    """Silver Palace banners are named after the limited ★5 character (game-i: シンデレラ)."""
+    dfile = DATA / "silverpalace.json"
+    if not dfile.exists():
+        return
+    m = refresh_silverpalace_map()
+    data = json.loads(dfile.read_text(encoding="utf-8"))
+    hit = 0
+    for b in data["banners"]:
+        # game-i writes a rerun as シンデレラ復刻 / （復刻） / 復刻2; ・ stays (it can be part of a name)
+        toks = [_SP_STRIP.sub("", t) for t in re.split(r"[&＆/／、]", b["name"])]
+        toks = [t for t in toks if t]
+        agents = [m[t] for t in toks if t in m]
+        if agents:
+            b["agents"] = agents[:3]; b["en"] = " & ".join(agents[:3]); hit += 1
+    dfile.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[silverpalace] translated {hit}/{len(data['banners'])} banners")
+
+
 def main():
     if "--refresh" in sys.argv:
         refresh_genshin_map()
     translate_endfield()
+    try:                     # a surprise in its news API must not stop the other games below
+        translate_silverpalace()
+    except Exception as e:
+        print(f"[silverpalace] translation skipped (non-fatal): {e}")
     translate_genshin()
     for tag, cfg in FANDOM.items():
         if (DATA / f"{tag}.json").exists():

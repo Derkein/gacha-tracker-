@@ -62,6 +62,11 @@ GAMES = {
     # server yet): game-i has no ガチャ分析 page, so the banners come from the official JP site
     "azurp":       {"apid": "6787982572", "name": "Azur Promilia", "jp": "アズールプロミリア",
                     "official": "https://azurpromilia.jp/news"},
+    # Happy Elements (overseas label Elementa Games), launched 2026-12-14 worldwide and in
+    # China at the same moment. game-i logged it on launch day (ガチャ分析/白銀の城), so it is a
+    # plain game-i game; the official news API only supplies English names (translate_names).
+    "silverpalace": {"page": "ガチャ分析/白銀の城", "name": "Silver Palace", "jp": "白銀の城",
+                     "apid": "6758292278"},
     # Top popular gacha titles game-i tracks (resolved by App Store id at runtime,
     # so we don't hardcode long JP page names full of ：＆！／). Data-only: these
     # use banner-art thumbnails, not character icons. Kept last: the site's game rail
@@ -180,7 +185,7 @@ def parse_banners(hpage, year):
 
 # Games whose banner NAME is the character(s) (so 復刻 attaches per-character).
 # Event-named games (Arknights, FGO, Uma) are handled by plain "復刻 in name".
-CHRONO_GAMES = {"zzz", "hsr", "wuwa", "genshin", "nte", "endfield", "bluearchive"}
+CHRONO_GAMES = {"zzz", "hsr", "wuwa", "genshin", "nte", "endfield", "bluearchive", "silverpalace"}
 _HEAD_SPLIT = re.compile(r"[&＆、,]")        # NB: not / — it would split "Fate/Grand Order"
 _HEAD_STRIP = re.compile(r"復刻|[（）()「」『』［］\[\]・･\s　]")
 # Genshin lists its two concurrent 5-stars joined by と ("and"), and tags each with
