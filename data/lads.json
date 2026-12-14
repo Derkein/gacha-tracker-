@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://prtimes.jp/main/html/searchrlp/company_id/131862",
  "banners_from": "official",
- "updated": "2026-12-14T06:41:13Z",
+ "updated": "2026-12-14T20:07:42Z",
  "count": 84,
  "now": {
   "ios": null,
   "android": null,
-  "month": 190,
-  "next_add": 5032970,
+  "month": 191,
+  "next_add": 5785985,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -83,7 +83,7 @@
   }
  },
  "monthly": {
-  "2026-12": 1.08,
+  "2026-12": 1.13,
   "2026-11": 2.4,
   "2026-10": 2.3,
   "2026-09": 2.84,
@@ -4331,14 +4331,14 @@
     null
    ],
    "rev": 0.3502,
-   "rev_month": 0.7158,
+   "rev_month": 0.7143,
    "rev_ym": {
     "2026-11": 0.3502,
     "2026-12": 0.0
    },
    "rev_month_ym": {
     "2026-11": 0.5797,
-    "2026-12": 0.1361
+    "2026-12": 0.1347
    },
    "cum": 76,
    "cumtot": 84,
@@ -4376,15 +4376,16 @@
     null,
     null,
     null,
+    null,
     null
    ],
-   "rev": 0.5012,
-   "rev_month": 0.9439,
+   "rev": 0.4957,
+   "rev_month": 0.9953,
    "rev_ym": {
-    "2026-12": 0.5012
+    "2026-12": 0.4957
    },
    "rev_month_ym": {
-    "2026-12": 0.9439
+    "2026-12": 0.9953
    },
    "cum": 64,
    "cumtot": 84,

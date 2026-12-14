@@ -2345,6 +2345,15 @@
    "det": true,
    "name": "兹白復刻&リンネア復刻",
    "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/9ca435e9a097c5f7726222b88f8e5ccd_1091326230492386308.jpg": {
+   "x": 47.2,
+   "y": 25.6,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "アナスターシャ&ダニカ",
+   "v": 2
   }
  },
  "endfield": {
@@ -5616,6 +5625,17 @@
    "h": 1080,
    "det": true,
    "name": "塗山小玉",
+   "v": 2
+  }
+ },
+ "silverpalace": {
+  "https://appmedia.jp/wp-content/uploads/2026/12/140545_gbacz.webp": {
+   "x": 61.7,
+   "y": 29.3,
+   "w": 1000,
+   "h": 547,
+   "det": true,
+   "name": "シンデレラ",
    "v": 2
   }
  }
