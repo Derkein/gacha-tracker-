@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://stellasora.jp/news/",
  "banners_from": "official",
- "updated": "2026-12-14T21:31:00Z",
+ "updated": "2026-12-15T12:01:05Z",
  "count": 25,
  "now": {
   "ios": null,
   "android": null,
   "month": 485,
-  "next_add": 1266091
+  "next_add": 1265445
  },
  "monthly": {
   "2026-12": 0.2402,
