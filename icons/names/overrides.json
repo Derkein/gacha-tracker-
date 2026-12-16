@@ -117,5 +117,16 @@
    "https://enka.network/ui/zzz/IconRoleCircle1661.png"
   ],
   "why": "game-i lists the 3.x double banner under Sunbringer alone, with Robin only in 関連キャラ; both are featured, as on 星見雅&浅羽悠真 and 葉瞬光 & 照"
+ },
+ "アナスターシャ&ダニカ": {
+  "en": [
+   "Tsaritsa",
+   "Danica"
+  ],
+  "icons": [
+   "https://enka.network/ui/UI_AvatarIcon_Anastasya.png",
+   "https://enka.network/ui/UI_AvatarIcon_Danica.png"
+  ],
+  "why": "Genshin 2026-12-16 double banner; game-i writes the Tsaritsa as アナスターシャ (Anastasya) and yatta.moe had no English names yet"
  }
 }

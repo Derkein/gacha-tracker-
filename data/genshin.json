@@ -5420,10 +5420,17 @@
     95,
     6
    ],
-   "icons": [],
-   "agents": [],
+   "icons": [
+    "https://enka.network/ui/UI_AvatarIcon_Anastasya.png",
+    "https://enka.network/ui/UI_AvatarIcon_Danica.png"
+   ],
+   "agents": [
+    "Tsaritsa",
+    "Danica"
+   ],
    "accent": null,
-   "bar": "#86b9df"
+   "bar": "#86b9df",
+   "en": "Tsaritsa & Danica"
   }
  ]
 }
