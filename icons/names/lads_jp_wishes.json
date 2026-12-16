@@ -1421,5 +1421,19 @@
 "Zayne"
 ],
 "card": "https://cdn.gamerch.com/contents/wiki/4793/entry/KnjOWeeZ.png"
+},
+{
+"name": "万鬼、跡絶ゆ",
+"start": "2026-12-18",
+"end": "2026-12-25",
+"rerun": true,
+"mem": [
+"マヒル・沈冥の切情",
+"マヒル・沈冥の惜別"
+],
+"leads": [
+"Caleb"
+],
+"card": "https://cdn.gamerch.com/contents/wiki/4793/entry/HVrwzAUN.png"
 }
 ]
