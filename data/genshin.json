@@ -5,7 +5,7 @@
  "unit": "億G",
  "source": "https://game-i.daa.jp/?%E3%82%AC%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90/%E5%8E%9F%E7%A5%9E",
  "banners_from": "game-i",
- "updated": "2026-12-16T20:08:10Z",
+ "updated": "2026-12-16T22:37:03Z",
  "count": 110,
  "now": {
   "ios": 3,
@@ -5428,9 +5428,9 @@
     "Tsaritsa",
     "Danica"
    ],
-   "accent": null,
-   "bar": "#86b9df",
-   "en": "Tsaritsa & Danica"
+   "accent": "#7fc8e0",
+   "en": "Tsaritsa & Danica",
+   "bar": "#86b9df"
   }
  ]
 }
