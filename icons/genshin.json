@@ -629,20 +629,10 @@
   "accent": "#57c69a",
   "en": "Vesna"
  },
- "ダニカ": {
-  "icon": "https://enka.network/ui/UI_AvatarIcon_Danica.png",
-  "accent": "#b57fd4",
-  "en": "Danica"
- },
  "アリョーシャ": {
   "icon": "https://enka.network/ui/UI_AvatarIcon_Alyosha.png",
   "accent": "#b57fd4",
   "en": "Alyosha"
- },
- "アナスターシャ": {
-  "icon": "https://enka.network/ui/UI_AvatarIcon_Anastasya.png",
-  "accent": "#7fc8e0",
-  "en": "Anastasya"
  },
  "オデット": {
   "icon": "https://enka.network/ui/UI_AvatarIcon_Odette.png",
