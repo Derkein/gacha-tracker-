@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://prtimes.jp/main/html/searchrlp/company_id/131862",
  "banners_from": "official",
- "updated": "2026-12-18T20:45:32Z",
+ "updated": "2026-12-19T19:13:08Z",
  "count": 85,
  "now": {
-  "ios": 173,
+  "ios": null,
   "android": null,
   "month": 194,
-  "next_add": 9053497,
+  "next_add": 5052116,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -83,7 +83,7 @@
   }
  },
  "monthly": {
-  "2026-12": 1.41,
+  "2026-12": 1.47,
   "2026-11": 2.4,
   "2026-10": 2.3,
   "2026-09": 2.84,
@@ -4331,14 +4331,14 @@
     null
    ],
    "rev": 0.3502,
-   "rev_month": 0.7213,
+   "rev_month": 0.7206,
    "rev_ym": {
     "2026-11": 0.3502,
     "2026-12": 0.0
    },
    "rev_month_ym": {
     "2026-11": 0.5797,
-    "2026-12": 0.1416
+    "2026-12": 0.1409
    },
    "cum": 76,
    "cumtot": 85,
@@ -4381,13 +4381,13 @@
     null,
     null
    ],
-   "rev": 0.5214,
-   "rev_month": 1.1126,
+   "rev": 0.5186,
+   "rev_month": 1.1067,
    "rev_ym": {
-    "2026-12": 0.5214
+    "2026-12": 0.5186
    },
    "rev_month_ym": {
-    "2026-12": 1.1126
+    "2026-12": 1.1067
    },
    "cum": 63,
    "cumtot": 85,
@@ -4414,20 +4414,21 @@
    "leads": [
     "Caleb"
    ],
-   "source_url": "https://gamerch.com/loveanddeepspace/841087",
+   "source_url": "https://wiki.biligame.com/lysk/%E3%80%8C%E4%B8%87%E9%AC%BC%E8%A1%8C%E7%BB%9D%E3%80%8D2026",
    "rerun": true,
    "ongoing": true,
    "rank_series": [
     null,
-    160
+    160,
+    null
    ],
-   "rev": 0.0879,
-   "rev_month": 0.1558,
+   "rev": 0.0874,
+   "rev_month": 0.2224,
    "rev_ym": {
-    "2026-12": 0.0879
+    "2026-12": 0.0874
    },
    "rev_month_ym": {
-    "2026-12": 0.1558
+    "2026-12": 0.2224
    },
    "cum": 85,
    "cumtot": 85,
