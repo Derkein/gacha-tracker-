@@ -5,7 +5,7 @@
  "unit": "億G",
  "source": "https://page.onstove.com/chaoszeronightmare/jp",
  "banners_from": "official",
- "updated": "2026-12-22T20:52:59Z",
+ "updated": "2026-12-22T21:05:21Z",
  "count": 21,
  "now": {
   "ios": null,
@@ -1274,7 +1274,6 @@
    "icons": [
     "icons/faces/czn/2026-12-23-3da941.webp"
    ],
-   "accent": "#536dac",
    "bar": "#2e4fa8"
   }
  ]
