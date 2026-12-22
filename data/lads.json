@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://prtimes.jp/main/html/searchrlp/company_id/131862",
  "banners_from": "official",
- "updated": "2026-12-21T23:14:52Z",
+ "updated": "2026-12-22T20:55:23Z",
  "count": 85,
  "now": {
   "ios": null,
   "android": null,
-  "month": 200,
-  "next_add": 3288855,
+  "month": 204,
+  "next_add": 2586928,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -83,7 +83,7 @@
   }
  },
  "monthly": {
-  "2026-12": 1.53,
+  "2026-12": 1.56,
   "2026-11": 2.4,
   "2026-10": 2.3,
   "2026-09": 2.84,
@@ -4179,9 +4179,9 @@
    "rev_month_ym": {
     "2026-10": 0.7122
    },
-   "cum": 64,
+   "cum": 63,
    "cumtot": 85,
-   "yrank": 18,
+   "yrank": 17,
    "ytot": 30,
    "icons": [
     "icons/faces/lads/2026-10-19-bf1164.webp"
@@ -4331,14 +4331,14 @@
     null
    ],
    "rev": 0.3502,
-   "rev_month": 0.7165,
+   "rev_month": 0.715,
    "rev_ym": {
     "2026-11": 0.3502,
     "2026-12": 0.0
    },
    "rev_month_ym": {
     "2026-11": 0.5797,
-    "2026-12": 0.1368
+    "2026-12": 0.1353
    },
    "cum": 76,
    "cumtot": 85,
@@ -4381,17 +4381,17 @@
     null,
     null
    ],
-   "rev": 0.5036,
-   "rev_month": 1.0747,
+   "rev": 0.4982,
+   "rev_month": 1.0631,
    "rev_ym": {
-    "2026-12": 0.5036
+    "2026-12": 0.4982
    },
    "rev_month_ym": {
-    "2026-12": 1.0747
+    "2026-12": 1.0631
    },
-   "cum": 63,
+   "cum": 64,
    "cumtot": 85,
-   "yrank": 17,
+   "yrank": 18,
    "ytot": 30,
    "icons": [
     "icons/faces/lads/2026-12-03-f3183e.webp"
@@ -4422,15 +4422,16 @@
     160,
     null,
     null,
+    null,
     null
    ],
-   "rev": 0.0849,
-   "rev_month": 0.3184,
+   "rev": 0.084,
+   "rev_month": 0.3616,
    "rev_ym": {
-    "2026-12": 0.0849
+    "2026-12": 0.084
    },
    "rev_month_ym": {
-    "2026-12": 0.3184
+    "2026-12": 0.3616
    },
    "cum": 85,
    "cumtot": 85,

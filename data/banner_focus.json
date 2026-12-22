@@ -1362,6 +1362,15 @@
    "det": true,
    "name": "秧秧・玄翎&穗穗&緋雪復刻",
    "v": 2
+  },
+  "https://i.mopix.cc/RHBCjC.jpg": {
+   "x": 79.3,
+   "y": 22.5,
+   "w": 1280,
+   "h": 719,
+   "det": true,
+   "name": "アンナ",
+   "v": 2
   }
  },
  "genshin": {
@@ -5027,6 +5036,15 @@
    "h": 2550,
    "det": true,
    "name": "ダリア",
+   "v": 2
+  },
+  "https://d2x8kymwjom7h7.cloudfront.net/live/application_no/96001/default/675a6c1942c844628f796cd145e41848.jpg": {
+   "x": 43.5,
+   "y": 26.2,
+   "w": 1700,
+   "h": 2550,
+   "det": true,
+   "name": "エーテア",
    "v": 2
   }
  },

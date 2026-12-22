@@ -5,16 +5,16 @@
  "unit": "億G",
  "source": "https://stellasora.jp/news/",
  "banners_from": "official",
- "updated": "2026-12-21T23:10:53Z",
+ "updated": "2026-12-22T20:51:20Z",
  "count": 26,
  "now": {
-  "ios": null,
+  "ios": 168,
   "android": null,
-  "month": 512,
-  "next_add": 1317870
+  "month": 485,
+  "next_add": 9035162
  },
  "monthly": {
-  "2026-12": 0.3249,
+  "2026-12": 0.3706,
   "2026-11": 0.9287,
   "2026-10": 1.08,
   "2026-09": 0.5061,
@@ -1039,14 +1039,14 @@
    "rerun": false,
    "ongoing": false,
    "rev": 0.0,
-   "rev_month": 0.4766,
+   "rev_month": 0.4796,
    "rev_ym": {
     "2026-11": 0.0,
     "2026-12": 0.0
    },
    "rev_month_ym": {
     "2026-11": 0.426,
-    "2026-12": 0.0506
+    "2026-12": 0.0535
    },
    "cum": 24,
    "cumtot": 26,
@@ -1072,12 +1072,12 @@
    "rerun": false,
    "ongoing": false,
    "rev": 0.0,
-   "rev_month": 0.2613,
+   "rev_month": 0.2768,
    "rev_ym": {
     "2026-12": 0.0
    },
    "rev_month_ym": {
-    "2026-12": 0.2613
+    "2026-12": 0.2768
    },
    "cum": 25,
    "cumtot": 26,
@@ -1096,19 +1096,20 @@
    "related": "聖夜を照らす甘い灯火",
    "banner_img": "https://webusstatic.yo-star.com/web-cms-test/upload/content/2026/12/17/4e19b757-9903-4040-ac4e-bb58ed34cb24.png",
    "agents": [
+    "Snowish Nazuna",
     "Snowish Laru"
    ],
-   "en": "Snowish Laru",
+   "en": "Snowish Nazuna & Snowish Laru",
    "source_url": "https://stellasora.jp/news/5352",
    "rerun": false,
    "ongoing": true,
    "rev": 0.0,
-   "rev_month": 0.0131,
+   "rev_month": 0.0403,
    "rev_ym": {
     "2026-12": 0.0
    },
    "rev_month_ym": {
-    "2026-12": 0.0131
+    "2026-12": 0.0403
    },
    "cum": 26,
    "cumtot": 26,

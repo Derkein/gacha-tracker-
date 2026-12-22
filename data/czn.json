@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://page.onstove.com/chaoszeronightmare/jp",
  "banners_from": "official",
- "updated": "2026-12-21T23:12:01Z",
- "count": 20,
+ "updated": "2026-12-22T20:52:59Z",
+ "count": 21,
  "now": {
   "ios": null,
   "android": null,
-  "month": 262,
-  "next_add": 2204888,
+  "month": 268,
+  "next_add": 2756900,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -83,7 +83,7 @@
   }
  },
  "monthly": {
-  "2026-12": 1.06,
+  "2026-12": 1.08,
   "2026-11": 2.27,
   "2026-10": 2.64,
   "2026-09": 1.19,
@@ -149,7 +149,7 @@
     "2025-11": 1.004
    },
    "cum": 4,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 3,
    "ytot": 4,
    "icons": [
@@ -206,7 +206,7 @@
     "2025-12": 0.1535
    },
    "cum": 3,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 2,
    "ytot": 4,
    "icons": [
@@ -261,7 +261,7 @@
     "2025-12": 1.7777
    },
    "cum": 6,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 4,
    "ytot": 4,
    "icons": [
@@ -318,7 +318,7 @@
     "2026-01": 1.7261
    },
    "cum": 1,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 1,
    "ytot": 4,
    "icons": [
@@ -375,9 +375,9 @@
     "2026-02": 0.1735
    },
    "cum": 7,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 3,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-01-14-81dc12.webp"
    ],
@@ -430,9 +430,9 @@
     "2026-02": 1.3856
    },
    "cum": 10,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 6,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/overrides/0e8b8b6c.webp"
    ],
@@ -488,9 +488,9 @@
     "2026-03": 0.6761
    },
    "cum": 12,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 8,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-02-25-079483.webp"
    ],
@@ -545,9 +545,9 @@
     "2026-04": 0.2201
    },
    "cum": 15,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 11,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-03-18-938e39.webp"
    ],
@@ -609,9 +609,9 @@
     "2026-05": 0.4186
    },
    "cum": 8,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 4,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-04-08-35278a.webp"
    ],
@@ -673,9 +673,9 @@
     "2026-05": 2.2224
    },
    "cum": 5,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 2,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-04-29-24ce8e.webp"
    ],
@@ -730,9 +730,9 @@
     "2026-06": 0.4203
    },
    "cum": 11,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 7,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-05-27-4ab984.webp"
    ],
@@ -788,9 +788,9 @@
     "2026-07": 0.196
    },
    "cum": 18,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 14,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-06-17-3d4feb.webp"
    ],
@@ -843,9 +843,9 @@
     "2026-07": 0.6169
    },
    "cum": 19,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 15,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-07-08-7b8b3b.webp"
    ],
@@ -900,9 +900,9 @@
     "2026-08": 0.7922
    },
    "cum": 17,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 13,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-07-29-0d6eb3.webp"
    ],
@@ -957,9 +957,9 @@
     "2026-09": 0.3155
    },
    "cum": 9,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 5,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-08-19-5b4880.webp"
    ],
@@ -1012,9 +1012,9 @@
     "2026-09": 0.8499
    },
    "cum": 16,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 12,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-09-09-b1e440.webp"
    ],
@@ -1045,9 +1045,9 @@
     "2026-10": 1.0201
    },
    "cum": 20,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 16,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-09-30-ff2662.webp"
    ],
@@ -1113,7 +1113,7 @@
     null
    ],
    "rev": 2.2719,
-   "rev_month": 3.133,
+   "rev_month": 3.1326,
    "rev_ym": {
     "2026-10": 1.5701,
     "2026-11": 0.7018,
@@ -1122,12 +1122,12 @@
    "rev_month_ym": {
     "2026-10": 1.6199,
     "2026-11": 1.4828,
-    "2026-12": 0.0303
+    "2026-12": 0.0298
    },
    "cum": 2,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 1,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-10-21-ee0e09.webp"
    ],
@@ -1172,19 +1172,19 @@
     null
    ],
    "rev": 0.3215,
-   "rev_month": 0.8175,
+   "rev_month": 0.817,
    "rev_ym": {
     "2026-11": 0.3215,
     "2026-12": 0.0
    },
    "rev_month_ym": {
     "2026-11": 0.7872,
-    "2026-12": 0.0303
+    "2026-12": 0.0298
    },
    "cum": 13,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 9,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-11-11-653612.webp"
    ],
@@ -1203,7 +1203,7 @@
    "en": "Dahlia",
    "source_url": "https://page.onstove.com/chaoszeronightmare/jp/view/14658989",
    "rerun": false,
-   "ongoing": true,
+   "ongoing": false,
    "rank_series": [
     null,
     80,
@@ -1225,24 +1225,57 @@
     null,
     null,
     null,
+    null,
     null
    ],
-   "rev": 0.2795,
-   "rev_month": 0.9994,
+   "rev": 0.2752,
+   "rev_month": 0.9878,
    "rev_ym": {
-    "2026-12": 0.2795
+    "2026-12": 0.2752
    },
    "rev_month_ym": {
-    "2026-12": 0.9994
+    "2026-12": 0.9878
    },
    "cum": 14,
-   "cumtot": 20,
+   "cumtot": 21,
    "yrank": 10,
-   "ytot": 16,
+   "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-12-02-15fd60.webp"
    ],
    "bar": "#6a6d9a"
+  },
+  {
+   "name": "エーテア",
+   "start": "2026-12-23",
+   "end": "2027-01-13",
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://d2x8kymwjom7h7.cloudfront.net/live/application_no/96001/default/675a6c1942c844628f796cd145e41848.jpg",
+   "agents": [
+    "Ethea"
+   ],
+   "en": "Ethea",
+   "source_url": "https://page.onstove.com/chaoszeronightmare/jp/view/14690724",
+   "rerun": false,
+   "ongoing": true,
+   "rev": 0.0,
+   "rev_month": 0.0326,
+   "rev_ym": {
+    "2026-12": 0.0
+   },
+   "rev_month_ym": {
+    "2026-12": 0.0326
+   },
+   "cum": 21,
+   "cumtot": 21,
+   "yrank": 17,
+   "ytot": 17,
+   "icons": [
+    "icons/faces/czn/2026-12-23-3da941.webp"
+   ],
+   "accent": "#536dac",
+   "bar": "#2e4fa8"
   }
  ]
 }
