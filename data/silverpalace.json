@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://game-i.daa.jp/?%E3%82%AC%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90/%E7%99%BD%E9%8A%80%E3%81%AE%E5%9F%8E",
  "banners_from": "game-i",
- "updated": "2026-12-22T21:42:36Z",
+ "updated": "2026-12-23T20:43:46Z",
  "count": 1,
  "now": {
-  "ios": 76,
-  "android": 15,
-  "month": 141,
-  "next_add": 14848896,
+  "ios": 87,
+  "android": 18,
+  "month": 140,
+  "next_add": 15040606,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -71,7 +71,7 @@
     66,
     70,
     79,
-    null,
+    93,
     null,
     null,
     null,
@@ -83,14 +83,14 @@
   }
  },
  "monthly": {
-  "2026-12": 2.67
+  "2026-12": 2.8
  },
  "banners": [
   {
    "name": "シンデレラ",
    "start": "2026-12-14",
    "end": "2027-01-04",
-   "rev": 2.67,
+   "rev": 2.8,
    "yrank": 1,
    "ytot": 1,
    "cum": 1,
@@ -110,7 +110,8 @@
     66,
     66,
     70,
-    79
+    79,
+    93
    ],
    "agents": [
     "Cinderella"

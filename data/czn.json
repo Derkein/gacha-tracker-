@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://page.onstove.com/chaoszeronightmare/jp",
  "banners_from": "official",
- "updated": "2026-12-22T21:39:51Z",
+ "updated": "2026-12-23T20:40:38Z",
  "count": 21,
  "now": {
-  "ios": null,
-  "android": null,
-  "month": 268,
-  "next_add": 2756900,
+  "ios": 97,
+  "android": 189,
+  "month": 255,
+  "next_add": 14417446,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -71,7 +71,7 @@
     null,
     null,
     null,
-    null,
+    113,
     null,
     null,
     null,
@@ -83,7 +83,7 @@
   }
  },
  "monthly": {
-  "2026-12": 1.08,
+  "2026-12": 1.21,
   "2026-11": 2.27,
   "2026-10": 2.64,
   "2026-09": 1.19,
@@ -842,9 +842,9 @@
    "rev_month_ym": {
     "2026-07": 0.6169
    },
-   "cum": 19,
+   "cum": 20,
    "cumtot": 21,
-   "yrank": 15,
+   "yrank": 16,
    "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-07-08-7b8b3b.webp"
@@ -1044,9 +1044,9 @@
     "2026-09": 0.0246,
     "2026-10": 1.0201
    },
-   "cum": 20,
+   "cum": 21,
    "cumtot": 21,
-   "yrank": 16,
+   "yrank": 17,
    "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-09-30-ff2662.webp"
@@ -1113,7 +1113,7 @@
     null
    ],
    "rev": 2.2719,
-   "rev_month": 3.1326,
+   "rev_month": 3.1337,
    "rev_ym": {
     "2026-10": 1.5701,
     "2026-11": 0.7018,
@@ -1122,7 +1122,7 @@
    "rev_month_ym": {
     "2026-10": 1.6199,
     "2026-11": 1.4828,
-    "2026-12": 0.0298
+    "2026-12": 0.031
    },
    "cum": 2,
    "cumtot": 21,
@@ -1172,14 +1172,14 @@
     null
    ],
    "rev": 0.3215,
-   "rev_month": 0.817,
+   "rev_month": 0.8181,
    "rev_ym": {
     "2026-11": 0.3215,
     "2026-12": 0.0
    },
    "rev_month_ym": {
     "2026-11": 0.7872,
-    "2026-12": 0.0298
+    "2026-12": 0.031
    },
    "cum": 13,
    "cumtot": 21,
@@ -1228,13 +1228,13 @@
     null,
     null
    ],
-   "rev": 0.2752,
-   "rev_month": 0.9878,
+   "rev": 0.2856,
+   "rev_month": 1.0251,
    "rev_ym": {
-    "2026-12": 0.2752
+    "2026-12": 0.2856
    },
    "rev_month_ym": {
-    "2026-12": 0.9878
+    "2026-12": 1.0251
    },
    "cum": 14,
    "cumtot": 21,
@@ -1256,20 +1256,24 @@
     "Ethea"
    ],
    "en": "Ethea",
-   "source_url": "https://page.onstove.com/chaoszeronightmare/jp/view/14690724",
+   "source_url": "https://page.onstove.com/chaoszeronightmare/jp/view/14684927",
    "rerun": false,
    "ongoing": true,
-   "rev": 0.0,
-   "rev_month": 0.0326,
+   "rank_series": [
+    null,
+    113
+   ],
+   "rev": 0.0892,
+   "rev_month": 0.123,
    "rev_ym": {
-    "2026-12": 0.0
+    "2026-12": 0.0892
    },
    "rev_month_ym": {
-    "2026-12": 0.0326
+    "2026-12": 0.123
    },
-   "cum": 21,
+   "cum": 19,
    "cumtot": 21,
-   "yrank": 17,
+   "yrank": 15,
    "ytot": 17,
    "icons": [
     "icons/faces/czn/2026-12-23-3da941.webp"
