@@ -1295,7 +1295,7 @@ function renderStats(){
   // "updated" = the latest day Qimai has been read for (China calendar): game-i's own stamp is
   // taken after midnight JST, so it reads a day ahead of the data it actually covers
   const upd = (state.qimai && state.qimai.meta && state.qimai.meta.last) || new Date(state.data.updated).toISOString().slice(0,10);
-  $("#updated").textContent=`sources: ${srcs} · updated ${upd}`;
+  $("#updated").innerHTML=`<span class="upd-src">sources: ${esc(srcs)} · </span>updated ${esc(upd)}`;
 }
 
 function esc(s){return (s||"").replace(/[&<>"'`]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","`":"&#96;"}[c]));}
@@ -1340,6 +1340,9 @@ function poolBanners(){
   return b.filter(x=>sel.includes(state.graphDim==="version" ? versionOf(x) : String(x.year)));
 }
 
+// Phone-width layout (style.css's max-width:640px block). The banner-window charts are drawn in a
+// narrower, taller box there: a 680-wide drawing squeezed into a phone made the labels ~5px.
+const isPhone = () => matchMedia("(max-width:640px)").matches;
 // ---- avatars ----
 // No inline onerror handlers: image fallbacks are handled by one delegated
 // listener (below), so a strict CSP with no 'unsafe-inline' script can apply and
@@ -2565,7 +2568,7 @@ function render(){
   webStoreBox(showNote);
   $("#cnnote").hidden = !(showNote && state.dataSource==="cn");
   if($("#qmnote")) $("#qmnote").hidden = !(showNote && state.dataSource==="qimai");
-  fxNote(showNote);
+  fxNote(showNote); foldNotes();
   simNote();
   if(!srcHasData()){ $("#chartwrap").hidden=false; $("#tablewrap").hidden=true; $("#chart").innerHTML=noDataHTML(); return; }
   if(state.table){ buildTable(); return; }
@@ -3745,7 +3748,7 @@ function rankCurveSVG(b){
   const lifted=full.map((v,i)=>[i,v]).filter(([i])=>isL(i));
   const worst=Math.max(...known.map(([,v])=>v), ...lifted.map(([,v])=>v));
   const ymax = worst<=10?10 : worst<=20?20 : worst<=30?30 : worst<=50?50 : worst<=100?100 : 200;
-  const W=680,H=230,ML=38,MR=14,MT=16,MB=26, pW=W-ML-MR, pH=H-MT-MB;
+  const ph=isPhone(), W=ph?340:680,H=230,ML=38,MR=14,MT=16,MB=26, pW=W-ML-MR, pH=H-MT-MB, dr=ph?2:3;
   const xOf=i=> n>1 ? ML+(i/(n-1))*pW : ML+pW/2;
   const yOf=r=> MT+((r-1)/(ymax-1))*pH;                 // rank 1 at top
   const gridR=[...new Set([1,Math.round(ymax/4),Math.round(ymax/2),Math.round(3*ymax/4),ymax])];
@@ -3757,15 +3760,15 @@ function rankCurveSVG(b){
   let d="",pen=false;
   s.forEach((v,i)=>{ if(v==null){pen=false;return;} const x=xOf(i),y=yOf(v);
     d+=`${pen?"L":"M"}${x.toFixed(1)} ${y.toFixed(1)}`; pen=true; });
-  const dots=known.map(([i,v])=>`<circle class="rc-dot" cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="3"/>`).join("");
+  const dots=known.map(([i,v])=>`<circle class="rc-dot" cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${dr}"/>`).join("");
   const [pi,pv]=known.reduce((a,c)=>c[1]<a[1]?c:a);
   const peak=`<circle class="rc-peak" cx="${xOf(pi).toFixed(1)}" cy="${yOf(pv).toFixed(1)}" r="5"/>`+
-    `<text class="rc-peaklbl" x="${xOf(pi).toFixed(1)}" y="${(yOf(pv)-9).toFixed(1)}" text-anchor="middle">peak #${pv}</text>`;
+    `<text class="rc-peaklbl" x="${xOf(pi).toFixed(1)}" y="${(yOf(pv)-9).toFixed(1)}" text-anchor="${!ph?"middle":xOf(pi)>W*0.8?"end":xOf(pi)<W*0.2?"start":"middle"}">peak #${pv}</text>`;
   let d2="",pen2=false;
   full.forEach((v,i)=>{ if(!isL(i)){pen2=false;return;}
     if(!pen2 && i>0 && s[i-1]!=null) d2+=`M${xOf(i-1).toFixed(1)} ${yOf(s[i-1]).toFixed(1)}`, pen2=true;
     d2+=`${pen2?"L":"M"}${xOf(i).toFixed(1)} ${yOf(v).toFixed(1)}`; pen2=true; });
-  const ldots=lifted.map(([i,v])=>`<circle class="rc-dot rc-lift" cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="3"/>`).join("");
+  const ldots=lifted.map(([i,v])=>`<circle class="rc-dot rc-lift" cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="${dr}"/>`).join("");
   const hits=[...known,...lifted].map(([i,v])=>`<circle class="rc-hit" data-day="${i}" cx="${xOf(i).toFixed(1)}" cy="${yOf(v).toFixed(1)}" r="9"/>`).join("");
   return `<svg class="rcsvg" viewBox="0 0 ${W} ${H}" role="img" style="--acc:${barColor(b)}">
     ${grid}${d2?`<path class="rc-line rc-lift" d="${d2}"/>`:""}<path class="rc-line" d="${d}"/>${ldots}${dots}${peak}${hits}${xt}</svg>`;
@@ -4197,7 +4200,7 @@ function buildupSVG(bd,b,fmt=G,hitAttr="day"){
   // day Qimai has posted, and the total is that last real cumulative, not a padded 0-day.
   const drawn=days.filter(d=>!d.noData);
   const total=drawn.length?drawn[drawn.length-1].cum:(b.rev||1);
-  const W=680,H=180,ML=52,MR=14,MT=12,MB=26, pW=W-ML-MR, pH=H-MT-MB;
+  const ph=isPhone(), W=ph?340:680,H=ph?210:180,ML=52,MR=14,MT=12,MB=26, pW=W-ML-MR, pH=H-MT-MB, dr=ph?2:3;
   const xOf=i=> n>1 ? ML+(i/(n-1))*pW : ML+pW/2;
   const yOf=v=> MT+(1-v/total)*pH;
   const grid=[0,.25,.5,.75,1].map(fr=>{const v=total*fr,y=yOf(v);
@@ -4208,7 +4211,7 @@ function buildupSVG(bd,b,fmt=G,hitAttr="day"){
     const top=MT+(1-d.add/total)*pH, h=MT+pH-top;
     return `<rect class="bu-bar${d.shared?' shr':''}" x="${(x-bw/2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" rx="2"/>`;}).join("");
   const line=drawn.map((d,k)=>(k?"L":"M")+xOf(d.i).toFixed(1)+" "+yOf(d.cum).toFixed(1)).join(" ");
-  const cdots=drawn.map(d=>`<circle class="rc-dot" cx="${xOf(d.i).toFixed(1)}" cy="${yOf(d.cum).toFixed(1)}" r="3"/>`).join("");
+  const cdots=drawn.map(d=>`<circle class="rc-dot" cx="${xOf(d.i).toFixed(1)}" cy="${yOf(d.cum).toFixed(1)}" r="${dr}"/>`).join("");
   const hits=drawn.map(d=>`<circle class="rc-hit" data-${hitAttr}="${d.i}" cx="${xOf(d.i).toFixed(1)}" cy="${yOf(d.cum).toFixed(1)}" r="9"/>`).join("");
   const xIdx=[...new Set([0,Math.round((n-1)/2),n-1])];
   const lbl=i=>days[i]&&days[i].iso?isoMD(days[i].iso):dayLabel(i);   // chart's own dates when it carries them
@@ -4474,7 +4477,7 @@ function cnRankSVG(run,b){
   const lifted=run.map((x,i)=>[i,x.game]).filter(([i])=>isL(i));
   const n=run.length, worst=Math.max(...known.map(([,r])=>r), ...lifted.map(([,r])=>r));
   const ymax = worst<=10?10 : worst<=20?20 : worst<=30?30 : worst<=50?50 : worst<=100?100 : 200;
-  const W=680,H=230,ML=38,MR=14,MT=16,MB=26,pW=W-ML-MR,pH=H-MT-MB;
+  const ph=isPhone(), W=ph?340:680,H=230,ML=38,MR=14,MT=16,MB=26,pW=W-ML-MR,pH=H-MT-MB, dr=ph?2:3;
   const xOf=i=> n>1 ? ML+(i/(n-1))*pW : ML+pW/2;
   const yOf=r=> MT+((r-1)/(ymax-1))*pH;
   const grid=[...new Set([1,Math.round(ymax/4),Math.round(ymax/2),Math.round(3*ymax/4),ymax])]
@@ -4486,12 +4489,12 @@ function cnRankSVG(run,b){
   let d="",pen=false;
   run.forEach((x,i)=>{ const r=shown[i]; if(r==null){pen=false;return;} const px=xOf(i),py=yOf(r);
     d+=`${pen?"L":"M"}${px.toFixed(1)} ${py.toFixed(1)}`; pen=true; });
-  const dots=known.map(([i,r])=>`<circle class="rc-dot" cx="${xOf(i).toFixed(1)}" cy="${yOf(r).toFixed(1)}" r="3"/>`).join("");
+  const dots=known.map(([i,r])=>`<circle class="rc-dot" cx="${xOf(i).toFixed(1)}" cy="${yOf(r).toFixed(1)}" r="${dr}"/>`).join("");
   let d2="",pen2=false;
   run.forEach((x,i)=>{ if(!isL(i)){pen2=false;return;}
     if(!pen2 && i>0 && shown[i-1]!=null) d2+=`M${xOf(i-1).toFixed(1)} ${yOf(shown[i-1]).toFixed(1)}`, pen2=true;
     d2+=`${pen2?"L":"M"}${xOf(i).toFixed(1)} ${yOf(x.game).toFixed(1)}`; pen2=true; });
-  const ldots=lifted.map(([i,r])=>`<circle class="rc-dot rc-lift" cx="${xOf(i).toFixed(1)}" cy="${yOf(r).toFixed(1)}" r="3"/>`).join("");
+  const ldots=lifted.map(([i,r])=>`<circle class="rc-dot rc-lift" cx="${xOf(i).toFixed(1)}" cy="${yOf(r).toFixed(1)}" r="${dr}"/>`).join("");
   // days the chart is known but the game wasn't on it: a tick along the bottom
   const below=run.map((x,i)=>x.depth!=null&&shown[i]==null&&!x.byOther
     ? `<line class="grid" x1="${xOf(i).toFixed(1)}" y1="${(H-MB-3).toFixed(1)}" x2="${xOf(i).toFixed(1)}" y2="${(H-MB).toFixed(1)}"/>`:"").join("");
@@ -5711,7 +5714,7 @@ function applyCcy(){
   if(cn) cn.textContent = on ? "Global CN¥→$" : "Global CN¥";
   const bo=$("#dataSrc")&&$("#dataSrc").querySelector('[data-src="both"]');
   if(bo && ok) bo.title=`Japan + China iPhone in one figure: game-i's yen at ${fxLine()}, plus Qimai's China iPhone dollars`;
-  if(state.data) fxNote(!state.table && !rankByScored());
+  if(state.data){ fxNote(!state.table && !rankByScored()); foldNotes(); }
   document.documentElement.classList.toggle("ccy-usd", on);
 }
 // the "Today's prices" toggle (inflation), next to US$
@@ -6657,7 +6660,7 @@ function cmpChartSVG(E,R){
     const lifted = kind==="jp" ? (e.jpLifted||[]) : kind==="cn" ? (e.cnLifted||[]) : [];
     return {name:e.name||e.label, accent:e.dispAccent||e.accent, pts, boost, lifted};
   });
-  const W=720,H=250,ML=52,MR=14,MT=14,MB=26,pW=W-ML-MR,pH=H-MT-MB, n=k;
+  const W=isPhone()?340:720,H=250,ML=52,MR=14,MT=14,MB=26,pW=W-ML-MR,pH=H-MT-MB, n=k;
   const xOf=i=> n>1?ML+(i/(n-1))*pW:ML+pW/2;
   let grid, yOf;
   if(rankMode){
@@ -6970,6 +6973,24 @@ function resetSearch(){ if(searchInput){ searchInput.value=""; } state.search=""
 
 // ---- methodology modal ----
 const infoModal=$("#infoModal");
+// On phones a source note folds to its bold headline plus a "more" button, so the banners start
+// higher up (style.css hides the rest and, on wider screens, the button). Re-run after a render,
+// which rewrites some notes; open/closed is a class on the note itself, so it survives that.
+const FOLD_NOTES=["stnote","cnnote","qmnote","fxnote","webstorenote"];
+function foldNotes(){
+  FOLD_NOTES.forEach(id=>{ const el=$("#"+id); if(!el || el.hidden) return;
+    el.classList.add("foldnote");
+    let bt=el.querySelector(".note-more");
+    if(!bt){ bt=document.createElement("button"); bt.type="button"; bt.className="note-more"; el.appendChild(bt); }
+    const open=el.classList.contains("open");
+    bt.textContent=open?"less":"more"; bt.setAttribute("aria-expanded",open);
+  });
+}
+document.addEventListener("click",e=>{
+  const bt=e.target.closest(".note-more"); if(!bt) return;
+  bt.parentElement.classList.toggle("open"); foldNotes();
+});
+$("#aboutBtn").onclick=()=>{ const on=$(".hd-main").classList.toggle("open"); $("#aboutBtn").setAttribute("aria-expanded",on); };
 // the source note for converted dollars: the "game-i + Qimai $" view, or game-i / CN shown in US$
 function fxNote(show){
   const el=$("#fxnote"); if(!el) return;
