@@ -12,7 +12,7 @@
 <title>Gacha Revenue Tracker</title>
 <meta name="description" content="Estimated gacha banner revenue over time for Zenless Zone Zero, Honkai: Star Rail, Wuthering Waves, Genshin Impact and Arknights: Endfield. Auto-updated from game-i.daa.jp.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>%F0%9F%8E%B0</text></svg>">
-<link rel="stylesheet" href="style.css?v=422">
+<link rel="stylesheet" href="style.css?v=423">
 </head>
 <body>
 <div class="wrap">
@@ -149,6 +149,7 @@
     <b>Estimated China iPhone revenue.</b> From <a href="https://qimai.cn/" target="_blank" rel="noopener">Qimai&nbsp;(七麦)</a>'s daily <b>China App&nbsp;Store gross</b> revenue estimate, in <b>US$</b> — a model figure ("仅供参考"), iPhone only. Unlike Sensor Tower and CN this is a <b>daily</b> source like game-i, so each banner's total is summed <em>directly</em> from its run days (each concurrent day split between the running banners the same way game-i splits it) — no monthly-share guess. It is <b>China iOS only</b>, so it is smaller than, and not comparable to, the worldwide (Sensor&nbsp;Tower) or all-platform (CN) layers, or game-i's Japan. Updated daily for every game here; games without Qimai data don't show this toggle.
   </div>
   <div class="qmnote fxnote" id="fxnote" hidden></div>
+  <div class="stnote" id="webstorenote" role="note" hidden></div>
   <div class="stnote grnote" id="grnote" hidden>
     <div class="grhead"><b>Daily or monthly?</b>
       <div class="seg grseg" id="revMode">
@@ -259,7 +260,13 @@
     <p><b>Yes — but mostly in the first few days.</b> Each day the banner is live adds that day's estimate from the game's current top-grossing rank. Because a banner spikes to its highest rank at launch and then steadily falls, <b>most of the increase lands in the opening days</b>; after that the daily additions get small and the total barely moves. It stops changing once the game drops out of the tracked ranking (below ~rank 200) or the banner ends.</p>
 
     <h3>What's covered — and what isn't</h3>
-    <p>Japan only, <b>iOS (App Store, incl. iPad) + Android (Google Play)</b>. It <b>excludes</b> overseas stores, PC and browser versions (DMM / mobage / GREE), and merchandise — so a game's true worldwide revenue is meaningfully higher than what you see here.</p>
+    <p>Japan only, <b>iOS (App Store, incl. iPad) + Android (Google Play)</b>. It <b>excludes</b> overseas stores, PC and browser versions (DMM / mobage / GREE), publishers' own web stores, and merchandise — so a game's true worldwide revenue is meaningfully higher than what you see here.</p>
+
+    <h3 id="giWebStore">Genshin's web store — spending these numbers miss</h3>
+    <p>HoYoverse sells top-ups on its <b>own website</b>, the <a href="https://sdk.hoyoverse.com/payment/genshin/ja/index.html" target="_blank" rel="noopener">Top-Up Center (公式チャージセンター)</a>. A purchase there doesn't go through the App Store or Google Play, so it doesn't lift the store rank that game-i works from, and Sensor Tower's app-store estimates don't include it either.</p>
+    <p><b>What changed.</b> The store itself is older, but HoYoverse began promoting it with bonuses on <b>8 April 2026</b>, when Genshin's Version Luna&nbsp;VI opened: <a href="https://www.hoyolab.com/article/44540478" target="_blank" rel="noopener">300 extra Primogems on a first top-up</a>. The offer has been renewed ever since and now adds <a href="https://www.hoyolab.com/article/46775902" target="_blank" rel="noopener">five coupons for 8% extra Primogems</a>, up to 518 per purchase. The <a href="https://www.hoyolab.com/article/47809821" target="_blank" rel="noopener">Version 7.3 round</a> runs until 26 January 2027. Players in Japan get it too.</p>
+    <p><b>How much is missing?</b> Nobody outside HoYoverse knows. It publishes no figure for the store, and we found no outside estimate, so <b>nothing on this site is adjusted for it</b>. game-i's own totals don't show a clear drop: Genshin's April–November 2026 comes to about ¥5.2B, against ¥4.2B a year earlier. That doesn't show the store is small, only that its size can't be read from these numbers. Treat Genshin banners since April 2026 as a <b>minimum</b>, most of all next to older ones.</p>
+    <p><b>Why only Genshin has the warning.</b> It is the only tracked game we found with a bonus on repeat purchases, renewed for every version since April. HoYoverse hasn't said why it started there. <b>Zenless Zone Zero</b> has a lighter version: <a href="https://www.hoyolab.com/article/47628932" target="_blank" rel="noopener">300 Polychromes on a first top-up, plus double store points</a> for one week in December 2026. <b>Star Rail</b> has the same web store, but we found no bonus campaign for it (checked 24 December 2026). Other publishers' web stores haven't been checked.</p>
 
     <h3>How accurate is it?</h3>
     <p>Directional, not exact. game-i itself calls the method <b>どんぶり勘定</b> — a deliberate back-of-the-envelope built from statistics, regression analysis and machine prediction, with <b>no guarantee</b> of matching official figures. Known blind spots it discloses:</p>
@@ -521,7 +528,7 @@
 
 <div class="lightbox" id="lightbox" hidden><img id="lightboxImg" src="" alt=""></div>
 
-<script src="app.js?v=441"></script>
+<script src="app.js?v=442"></script>
 <!-- Cloudflare Web Analytics (cookie-free visitor counts; dashboard: Cloudflare → Web Analytics → derkein.github.io) --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "792b889c446b46f9b77764b05335be45"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -82,6 +82,24 @@ function applyRevMode(data){
 }
 // shown on every game-i view of a game whose banners aren't on game-i (banners_from "official")
 const RECON_WARN = `<p class="bm-note bm-warn recon-warn">⚠ <b>Reconstruction.</b> game-i doesn't list this game's banners (or stopped listing them), so these banner figures are <b>rebuilt by this site</b> from game-i's daily ranks and monthly totals — an estimate of what game-i would show, not game-i's own numbers. <button class="infolink reconlink" type="button">How it's rebuilt ›</button></p>`;
+// HoYoverse's own web Top-Up Center: Genshin gives bonus Primogems there on every banner since
+// Luna VI (HoYoLAB, HoYoverse's "Top-Up Assistant" account). Store-based estimates (game-i, Sensor
+// Tower) can't see those purchases and nobody publishes their size, so the views say so; no figure
+// is adjusted. ZZZ's offers are smaller and Star Rail has none: see #giWebStore in index.html.
+const WEB_STORE = { genshin: { since:"2026-04-08", src:"https://www.hoyolab.com/article/44540478" } };
+const webStoreHits = b => { const w=WEB_STORE[state.tag]; return !!w && b.end>=w.since; };
+function webStoreText(b){
+  const w=WEB_STORE[state.tag];
+  return `⚠ <b>${b?"Some spending on this banner isn't counted.":`${esc(gameName())} banners since April 2026 are probably undercounted.`}</b> `
+    + `Since <b>${per(w.since)}</b> HoYoverse has been offering bonus Primogems to players who pay on its <b>own website</b> instead of the App Store or Google Play (<a href="${w.src}" target="_blank" rel="noopener">HoYoverse's notice</a>). `
+    + `Store-based estimates can't see those purchases, and no one publishes how much they come to, so be careful comparing with older banners. <button class="infolink webstorelink" type="button">More on this ›</button>`;
+}
+const webStoreNote = b => webStoreHits(b) ? `<p class="bm-note bm-warn">${webStoreText(b)}</p>` : "";
+function webStoreBox(show){
+  const el=$("#webstorenote"); if(!el) return;
+  const on = show && state.data && state.data.banners.some(webStoreHits) && ["gamei","both","st"].includes(state.dataSource);
+  el.hidden=!on; if(on) el.innerHTML=webStoreText();
+}
 // why game-i's two numbers differ — the short version of "How these numbers work"
 const grWhy = `<span class="grwhy"><b>Why the two differ:</b> game-i's <b>monthly total</b> and its <b>banner figures</b> come from two parts of its system. Since 2021 the monthly total is built from a <b>"virtual top 1000"</b> (Apple's games and genre charts fill in places below #200), so it keeps counting a game that has left the overall chart. The banner analysis (2019) still uses the game's <b>overall top-200 rank</b>, so a banner stops growing the day its game drops below #200. The more time a game spends below #200, the bigger the gap. <button class="infolink grwhylink" type="button">More in How these numbers work ›</button></span>`;
 const GRNOTE_MIN = 4;      // keep in step with revSplit
@@ -2544,6 +2562,7 @@ function render(){
   const showNote = !state.table && !rankByScored();      // a scored ranking explains its own sources
   $("#stnote").hidden = !(showNote && state.dataSource==="st");
   grNote(showNote && state.dataSource==="gamei");
+  webStoreBox(showNote);
   $("#cnnote").hidden = !(showNote && state.dataSource==="cn");
   if($("#qmnote")) $("#qmnote").hidden = !(showNote && state.dataSource==="qimai");
   fxNote(showNote);
@@ -5320,7 +5339,7 @@ function bannerSTView(b){
     [`${b.year} rank ($)`, r?`#${r.yrank} / ${r.ytot}`:na],
     ["Covered months", st.hasData?`${st.covered}${st.missing?` <span class="muted" style="font-size:12px">/ ${st.covered+st.missing}</span>`:""}`:na],
   ].map(([l,v])=>tileHTML(l,v)).join("");
-  return `<div class="bm-stats">${tiles}</div>${bannerSTBlock(b)}${bannerSTShareBlock(b)}`;
+  return `<div class="bm-stats">${tiles}</div>${st.hasData?webStoreNote(b):""}${bannerSTBlock(b)}${bannerSTShareBlock(b)}`;
 }
 // A banner that opened in the middle of another's run (Argent Flow inside the Tangtang rerun):
 // what each tab does with the days they shared. [{o, newcomer, when, off}] -- `newcomer` is
@@ -5529,6 +5548,7 @@ function openBanner(b, keepStack){
       <span><span class="l">Est. revenue${b.ongoing?" so far":""}</span><div class="v">${state.data.awaiting_gamei && !(b.rev>0) ? "Waiting for game-i" : G(b.rev)}</div></span>
       <span class="sub">Japan · mobile only · ${b.simulated?"simulated until game-i publishes its figure":"game-i's own estimate"}${usdOn()?` · yen at ${esc(fxLine())}`:""}</span></div>
     ${b.simulated?`<p class="bm-note bm-warn"><b>Simulated.</b> ${esc(SIM_TIP)}</p>`:""}
+    ${webStoreNote(b)}
     ${bothLine(b)}
     ${placementLine(b, placeVal.gamei, false, "Japan revenue")}
     ${midRunNoteGi(b)}`;
@@ -6994,9 +7014,9 @@ function showInfoTab(which){
 }
 $("#infoToggle").querySelectorAll("[data-info]").forEach(btn=>btn.onclick=()=>showInfoTab(btn.dataset.info));
 // "More in How these numbers work" under the daily/monthly toggle: open game-i's page at that section
-document.addEventListener("click",e=>{ const l=e.target.closest(".grwhylink,.reconlink"); if(!l) return;
+document.addEventListener("click",e=>{ const l=e.target.closest(".grwhylink,.reconlink,.webstorelink"); if(!l) return;
   showInfoTab("gamei"); infoModal.hidden=false;
-  const h=document.getElementById(l.classList.contains("reconlink")?"giOfficial":"giDailyMonthly");
+  const h=document.getElementById(l.classList.contains("webstorelink")?"giWebStore":l.classList.contains("reconlink")?"giOfficial":"giDailyMonthly");
   if(h) setTimeout(()=>h.scrollIntoView({block:"start"}),30); });
 $("#infoBtn").onclick=()=>{ showInfoTab(state.dataSource==="st"?"st":state.dataSource==="cn"?"cn":state.dataSource==="qimai"?"qimai":state.dataSource==="both"?"both":"gamei"); infoModal.hidden=false; };
 // click a worked-example source image to enlarge it in a lightbox
@@ -7008,6 +7028,7 @@ $("#infoClose").onclick=()=>{ infoModal.hidden=true; };
 infoModal.onclick=e=>{ if(e.target===infoModal) infoModal.hidden=true; };
 addEventListener("keydown",e=>{ if(e.key==="Escape"){
   if(!lightbox.hidden){ lightbox.hidden=true; lightboxImg.src=""; return; }
+  if(!infoModal.hidden){ infoModal.hidden=true; return; }   // sits above the banner window it can open from
   if(!bannerModal.hidden){ closeBanner(); return; }   // step back down the stack first
   if(!periodModal.hidden){ periodModal.hidden=true; return; }   // period detail sits above compare
   const cm=$("#compareModal"); if(cm && !cm.hidden){ cm.hidden=true; return; }

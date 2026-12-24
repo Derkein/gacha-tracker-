@@ -765,6 +765,7 @@ html.scrolling .gscroll, .gscroll:hover{scrollbar-color:var(--base) transparent}
    the banner modal stays above the period modal for the period→banner drill-down */
 #periodModal{z-index:130}
 #bannerModal{z-index:135}
+#infoModal{z-index:150}     /* opened from a link inside the banner window: must sit above it */
 .pd-title{font-size:21.5px; margin:2px 40px 2px 0; letter-spacing:-.02em}
 .pd-subtitle{font-size:14px; color:var(--muted); margin:0 0 14px; font-variant-numeric:tabular-nums}
 .pd-empty{color:var(--muted); padding:20px 0}

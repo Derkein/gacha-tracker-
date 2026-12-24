@@ -384,6 +384,10 @@ function topPlace(g, b){
   if(i>0) return `Across every game, ${MK.b(b)} placed ${MK.n(ord(i+1))} of all the banners on sale.`;
   return t.length>=10 ? `${MK.b(b)} didn't make the month's top ${t.length} across every game.` : "";
 }
+// HoYoverse's web Top-Up Center bonuses for Genshin (since 2026-04-08): purchases the stores can't see.
+// Keep in step with WEB_STORE in app.js
+const webStoreLine = f => f.ym>="2026-04" && f.games.some(g=>g.tag==="genshin")
+  ? ` Genshin's Japan figures leave out top-ups bought on HoYoverse's own website, which has offered <a href="https://www.hoyolab.com/article/44540478" target="_blank" rel="noopener">bonus Primogems</a> since April 2026.` : "";
 function autoBody(g, ym){
   const out=[], p=pct(g.jp,g.jp_prev), hp=histPhrase(g,ym), pm=MONTHS[+prevYm(ym).slice(5)-1];
   if(g.jp){
@@ -562,7 +566,7 @@ function marketHTML(f){
     <div class="mtiles">${mk.jp?tile("jp","Japan",`game-i · App Store + Google Play${usdOn()?` · at ${esc(fxLine())}`:""}`,fmtG(mk.jp.total),mk.jp):""}${mk.cn?tile("cn","China iPhone","Qimai · App Store",fmtUSD(mk.cn.total),mk.cn):""}${zlTile}</div>
     <div class="mcopy">${marketCopy(f).map(t=>`<p>${rich(t)}</p>`).join("")}</div>
     <div class="mcols">${col(mk.jp,"Japan, game by game")}${col(mk.cn,"China iPhone, game by game")}${zl?col(zl,`China 总流水, game by game ${lateTag(false)}`):""}</div>
-    <p class="mnote">Changes compare the games present in both months, so a launch doesn't count as growth. Japan${SHOW_ZL?", China iPhone and 总流水 are":" and China iPhone are"} different measurements of different stores; they are added together only in the <b>Japan + China iPhone</b> figures, in US$ with the yen at ${esc(fxLine())}, also for last month's figures, so a change reads as spending and not as the yen.</p></section>`;
+    <p class="mnote">Changes compare the games present in both months, so a launch doesn't count as growth. Japan${SHOW_ZL?", China iPhone and 总流水 are":" and China iPhone are"} different measurements of different stores; they are added together only in the <b>Japan + China iPhone</b> figures, in US$ with the yen at ${esc(fxLine())}, also for last month's figures, so a change reads as spending and not as the yen.${webStoreLine(f)}</p></section>`;
 }
 // #1 vs #2 over their shared window, so a big lead the runner-up held in one market is said out loud
 function topPairNote(f, t){
