@@ -3258,10 +3258,17 @@
     9,
     11
    ],
-   "icons": [],
-   "agents": [],
+   "icons": [
+    "https://sr.yatta.moe/hsr/assets/UI/avatar/round/1514.png",
+    "https://sr.yatta.moe/hsr/assets/UI/avatar/round/1515.png"
+   ],
+   "agents": [
+    "Ellen",
+    "Astra Yao"
+   ],
    "accent": null,
-   "bar": "#1d31ba"
+   "bar": "#1d31ba",
+   "en": "Ellen & Astra Yao"
   }
  ]
 }
