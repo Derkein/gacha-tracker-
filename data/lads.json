@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://prtimes.jp/main/html/searchrlp/company_id/131862",
  "banners_from": "official",
- "updated": "2026-12-24T00:35:50Z",
+ "updated": "2026-12-24T18:08:21Z",
  "count": 85,
  "now": {
   "ios": null,
   "android": null,
-  "month": 205,
-  "next_add": 3476702,
+  "month": 214,
+  "next_add": 4284178,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -83,7 +83,7 @@
   }
  },
  "monthly": {
-  "2026-12": 1.58,
+  "2026-12": 1.61,
   "2026-11": 2.4,
   "2026-10": 2.3,
   "2026-09": 2.84,
@@ -4331,14 +4331,14 @@
     null
    ],
    "rev": 0.3502,
-   "rev_month": 0.7131,
+   "rev_month": 0.7156,
    "rev_ym": {
     "2026-11": 0.3502,
     "2026-12": 0.0
    },
    "rev_month_ym": {
     "2026-11": 0.5797,
-    "2026-12": 0.1334
+    "2026-12": 0.1359
    },
    "cum": 76,
    "cumtot": 85,
@@ -4381,13 +4381,13 @@
     null,
     null
    ],
-   "rev": 0.4911,
-   "rev_month": 1.048,
+   "rev": 0.5004,
+   "rev_month": 1.0679,
    "rev_ym": {
-    "2026-12": 0.4911
+    "2026-12": 0.5004
    },
    "rev_month_ym": {
-    "2026-12": 1.048
+    "2026-12": 1.0679
    },
    "cum": 64,
    "cumtot": 85,
@@ -4416,7 +4416,7 @@
    ],
    "source_url": "https://wiki.biligame.com/lysk/%E3%80%8C%E4%B8%87%E9%AC%BC%E8%A1%8C%E7%BB%9D%E3%80%8D2026",
    "rerun": true,
-   "ongoing": true,
+   "ongoing": false,
    "rank_series": [
     null,
     160,
@@ -4424,15 +4424,16 @@
     null,
     null,
     null,
+    null,
     null
    ],
-   "rev": 0.0828,
-   "rev_month": 0.3986,
+   "rev": 0.0844,
+   "rev_month": 0.4062,
    "rev_ym": {
-    "2026-12": 0.0828
+    "2026-12": 0.0844
    },
    "rev_month_ym": {
-    "2026-12": 0.3986
+    "2026-12": 0.4062
    },
    "cum": 85,
    "cumtot": 85,
