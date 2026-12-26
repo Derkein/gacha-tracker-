@@ -2527,6 +2527,15 @@
    "det": true,
    "name": "ケーちゃん",
    "v": 2
+  },
+  "icons/banner_art/endfield-rossi-rerun.webp": {
+   "x": 29.0,
+   "y": 48.0,
+   "w": 1000,
+   "h": 506,
+   "det": true,
+   "name": "再現スカウト「#1」ロッシ",
+   "v": 2
   }
  },
  "nte": {
@@ -2636,6 +2645,15 @@
    "h": 1080,
    "det": true,
    "name": "Exe（闇）",
+   "v": 2
+  },
+  "icons/banner_art/nte-nitsa.webp": {
+   "x": 76.2,
+   "y": 27.0,
+   "w": 1216,
+   "h": 684,
+   "det": true,
+   "name": "ニーシャ",
    "v": 2
   }
  },

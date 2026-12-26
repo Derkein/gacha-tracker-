@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://prtimes.jp/main/html/searchrlp/company_id/131862",
  "banners_from": "official",
- "updated": "2026-12-25T21:31:32Z",
+ "updated": "2026-12-26T03:42:41Z",
  "count": 85,
  "now": {
   "ios": null,
   "android": null,
   "month": 217,
-  "next_add": 1720714,
+  "next_add": 1823725,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -4360,6 +4360,7 @@
     "Immortal's Lullaby"
    ],
    "en": "Immortal's Lullaby",
+   "title_en": "Immortal's Lullaby",
    "leads": [
     "Xavier"
    ],
