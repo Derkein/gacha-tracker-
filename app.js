@@ -1498,14 +1498,15 @@ function computeSharing(){
   }
   computeSharingCN(all);
 }
-// The same overlap, on the CHINA calendar, for a game whose China edition ran its own banner
-// order (cnSchedule): there a banner's China run can be months away from its global one, so
-// the global overlap says nothing about who it shared China days with. Each banner's China run
+// The same overlap in CHINA, by what Qimai recorded each day: Japan's rank curve says nothing
+// about how much of a banner's China money came on shared days (Rossi's rerun: all of its Japan
+// revenue, but not all of its China revenue, fell in Kay's run), and where the China edition ran
+// its own banner order (cnSchedule) even the shared days differ. Each banner's China run
 // is the window build_qimai gave it (qimai.json start + daily length); days are weighted by
 // the real Qimai figure. Used for the Qimai view's hatching and shared/solo split.
 function computeSharingCN(all){
   const g=state.qimai&&state.qimai.games&&state.qimai.games[state.tag];
-  if(!g || !g.cn_schedule){ all.forEach(b=>{ delete b._shareCN; }); return; }
+  if(!g || !g.banners){ all.forEach(b=>{ delete b._shareCN; }); return; }
   const DAY=864e5, win=b=>{ const e=g.banners[b._i]; if(!e||!e.daily||!e.daily.length) return null;
     const s=Date.parse(e.start); return {s, e:s+(e.daily.length-1)*DAY, d:e.daily}; };
   const W=new Map(all.map(b=>[b,win(b)]));
@@ -1515,18 +1516,29 @@ function computeSharingCN(all){
     for(let t=w.s,i=0; t<=w.e; t+=DAY,i++){
       runDays++; const v=w.d[i]||0; tot+=v;
       // a changeover day (one run ends the day the other starts) isn't real sharing
-      const others=all.filter(o=>{ const x=W.get(o); return o!==b && x && x.s<=t && t<=x.e && x.s!==w.e && x.e!==w.s; });
+      const others=all.filter(o=>{ const x=W.get(o); return o!==b && x && x.s<=t && t<=x.e && x.s!==w.e && x.e!==w.s
+        && (g.cn_schedule || !o.periods || runsOn(o,t)); });      // not while the other one was paused
       if(others.length){ sharedDays++; shared+=v; maxN=Math.max(maxN,others.length+1); others.forEach(o=>withMap.set(o,(withMap.get(o)||0)+1)); }
     }
     const revFrac=tot?shared/tot:0;
     b._shareCN={days:sharedDays, totalDays:runDays, maxN, revFrac, sharedRev:b.rev*revFrac, soloRev:b.rev*(1-revFrac),
-      on:sharedDays>=SHARE_MIN_DAYS,
+      // a co-run too young for three days still counts once the global one does (computeSharing)
+      on:sharedDays>=SHARE_MIN_DAYS || (!g.cn_schedule && sharedDays>0 && !!(b._share&&b._share.on)),
       with:[...withMap.entries()].sort((a,c)=>c[1]-a[1]).map(([o,d])=>({o, name:(o.agents&&o.agents.length?o.agents.join(" & "):o.name), days:d}))};
   }
 }
-// the overlap figure that matches what's on screen: the China one in the Qimai view of a
-// cnSchedule game, game-i's global one everywhere else
-const shareFor = b => (state.dataSource==="qimai" && b._shareCN!==undefined) ? b._shareCN : b._share;
+// the overlap figure that matches what's on screen: China's in the Qimai view, game-i's in the
+// others, and the two weighted by their revenue in game-i + Qimai
+function shareFor(b){
+  const src=state.dataSource; if(src!=="qimai" && src!=="both") return b._share;
+  if(b._shareCN===undefined && state.qimai) computeSharingCN(state.data.banners.filter(x=>!x._synthetic));
+  const c=b._shareCN; if(c===undefined) return b._share;
+  if(src==="qimai") return c;
+  const j=b._share, x=bannerBoth(b), q=bannerQimai(b), qv=q.hasData?q.total:0, jv=Math.max(0,x.total-qv);
+  if(!c||!qv) return j;
+  if(!j||!jv) return c;
+  return {...j, on:j.on||c.on, revFrac:((j.on?j.revFrac*jv:0)+(c.on?c.revFrac*qv:0))/(jv+qv)};
+}
 
 // ---- bar rows (timeline / ranking) with FLIP reordering ----
 // value shown/ranked for a banner under the current data source (game-i yen vs Sensor Tower USD)
@@ -1545,13 +1557,19 @@ function bLabel(b){ return (GENERIC_GACHA.test(b.name||"") && b.agents && b.agen
 // A banner game-i has listed but not figured yet (its first day or two): scripts/scrape.py
 // simulate_unlisted() estimates it with game-i's own rules until game-i publishes its number.
 const SIM_TIP = "game-i lists this banner but hasn't published its figure yet, so this is simulated with game-i's own method (the game's monthly total split over the days by chart rank, a handover day shared with the outgoing banner). game-i's figure replaces it on the next refresh after it's out.";
-// a rerun game-i has no row for, because it counts it inside the banner it ran alongside
-// (scrape.py EXTRA_BANNERS): its own row holds only the days after that banner ended
+// a rerun game-i has no row for, because it counts it inside the banner it ran alongside: the
+// days both were up are split between the two by game-i's rule (scrape.py figure_extra)
+const extraHost = b => (state.data.banners||[]).find(o=>o!==b && o.name.split("&")[0]===b.extra.within && o.start<=b.start && b.start<=o.end);
+const shortName = b => b.agents&&b.agents.length ? b.agents[0] : b.name;
 function extraNote(b){
-  if(!b||!b.extra) return "";
-  const w=(state.data.banners||[]).find(o=>o.name.split("&")[0]===b.extra.within), nm=w&&w.agents&&w.agents.length?w.agents[0]:b.extra.within;
-  const d=s=>`${MONTHS[+s.slice(5,7)-1]} ${+s.slice(8,10)}`;
-  return `Japan: game-i doesn't list this rerun. It counts the days up to ${w?d(w.end):d(b.extra.count_from)} inside ${nm}'s banner. This row holds the days from ${d(b.extra.count_from)} on, worked out with game-i's own method, so nothing is counted twice. Days below Japan's top 200 count as ¥0.`;
+  if(!b) return "";
+  if(b.extra){ const w=extraHost(b);
+    return `Japan: game-i doesn't list this rerun and counts it inside ${w?shortName(w):b.extra.within}'s banner. The days both were up are split between them here by game-i's own rule (evenly, first day +80%, last day −80%).`; }
+  const x=b.rev_gamei!=null && (state.data.banners||[]).find(o=>o.extra && extraHost(o)===b);
+  if(!x) return "";
+  // moved = that rerun's part of game-i's figure, at the rerun's own exchange rate / price level
+  const raw=o=>o._rev0!==undefined?o._rev0:o.rev, moved=raw(x)>0 ? x.rev*Math.min(1,(b.rev_gamei-raw(b))/raw(x)) : 0;
+  return `game-i's own total for this banner is ${G(b.rev+moved)}, because it also counts the ${shortName(x)} rerun that ran alongside from ${MONTHS[+x.start.slice(5,7)-1]} ${+x.start.slice(8,10)}. The days both were up are split between them here by game-i's own rule, so ${G(moved)} moved to that rerun's row.`;
 }
 const simBadge = b => b && b.simulated ? `<span class="partialbadge" title="${esc(SIM_TIP)}">simulated</span>` : "";
 // Game-level warning while a banner is simulated: shown in every view and source, since a simulated
@@ -5372,11 +5390,8 @@ const pairLine = (b,p) => p.nw===b
   ? `This banner opened on <b>${esc(per(p.when))}</b>, in the middle of <b>${bnName(p.inc)}</b>'s run`
   : `<b>${bnName(p.nw)}</b>${p.nw.rerun?" (rerun)":""} opened on <b>${esc(per(p.when))}</b>, in the middle of this run`;
 function midRunNoteGi(b){
-  // a pair with an unlisted rerun isn't split by game-i: the listed banner has all of those days
-  const pairs=midRunPairs(b), xs=pairs.filter(p=>p.nw.extra||p.inc.extra), ps=pairs.filter(p=>!xs.includes(p));
-  const xn=xs.filter(p=>p.nw!==b && p.nw.extra).map(p=>`<p class="bm-note bm-mid"><b>Includes a rerun.</b> ${pairLine(b,p)}. game-i counts that rerun inside this banner, so this figure holds every day both were up. The rerun's own row starts from the day after.</p>`).join("");
-  if(!ps.length) return xn;
-  return xn+`<p class="bm-note bm-mid"><b>Shared run.</b> ${ps.map(p=>pairLine(b,p)).join(". ")}. game-i ranks the game, not the banner, so on the days they overlap both carry the same chart rank, and game-i splits each of those days between them (equally, first day +80%, last day −80%). This banner's figure, and its daily build-up below, are its share of those days.</p>`;
+  const ps=midRunPairs(b); if(!ps.length) return "";
+  return `<p class="bm-note bm-mid"><b>Shared run.</b> ${ps.map(p=>pairLine(b,p)).join(". ")}. game-i ranks the game, not the banner, so on the days they overlap both carry the same chart rank, and game-i splits each of those days between them (equally, first day +80%, last day −80%). This banner's figure, and its daily build-up below, are its share of those days.</p>`;
 }
 function midRunNoteQm(b){
   const ps=midRunPairs(b); if(!ps.length) return "";
@@ -5560,9 +5575,9 @@ function openBanner(b, keepStack){
       : `<p class="bm-note bm-recon">game-i publishes one figure per banner: its estimate of what the banner earned from mobile gacha <b>in Japan</b>, in its own "G" unit (1億G ≈ ¥100 million). It is the only per-banner revenue anyone publishes, which is why the other tabs lean on its shape.</p>`}
     <div class="bm-headline">
       <span><span class="l">Est. revenue${b.ongoing?" so far":""}</span><div class="v">${state.data.awaiting_gamei && !(b.rev>0) ? "Waiting for game-i" : G(b.rev)}</div></span>
-      <span class="sub">Japan · mobile only · ${b.simulated?"simulated until game-i publishes its figure":b.extra?"worked out with game-i's method":"game-i's own estimate"}${usdOn()?` · yen at ${esc(fxLine())}`:""}</span></div>
+      <span class="sub">Japan · mobile only · ${b.simulated?"simulated until game-i publishes its figure":extraNote(b)?"game-i's estimate, split with the rerun it includes":"game-i's own estimate"}${usdOn()?` · yen at ${esc(fxLine())}`:""}</span></div>
     ${b.simulated?`<p class="bm-note bm-warn"><b>Simulated.</b> ${esc(SIM_TIP)}</p>`:""}
-    ${b.extra?`<p class="bm-note bm-warn"><b>Rerun not listed by game-i.</b> ${esc(extraNote(b))}</p>`:""}
+    ${extraNote(b)?`<p class="bm-note bm-warn"><b>${b.extra?"Rerun not listed by game-i.":"Split with a rerun."}</b> ${esc(extraNote(b))}</p>`:""}
     ${webStoreNote(b)}
     ${bothLine(b)}
     ${placementLine(b, placeVal.gamei, false, "Japan revenue")}

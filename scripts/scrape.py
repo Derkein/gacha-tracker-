@@ -431,14 +431,14 @@ def official_revenue(apid, banners, monthly):
             b["yrank"], b["ytot"] = i + 1, len(yr)
 
 
-# Banners game-i leaves out of its list because it counts them inside another one (its note on
+# Reruns game-i leaves out of its list because it counts them inside another banner (its note on
 # ケーちゃん: "同時開催の再現スカウト（ギルベルタ、12/16からロッシ）は…このガチャに含めています"), but which
-# run on after that banner ends, when nothing else is up. They get a row of their own with their
-# real dates; `count_from` is the first day the other banner doesn't already hold, so no day is
-# counted twice. `match`: once game-i lists the character itself around that date, its row wins.
+# run on after that banner ends. They get a row of their own, and the days both were up are split
+# between the two by game-i's rule (figure_extra), like any two banners it does list. `match`:
+# once game-i lists the character itself around that date, its row wins.
 EXTRA_BANNERS = {"endfield": [{
     "name": "再現スカウト「#1」ロッシ", "match": "ロッシ", "start": "2026-12-16", "end": "2027-01-07",
-    "count_from": "2026-12-24", "within": "ケーちゃん", "related": "★6 ロッシ",
+    "within": "ケーちゃん", "related": "★6 ロッシ",
     "banner_img": "icons/banner_art/endfield-rossi-rerun.webp"}]}
 
 
@@ -451,38 +451,51 @@ def add_extra(tag, banners):
         banners.append({"name": x["name"], "start": x["start"], "end": x["end"], "rev": 0.0,
                         "yrank": None, "ytot": None, "cum": None, "cumtot": None, "year": s.year,
                         "related": x["related"], "banner_img": x["banner_img"],
-                        "extra": {"within": x["within"], "count_from": x["count_from"]}})
+                        "extra": {"within": x["within"]}})
     banners.sort(key=lambda b: (b["start"], b["name"]))
     return banners
 
 
 def figure_extra(apid, banners, monthly):
-    """Revenue of the extra banners by game-i's own rules (official_revenue), from `count_from` on.
-    `periods` tells the site and build_qimai.py which days are theirs; rank_series keeps the
-    whole run. Every other banner keeps game-i's published figure."""
+    """Revenue of the extra banners. game-i's figure for the banner they are counted inside is
+    spread over that banner's days by rank, and each day both were up is split by game-i's rule
+    (evenly, first day x1.8, last day x0.2): the extra banner's part moves to its own row, so the
+    two still add up to game-i's figure (kept as `rev_gamei`). Days after that banner ended come
+    from official_revenue. Every other banner keeps game-i's published figure."""
     import copy
+    D = date.fromisoformat
     todo = [b for b in banners if b.get("extra")]
     today = _jst_now().date()
+    known = [o for o in banners if o not in todo]
+
+    def share(b, d, group):
+        wt = lambda o: 1.8 if d == D(o["start"]) else (0.2 if d == D(o["end"]) else 1.0)
+        on = [o for o in group if D(o["start"]) <= d <= D(o["end"])]
+        return wt(b) / sum(wt(o) for o in on) if b in on else 0.0
+
     for b in todo:
-        cf = b["extra"]["count_from"]
-        b["periods"] = [[cf, b["end"]]]
-        if date.fromisoformat(cf) <= today and b.get("rank_series"):
-            ctx = [copy.deepcopy(o) for o in banners if o is not b and o["end"] >= cf]
+        host = next((o for o in known if o["name"].split("&")[0] == b["extra"]["within"]
+                     and o["start"] <= b["start"] <= o["end"]), None)
+        if host and host.get("rank_series"):
+            days = [(D(host["start"]) + timedelta(days=i), rank_value(r)) for i, r in enumerate(host["rank_series"])]
+            tot = sum(v * share(host, d, known) for d, v in days)
+            if tot > 0:
+                keep = sum(v * share(host, d, known + [b]) for d, v in days)
+                host["rev_gamei"] = host["rev"]
+                host["rev"] = round(host["rev_gamei"] * keep / tot, 4)
+                b["rev"] = round(host["rev_gamei"] - host["rev"], 4)
+        cf = D(host["end"]) + timedelta(days=1) if host else D(b["start"])
+        after = (b.get("rank_series") or [])[(cf - D(b["start"])).days:]
+        if cf <= today and any(v is not None for v in after):      # never on the chart = 0, as on game-i
             me = copy.deepcopy(b)
-            skip = (date.fromisoformat(cf) - date.fromisoformat(b["start"])).days
-            me["start"], me["rank_series"] = cf, b["rank_series"][skip:]
-            if any(v is not None for v in me["rank_series"]):      # never on the chart = 0, as on game-i
-                official_revenue(apid, ctx + [me], monthly)
-                b["rev"] = me["rev"]
-        known = [o for o in banners if o not in todo]
-        yr = [o for o in known if o["year"] == b["year"]]
-        b["yrank"], b["ytot"] = 1 + sum(o["rev"] > b["rev"] for o in yr), len(yr) + 1
-        b["cum"], b["cumtot"] = 1 + sum(o["rev"] > b["rev"] for o in known), len(known) + 1
-        for o in known:                       # game-i's own ranks, with this row counted in
-            if o.get("cum"):
-                o["cum"] += o["rev"] < b["rev"]; o["cumtot"] += 1
-            if o["year"] == b["year"] and o.get("yrank"):
-                o["yrank"] += o["rev"] < b["rev"]; o["ytot"] += 1
+            me["start"], me["rank_series"] = cf.isoformat(), after
+            official_revenue(apid, [copy.deepcopy(o) for o in known if o["end"] >= me["start"]] + [me], monthly)
+            b["rev"] = round(b["rev"] + me["rev"], 4)
+    if todo:                                      # game-i's two rankings, with these rows counted in
+        for grp, r, n in [(banners, "cum", "cumtot")] + [([o for o in banners if o["year"] == y], "yrank", "ytot")
+                                                       for y in {b["year"] for b in todo}]:
+            for i, o in enumerate(sorted(grp, key=lambda o: -o["rev"])):
+                o[r], o[n] = i + 1, len(grp)
     return len(todo)
 
 
