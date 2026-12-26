@@ -153,5 +153,15 @@
  "Exe（闇）": {
   "en": "Exe",
   "why": "NTE 2026-12-02; the （闇） suffix keeps the wiki search from finding the Exe page"
+ },
+ "再現スカウト「#1」ロッシ": {
+  "en": "Rossi",
+  "art": "https://appmedia.jp/wp-content/uploads/2026/11/221239_xnf0g.webp",
+  "box": [
+   0.29,
+   0.4,
+   0.3
+  ],
+  "why": "Endfield Dec 2026 rerun row (scrape.py EXTRA_BANNERS); hand-boxed on its own banner art"
  }
 }

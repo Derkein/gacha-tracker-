@@ -188,6 +188,10 @@ for tag in GAMES:
             # indexed by run-day, not calendar, so it stays valid under the shift.
             j = (d - bi["cn0"]).days
             if 0 <= j < bi["len"] + bi["ext"]:
+                # a day outside the banner's `periods` (paused, or counted inside another banner:
+                # scrape.py EXTRA_BANNERS) isn't its day, so it takes no equal share of it either
+                if banners[bi["idx"]].get("periods") and not on(spans[bi["idx"]], bi["start"] + datetime.timedelta(days=j)):
+                    continue
                 w = bi["gid"][j] if j < bi["len"] else 0.0   # ahead-tail days have no game-i weight
                 run.append((bi["idx"], j, w))
         # a CN_SCHEDULE day is filed under the GLOBAL month of the banner it goes to (that

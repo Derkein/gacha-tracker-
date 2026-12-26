@@ -1545,6 +1545,14 @@ function bLabel(b){ return (GENERIC_GACHA.test(b.name||"") && b.agents && b.agen
 // A banner game-i has listed but not figured yet (its first day or two): scripts/scrape.py
 // simulate_unlisted() estimates it with game-i's own rules until game-i publishes its number.
 const SIM_TIP = "game-i lists this banner but hasn't published its figure yet, so this is simulated with game-i's own method (the game's monthly total split over the days by chart rank, a handover day shared with the outgoing banner). game-i's figure replaces it on the next refresh after it's out.";
+// a rerun game-i has no row for, because it counts it inside the banner it ran alongside
+// (scrape.py EXTRA_BANNERS): its own row holds only the days after that banner ended
+function extraNote(b){
+  if(!b||!b.extra) return "";
+  const w=(state.data.banners||[]).find(o=>o.name.split("&")[0]===b.extra.within), nm=w&&w.agents&&w.agents.length?w.agents[0]:b.extra.within;
+  const d=s=>`${MONTHS[+s.slice(5,7)-1]} ${+s.slice(8,10)}`;
+  return `Japan: game-i doesn't list this rerun. It counts the days up to ${w?d(w.end):d(b.extra.count_from)} inside ${nm}'s banner. This row holds the days from ${d(b.extra.count_from)} on, worked out with game-i's own method, so nothing is counted twice. Days below Japan's top 200 count as ¥0.`;
+}
 const simBadge = b => b && b.simulated ? `<span class="partialbadge" title="${esc(SIM_TIP)}">simulated</span>` : "";
 // Game-level warning while a banner is simulated: shown in every view and source, since a simulated
 // banner's game-i figure also feeds its shares in the other layers.
@@ -1559,7 +1567,7 @@ function rowHTML(b,rank,max){
   const stMode=state.dataSource==="st";
   const c=barColor(b), [bl,bd]=barShades(c);
   const en=b.agents&&b.agents.length?b.agents.join(" & "):"";
-  const rr=b.rerun?`<span class="rr" title="Rerun banner">↻ rerun</span>`:"";
+  const rr=b.rerun?`<span class="rr" title="${esc(b.extra?"Rerun banner — "+extraNote(b):"Rerun banner")}">↻ rerun</span>`:"";
   const sh=shareFor(b);
   const shSeg = sh&&sh.on
     ? `<span class="shared" style="width:${Math.min(100,Math.round(sh.revFrac*100))}%" title="~${Math.round(sh.revFrac*100)}% of this run's revenue was split equally with a concurrent banner"></span>` : "";
@@ -1886,7 +1894,7 @@ function scoreSrcValue(b, k){
 function scoredRowHTML(b, pos, fillPct, valStr, statHTML, chartMode){
   const c=barColor(b), [bl,bd]=barShades(c), m=pos<=3?` m${pos}`:"";
   const en=b.agents&&b.agents.length?b.agents.join(" & "):"";
-  const rr=b.rerun?`<span class="rr" title="Rerun banner">↻ rerun</span>`:"";
+  const rr=b.rerun?`<span class="rr" title="${esc(b.extra?"Rerun banner — "+extraNote(b):"Rerun banner")}">↻ rerun</span>`:"";
   const ran=Math.min((onRunDays(b, b.rank_series||[])||[]).length, runLength(b));
   const live=b.ongoing?`<span class="rr" title="Still running — day ${ran} of ${runLength(b)}. Its score is provisional until the run is over: early days sit near the peak.">● live · day ${ran}</span>`:"";
   const short=shortListing(b)?`<span class="rr" title="game-i lists this banner for only ${runLength(b)} days — shorter than this game's usual run (another banner took over the listing while it may still have been up). In the chart scores the rest of a usual run is projected from its last listed rank at its own decay pace, so it isn't scored on its strongest days alone; its revenue totals only cover the listed days.">${runLength(b)}-day listing</span>`:"";
@@ -5364,8 +5372,11 @@ const pairLine = (b,p) => p.nw===b
   ? `This banner opened on <b>${esc(per(p.when))}</b>, in the middle of <b>${bnName(p.inc)}</b>'s run`
   : `<b>${bnName(p.nw)}</b>${p.nw.rerun?" (rerun)":""} opened on <b>${esc(per(p.when))}</b>, in the middle of this run`;
 function midRunNoteGi(b){
-  const ps=midRunPairs(b); if(!ps.length) return "";
-  return `<p class="bm-note bm-mid"><b>Shared run.</b> ${ps.map(p=>pairLine(b,p)).join(". ")}. game-i ranks the game, not the banner, so on the days they overlap both carry the same chart rank, and game-i splits each of those days between them (equally, first day +80%, last day −80%). This banner's figure, and its daily build-up below, are its share of those days.</p>`;
+  // a pair with an unlisted rerun isn't split by game-i: the listed banner has all of those days
+  const pairs=midRunPairs(b), xs=pairs.filter(p=>p.nw.extra||p.inc.extra), ps=pairs.filter(p=>!xs.includes(p));
+  const xn=xs.filter(p=>p.nw!==b && p.nw.extra).map(p=>`<p class="bm-note bm-mid"><b>Includes a rerun.</b> ${pairLine(b,p)}. game-i counts that rerun inside this banner, so this figure holds every day both were up. The rerun's own row starts from the day after.</p>`).join("");
+  if(!ps.length) return xn;
+  return xn+`<p class="bm-note bm-mid"><b>Shared run.</b> ${ps.map(p=>pairLine(b,p)).join(". ")}. game-i ranks the game, not the banner, so on the days they overlap both carry the same chart rank, and game-i splits each of those days between them (equally, first day +80%, last day −80%). This banner's figure, and its daily build-up below, are its share of those days.</p>`;
 }
 function midRunNoteQm(b){
   const ps=midRunPairs(b); if(!ps.length) return "";
@@ -5549,8 +5560,9 @@ function openBanner(b, keepStack){
       : `<p class="bm-note bm-recon">game-i publishes one figure per banner: its estimate of what the banner earned from mobile gacha <b>in Japan</b>, in its own "G" unit (1億G ≈ ¥100 million). It is the only per-banner revenue anyone publishes, which is why the other tabs lean on its shape.</p>`}
     <div class="bm-headline">
       <span><span class="l">Est. revenue${b.ongoing?" so far":""}</span><div class="v">${state.data.awaiting_gamei && !(b.rev>0) ? "Waiting for game-i" : G(b.rev)}</div></span>
-      <span class="sub">Japan · mobile only · ${b.simulated?"simulated until game-i publishes its figure":"game-i's own estimate"}${usdOn()?` · yen at ${esc(fxLine())}`:""}</span></div>
+      <span class="sub">Japan · mobile only · ${b.simulated?"simulated until game-i publishes its figure":b.extra?"worked out with game-i's method":"game-i's own estimate"}${usdOn()?` · yen at ${esc(fxLine())}`:""}</span></div>
     ${b.simulated?`<p class="bm-note bm-warn"><b>Simulated.</b> ${esc(SIM_TIP)}</p>`:""}
+    ${b.extra?`<p class="bm-note bm-warn"><b>Rerun not listed by game-i.</b> ${esc(extraNote(b))}</p>`:""}
     ${webStoreNote(b)}
     ${bothLine(b)}
     ${placementLine(b, placeVal.gamei, false, "Japan revenue")}
