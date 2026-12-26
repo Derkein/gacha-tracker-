@@ -507,7 +507,8 @@ LADS_EN = {"密やかなキス": "Secret's Kiss", "心のままに願いへ": "H
            "逢える日を胸に": "In Earnest Hope", "今宵、眠れぬなら": "A Night That Never Ends",
            "この一瞬に願いを": "Lingering Light", "幾年も光と": "Lights Evermore",
            "香りに揺れる夜": "Nightly Overflow",      # from its title card
-           "異常夢の再起動": "Rebooting Dreams"}    # x.com/Love_Deepspace event announcement
+           "異常夢の再起動": "Rebooting Dreams",    # x.com/Love_Deepspace event announcement
+           "不朽者の眠り歌": "Immortal's Lullaby"}  # popbela.com event article (Dec 3-17 2026, Xavier)
 
 
 def lads():

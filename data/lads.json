@@ -4356,8 +4356,10 @@
    "year": 2026,
    "related": "",
    "banner_img": "https://prcdn.freetls.fastly.net/release_image/131862/120/131862-120-5b63ddd5cd5b93314b3aea5ec02e5679-1920x1080.png",
-   "agents": [],
-   "en": "",
+   "agents": [
+    "Immortal's Lullaby"
+   ],
+   "en": "Immortal's Lullaby",
    "leads": [
     "Xavier"
    ],

@@ -628,7 +628,11 @@
    "icons": [
     "icons/faces/nte/2026-12-02-b98181.webp"
    ],
-   "bar": "#1f47b7"
+   "bar": "#1f47b7",
+   "agents": [
+    "Exe"
+   ],
+   "en": "Exe"
   },
   {
    "name": "ニーシャ",
@@ -641,7 +645,7 @@
    "cumtot": 13,
    "year": 2026,
    "related": "",
-   "banner_img": null,
+   "banner_img": "icons/banner_art/nte-nitsa.webp",
    "rerun": false,
    "ongoing": true,
    "rank_series": [
@@ -655,8 +659,10 @@
    ],
    "en": "Nitsa",
    "icons": [
-    "icons/faces/nte/2026-12-23-846f1a.webp"
-   ]
+    "icons/faces/overrides/846f1a09.webp"
+   ],
+   "bar": "#354aa1",
+   "accent": "#2831d7"
   }
  ]
 }

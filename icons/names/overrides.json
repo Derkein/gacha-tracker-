@@ -139,5 +139,19 @@
    "https://sr.yatta.moe/hsr/assets/UI/avatar/round/1515.png"
   ],
   "why": "HSR x ZZZ collab double banner 2026-12-23; StarRailRes had neither name nor icon yet, yatta's round icons are the Star Rail versions"
+ },
+ "ニーシャ": {
+  "en": "Nitsa",
+  "art": "https://img.gamemarket.gg/news/is-nte-nitsa-worth-pulling-kit-banner-and-iroi-rerun_261214-Iiiy.webp",
+  "box": [
+   0.467,
+   0.205,
+   0.17
+  ],
+  "why": "NTE 2026-12-23; the automatic crop of the wiki art landed on her leg strap. Official 1.6 character card, hand-boxed"
+ },
+ "Exe（闇）": {
+  "en": "Exe",
+  "why": "NTE 2026-12-02; the （闇） suffix keeps the wiki search from finding the Exe page"
  }
 }
