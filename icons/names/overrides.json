@@ -163,5 +163,82 @@
    0.3
   ],
   "why": "Endfield Dec 2026 rerun row (scrape.py EXTRA_BANNERS); hand-boxed on its own banner art"
+ },
+ "ナナリ": {
+  "game": "nte",
+  "icons": [
+   "icons/faces/nte/portrait-nanally.webp"
+  ],
+  "why": "NTE portrait set: the character's official in-game portrait on the banner's colour (the wiki cut-outs left black/white filler)"
+ },
+ "潯": {
+  "game": "nte",
+  "icons": [
+   "icons/faces/nte/portrait-hotori.webp"
+  ],
+  "why": "NTE portrait set: the character's official in-game portrait on the banner's colour (the wiki cut-outs left black/white filler)"
+ },
+ "レクイエム": {
+  "game": "nte",
+  "icons": [
+   "icons/faces/nte/portrait-lacrimosa.webp"
+  ],
+  "why": "NTE portrait set: the character's official in-game portrait on the banner's colour (the wiki cut-outs left black/white filler)"
+ },
+ "カオス": {
+  "game": "nte",
+  "icons": [
+   "icons/faces/nte/portrait-chaos.webp"
+  ],
+  "why": "NTE portrait set: the character's official in-game portrait on the banner's colour (the wiki cut-outs left black/white filler)"
+ },
+ "真紅": {
+  "game": "nte",
+  "icons": [
+   "icons/faces/nte/portrait-shinku.webp"
+  ],
+  "why": "NTE portrait set: the character's official in-game portrait on the banner's colour (the wiki cut-outs left black/white filler)"
+ },
+ "イロヒ": {
+  "game": "nte",
+  "icons": [
+   "icons/faces/nte/portrait-iroi.webp"
+  ],
+  "why": "NTE portrait set: the character's official in-game portrait on the banner's colour (the wiki cut-outs left black/white filler)"
+ },
+ "残虹": {
+  "game": "nte",
+  "icons": [
+   "icons/faces/nte/portrait-zankou.webp"
+  ],
+  "why": "NTE portrait set: the character's official in-game portrait on the banner's colour (the wiki cut-outs left black/white filler)"
+ },
+ "リンコ": {
+  "game": "nte",
+  "icons": [
+   "icons/faces/nte/portrait-linko.webp"
+  ],
+  "why": "NTE portrait set: the character's official in-game portrait on the banner's colour (the wiki cut-outs left black/white filler)"
+ },
+ "クロバネ": {
+  "game": "nte",
+  "icons": [
+   "icons/faces/nte/portrait-blackbird.webp"
+  ],
+  "why": "NTE portrait set: the character's official in-game portrait on the banner's colour (the wiki cut-outs left black/white filler)"
+ },
+ "明音凛": {
+  "game": "nte",
+  "icons": [
+   "icons/faces/nte/portrait-akane-rin.webp"
+  ],
+  "why": "NTE portrait set: the character's official in-game portrait on the banner's colour (the wiki cut-outs left black/white filler)"
+ },
+ "イェルム": {
+  "game": "nte",
+  "icons": [
+   "icons/faces/nte/portrait-elyms.webp"
+  ],
+  "why": "NTE portrait set: the character's official in-game portrait on the banner's colour (the wiki cut-outs left black/white filler)"
  }
 }

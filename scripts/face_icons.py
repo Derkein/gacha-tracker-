@@ -439,7 +439,7 @@ def apply_overrides(cascade):
         touched = False
         for b in data["banners"]:
             o = ov.get(b["name"])
-            if not o:
+            if not o or o.get("game", dfile.stem) != dfile.stem:   # `game`: only that game's banner of this name
                 continue
             # The NAME only fills a gap -- once a real source names the character it wins.
             # The ICON is a separate question: an entry carrying an explicit `box` exists
