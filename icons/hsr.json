@@ -439,6 +439,16 @@
   "accent": "#4a4ad8",
   "en": "Aventurine • Waveflair"
  },
+ "エレン": {
+  "icon": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/icon/character/1514.png",
+  "accent": "#5fc7e8",
+  "en": "Ellen"
+ },
+ "アストラ・ヤオ": {
+  "icon": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/icon/character/1515.png",
+  "accent": "#4a4ad8",
+  "en": "Astra Yao"
+ },
  "{NICKNAME}": {
   "icon": "https://raw.githubusercontent.com/Mar-7th/StarRailRes/master/icon/character/8010.png",
   "accent": "#c56af0",
