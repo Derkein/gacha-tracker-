@@ -219,7 +219,7 @@ def main():
                     "archive with every charted game stays in cn_revenue.json.")
     slim["games"] = {}
     # site tags whose CN rows are still keyed by the chart's Chinese title
-    SLIM_ALIAS = {"stellasora": "星塔旅人", "czn": "卡厄斯梦境", "lads": "恋与深空", "azurp": "蓝色星原", "silverpalace": "白银之城"}
+    SLIM_ALIAS = {"stellasora": "星塔旅人", "czn": "卡厄斯梦境", "lads": "恋与深空", "azurp": "蓝色星原旅谣", "silverpalace": "白银之城"}
     for slug in tracked:
         g = merged["games"].get(slug) or merged["games"].get(SLIM_ALIAS.get(slug, ""))
         if not g:

@@ -500,6 +500,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 24380000,
+     "rev_max_cny": 24380000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -924,6 +933,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 0.6
+    },
+    "2026-11": {
+     "rev_min_cny": 28020000,
+     "rev_max_cny": 28020000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 0.75
     }
    },
    "ocr_variants": [
@@ -1348,6 +1366,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 576950000,
+     "rev_max_cny": 576950000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -1438,6 +1465,15 @@
     "2026-10": {
      "rev_min_cny": 267810000,
      "rev_max_cny": 318830000,
+     "is_range": true,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 252060000,
+     "rev_max_cny": 300080000,
      "is_range": true,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -1988,6 +2024,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 1429200000,
+     "rev_max_cny": 1701440000,
+     "is_range": true,
+     "excludes_mihoyo_payment_center": true,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -2380,6 +2425,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 0.85
+    },
+    "2026-11": {
+     "rev_min_cny": 1387640000,
+     "rev_max_cny": 1651960000,
+     "is_range": true,
+     "excludes_mihoyo_payment_center": true,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 0.5
     }
    }
   },
@@ -2444,6 +2498,15 @@
      "rev_min_cny": 184950000,
      "rev_max_cny": 220190000,
      "is_range": true,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 195780000,
+     "rev_max_cny": 195780000,
+     "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
      "metric_cn": "总流水",
@@ -2995,6 +3058,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 150940000,
+     "rev_max_cny": 150940000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -3270,6 +3342,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 241850000,
+     "rev_max_cny": 287920000,
+     "is_range": true,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -3522,6 +3603,15 @@
     "2026-10": {
      "rev_min_cny": 515500000,
      "rev_max_cny": 613700000,
+     "is_range": true,
+     "excludes_mihoyo_payment_center": true,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 278360000,
+     "rev_max_cny": 331390000,
      "is_range": true,
      "excludes_mihoyo_payment_center": true,
      "mom_pct": null,
@@ -3833,6 +3923,15 @@
     "2026-10": {
      "rev_min_cny": 43380000,
      "rev_max_cny": 43380000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 36740000,
+     "rev_max_cny": 36740000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -4655,6 +4754,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 30840000,
+     "rev_max_cny": 30840000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 0.33
     }
    }
   },
@@ -5178,6 +5286,15 @@
     "2026-10": {
      "rev_min_cny": 26770000,
      "rev_max_cny": 26770000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 76490000,
+     "rev_max_cny": 76490000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -5829,6 +5946,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 16960000,
+     "rev_max_cny": 16960000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -6014,6 +6140,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 45000000,
+     "rev_max_cny": 45000000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -6159,6 +6294,15 @@
     "2026-10": {
      "rev_min_cny": 94610000,
      "rev_max_cny": 94610000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 70060000,
+     "rev_max_cny": 70060000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -6749,6 +6893,15 @@
     "2026-10": {
      "rev_min_cny": 57340000,
      "rev_max_cny": 57340000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 31040000,
+     "rev_max_cny": 31040000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -7387,6 +7540,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 11870000,
+     "rev_max_cny": 11870000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -7931,6 +8093,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 22720000,
+     "rev_max_cny": 22720000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -8364,6 +8535,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 15850000,
+     "rev_max_cny": 15850000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 0.67
     }
    },
    "title_variants": [
@@ -8507,6 +8687,15 @@
     "2026-10": {
      "rev_min_cny": 41000000,
      "rev_max_cny": 41000000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 78170000,
+     "rev_max_cny": 78170000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -8821,6 +9010,15 @@
     "2026-10": {
      "rev_min_cny": 46470000,
      "rev_max_cny": 55330000,
+     "is_range": true,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 55150000,
+     "rev_max_cny": 65660000,
      "is_range": true,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -9367,6 +9565,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 35700000,
+     "rev_max_cny": 42510000,
+     "is_range": true,
+     "excludes_mihoyo_payment_center": true,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -9642,6 +9849,15 @@
     "2026-10": {
      "rev_min_cny": 2700000,
      "rev_max_cny": 2700000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": true,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 2800000,
+     "rev_max_cny": 2800000,
      "is_range": false,
      "excludes_mihoyo_payment_center": true,
      "mom_pct": null,
@@ -10533,6 +10749,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 28870000,
+     "rev_max_cny": 28870000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -11007,6 +11232,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 18560000,
+     "rev_max_cny": 18560000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -11313,6 +11547,15 @@
     "2026-10": {
      "rev_min_cny": 160020000,
      "rev_max_cny": 160020000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 202460000,
+     "rev_max_cny": 202460000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -11864,6 +12107,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 25090000,
+     "rev_max_cny": 25090000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -12351,6 +12603,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 17150000,
+     "rev_max_cny": 17150000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -12559,6 +12820,15 @@
     "2026-10": {
      "rev_min_cny": 101010000,
      "rev_max_cny": 120260000,
+     "is_range": true,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 187890000,
+     "rev_max_cny": 223680000,
      "is_range": true,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -12969,6 +13239,15 @@
     "2026-10": {
      "rev_min_cny": 13380000,
      "rev_max_cny": 13380000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 13110000,
+     "rev_max_cny": 13110000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -13506,6 +13785,15 @@
     "2026-10": {
      "rev_min_cny": 240890000,
      "rev_max_cny": 240890000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 436510000,
+     "rev_max_cny": 436510000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -14138,6 +14426,15 @@
     "2026-10": {
      "rev_min_cny": 29650000,
      "rev_max_cny": 29650000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": true,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 19560000,
+     "rev_max_cny": 19560000,
      "is_range": false,
      "excludes_mihoyo_payment_center": true,
      "mom_pct": null,
@@ -15196,6 +15493,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 0.67
+    },
+    "2026-11": {
+     "rev_min_cny": 16210000,
+     "rev_max_cny": 16210000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -15604,6 +15910,15 @@
     "2026-10": {
      "rev_min_cny": 412470000,
      "rev_max_cny": 412470000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 422190000,
+     "rev_max_cny": 422190000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -16113,6 +16428,15 @@
     "2026-10": {
      "rev_min_cny": 19940000,
      "rev_max_cny": 19940000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 0.67
+    },
+    "2026-11": {
+     "rev_min_cny": 14170000,
+     "rev_max_cny": 14170000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -17005,6 +17329,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 35430000,
+     "rev_max_cny": 35430000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -17191,6 +17524,15 @@
     "2026-10": {
      "rev_min_cny": 119790000,
      "rev_max_cny": 119790000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 134490000,
+     "rev_max_cny": 134490000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -17903,6 +18245,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 46770000,
+     "rev_max_cny": 46770000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -18507,6 +18858,15 @@
     "2026-10": {
      "rev_min_cny": 46280000,
      "rev_max_cny": 46280000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 34790000,
+     "rev_max_cny": 34790000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -19176,6 +19536,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 29890000,
+     "rev_max_cny": 29890000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -19712,6 +20081,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 1.0
+    },
+    "2026-11": {
+     "rev_min_cny": 148790000,
+     "rev_max_cny": 148790000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -20161,6 +20539,15 @@
      "mom_pct": null,
      "metric_cn": "总流水",
      "confidence": 0.83
+    },
+    "2026-11": {
+     "rev_min_cny": 98960000,
+     "rev_max_cny": 98960000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
     }
    }
   },
@@ -20457,6 +20844,34 @@
     "2025-10": {
      "rev_min_cny": 17890000,
      "rev_max_cny": 17890000,
+     "is_range": false,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    }
+   }
+  },
+  "蓝色星原旅谣": {
+   "name_cn": "蓝色星原旅谣",
+   "monthly": {
+    "2026-11": {
+     "rev_min_cny": 105750000,
+     "rev_max_cny": 125900000,
+     "is_range": true,
+     "excludes_mihoyo_payment_center": false,
+     "mom_pct": null,
+     "metric_cn": "总流水",
+     "confidence": 1.0
+    }
+   }
+  },
+  "命运冠位指定": {
+   "name_cn": "命运冠位指定",
+   "monthly": {
+    "2026-11": {
+     "rev_min_cny": 314960000,
+     "rev_max_cny": 314960000,
      "is_range": false,
      "excludes_mihoyo_payment_center": false,
      "mom_pct": null,
@@ -20764,6 +21179,11 @@
   },
   "2026-10": {
    "bvid": "BV1eJs86MEpz",
+   "entries": 45,
+   "kept": 45
+  },
+  "2026-11": {
+   "bvid": "BV1BqU7zDE6U",
    "entries": 45,
    "kept": 45
   }
