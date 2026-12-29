@@ -286,6 +286,19 @@ a{color:inherit}
 .barfill .shared{position:absolute; right:0; top:0; bottom:0; z-index:1;
   box-shadow:inset 1px 0 0 rgba(255,255,255,.65);
   background-image:repeating-linear-gradient(-45deg, rgba(0,0,0,.30) 0 2px, rgba(255,255,255,.16) 2px 6px)}
+/* cloud-app revenue: the end of the bar in a lighter tint with a row of small clouds, set off by a gap.
+   Deliberately not stripes, which mean days shared with another banner */
+.cloudseg{position:absolute; right:0; top:0; bottom:0; z-index:2; box-sizing:border-box; border-left:2px solid var(--surface);
+  background:color-mix(in srgb, var(--bar-l) 58%, #fff); container-type:inline-size}
+.cloudseg::before{content:""; position:absolute; inset:0 3px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath fill='%23fff' d='M6.5 15.5a5 5 0 0 1-.6-9.96A7 7 0 0 1 19.2 6.6a4.5 4.5 0 0 1-.7 8.9z'/%3E%3C/svg%3E") 0 50%/13px 8.7px space no-repeat; display:none}
+@container (min-width:18px){ .cloudseg::before{display:block} }      /* no cut-off cloud on a short one */
+.cloudkey{display:inline-block; position:relative; width:34px; height:12px; border-radius:0 4px 4px 0; vertical-align:-1px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath fill='%23fff' d='M6.5 15.5a5 5 0 0 1-.6-9.96A7 7 0 0 1 19.2 6.6a4.5 4.5 0 0 1-.7 8.9z'/%3E%3C/svg%3E") 4px 50%/11px 7.4px space no-repeat, #8f8fd8}
+.cloudbtn{display:inline-flex; align-items:center; gap:7px; font:inherit; font-size:14.5px; font-weight:650; color:var(--ink2);
+  background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:8px 14px; cursor:pointer}
+.cloudbtn[hidden]{display:none}
+.cloudbtn svg{width:18px; height:12px; fill:currentColor}
+.cloudbtn:hover,.cloudbtn.on{border-color:var(--accent); color:var(--accent)}
 /* synthetic 'unlisted revenue' entries (game-i monthly minus listed banners) */
 .av .mono.syn{background:var(--muted); font-size:21.5px}
 .synrow .nm b{color:var(--ink2); font-weight:750}
@@ -715,9 +728,7 @@ html.scrolling .gscroll, .gscroll:hover{scrollbar-color:var(--base) transparent}
   .foldnote>.note-more,.foldnote:not(.open)>.note-more{display:block; position:absolute; top:0; right:0; padding:9px 12px; border:0; background:none;
     font:600 13px/1.4 system-ui,sans-serif; color:var(--accent); text-decoration:underline; text-underline-offset:2px; cursor:pointer}
   .themebtn{flex:none}
-  .hd-btns{flex:none; gap:4px}
-  .themebtn.ccybtn{font-size:13px; padding:0 7px}
-  #cloudBtn .lg{display:none}          /* "Cloud" on a phone: four buttons share the row */
+  .hd-btns{flex:none}
 
   /* stat tiles: two equal columns (minmax(0,…) lets the nowrap text ellipsize
      instead of forcing one column wider) */
@@ -737,6 +748,7 @@ html.scrolling .gscroll, .gscroll:hover{scrollbar-color:var(--base) transparent}
      the 4 sources as 2 × 2 */
   .seg[aria-label="View"]{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:100%}
   #dataSrc{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%}
+  .cloudbtn{width:100%; justify-content:center; padding:7px 14px}
   .seg[aria-label="View"] button,#dataSrc button{padding:8px 4px; text-align:center; white-space:nowrap}
   /* banner modal's source tabs: 2 × 2, the source name over its market/currency, instead of
      four 3-line columns ("Sensor / Tower · / combined / $") */
@@ -772,6 +784,8 @@ html.scrolling .gscroll, .gscroll:hover{scrollbar-color:var(--base) transparent}
   .row .track{grid-column:1/-1; grid-row:2; height:6px; margin-top:6px; border-radius:3px}
   .row .barfill{border-radius:3px}
   .row .barfill .shared{background-image:none; background-color:color-mix(in srgb, var(--track) 55%, transparent); box-shadow:inset 1.5px 0 0 var(--surface)}
+  .row .cloudseg::before{content:none}      /* the slim phone bar: tint and gap only */
+  .cloudkey{background:#c3c3ec; width:22px; height:6px; vertical-align:2px}
   .row .cr-stat{grid-column:1/-1; margin-top:5px}
   .val{font-size:13.5px}
   .nm b{font-size:13.5px}
@@ -1033,7 +1047,8 @@ html.scrolling .gscroll, .gscroll:hover{scrollbar-color:var(--base) transparent}
 .mc:hover .mc-more{opacity:1; color:var(--accent)}
 /* keep the per-banner rows visually distinct as their own click target */
 .mcb:hover{background:var(--surface2); box-shadow:inset 2px 0 0 var(--av-ring,var(--accent))}
-.pd-fill{position:relative}
+.pd-fill{position:relative; overflow:hidden}
+.pd-fill .cloudseg::before{content:none}   /* 7px high: tint and gap only */
 .pd-shared{position:absolute; top:0; right:0; height:100%; z-index:1;
   box-shadow:inset 1px 0 0 rgba(255,255,255,.65);
   background-image:repeating-linear-gradient(-45deg, rgba(0,0,0,.30) 0 2px, rgba(255,255,255,.16) 2px 6px)}
