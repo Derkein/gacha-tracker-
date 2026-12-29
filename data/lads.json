@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://prtimes.jp/main/html/searchrlp/company_id/131862",
  "banners_from": "official",
- "updated": "2026-12-29T22:03:21Z",
+ "updated": "2026-12-29T22:24:17Z",
  "count": 86,
  "now": {
-  "ios": 41,
-  "android": null,
+  "ios": 42,
+  "android": 200,
   "month": 205,
-  "next_add": 36801513,
+  "next_add": 35127214,
   "ym": "2026/12",
   "ranks": {
    "prev": [
