@@ -20,6 +20,7 @@ notice writes it), start, end (YYYY-MM-DD, JST), year, related, banner_img.
 """
 import html, json, re, sys, time, urllib.parse, urllib.request
 from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 
 JST = timezone(timedelta(hours=9))
 UA = {"User-Agent": "Mozilla/5.0 (gacha-tracker; +https://github.com/)"}
@@ -641,6 +642,26 @@ def lads():
 # server until the English beta (2027), so there is no English feed to pair names with.
 AP_API = "https://azurpromilia.jp/official/api/webcms/official?key={}"
 _AP_PICK = re.compile(r"限定\s*★\s*5\s*ピックアップ対象")
+# Update notices word it differently: 「星弦の観測「焔心を秘めし刀」 / 「…」では、期間限定の★5キャラクター
+# 「源千代（爆発・闇）」を獲得できます」 with no period of its own. The banner runs from that update to
+# the next one, which the notice gives as its 配布期間 (…メンテナンス終了後 ～ …メンテナンス開始前).
+_AP_NOTE = re.compile(r"星弦の観測\s*「([^」]+)」(.*?)を獲得できます", re.S)
+_AP_NOTE_PER = re.compile(r"[^\n]*メンテナンス終了後\s*[～〜~][^\n]*メンテナンス開始前")
+
+
+def _azurp_kept(fresh):
+    """Banners already on the site whose post is gone: the feed only holds the latest 10 posts, and
+    update notices are taken down when the banner ends. Skipped when the feed still has the banner
+    (same headliner within two weeks, so a corrected date replaces the old one)."""
+    try:
+        old = json.loads((Path(__file__).resolve().parent.parent / "data" / "azurp.json").read_text(encoding="utf-8"))["banners"]
+    except (OSError, ValueError, KeyError):
+        return []
+    D = date.fromisoformat
+    return [{**{k: b.get(k) for k in ("name", "start", "end", "year", "related", "banner_img")},
+             "rerun_hint": bool(b.get("rerun")), "src": b.get("source_url")}
+            for b in old
+            if not any(f["name"] == b["name"] and abs((D(f["start"]) - D(b["start"])).days) <= 14 for f in fresh)]
 
 
 def azurp():
@@ -653,6 +674,19 @@ def azurp():
     out = []
     for r in {r["id"]: r for r in rows}.values():
         ref = datetime.fromtimestamp(int(r["publishTime"]) / 1000, JST).date()
+        whole = _text(r.get("content"))
+        for title, body in _AP_NOTE.findall(whole):             # an update notice's banner
+            stars = re.findall(r"★\s*5\s*キャラクター\s*「([^」（(]+)", body)
+            m = _AP_NOTE_PER.search(whole)
+            per = _period(m.group(0), ref) if m else None
+            if not (stars and per):
+                print(f"[azurp] skipped {title} in {r['id']} {r['title']}: no ★5/period", file=sys.stderr)
+                continue
+            out.append({"name": "・".join(dict.fromkeys(s.strip() for s in stars)),
+                        "start": per[0].isoformat(), "end": per[1].isoformat(), "year": per[0].year,
+                        "related": title, "banner_img": None,   # the post's picture is a generic one
+                        "rerun_hint": "復刻" in body,
+                        "src": f"https://azurpromilia.jp/news/{r['id']}"})
         for sec in (r.get("content") or "").split("■"):         # one ■ heading per announcement
             t = _text(sec)
             if not _AP_PICK.search(t):
@@ -672,7 +706,7 @@ def azurp():
                         "banner_img": _url(img.group(1)) if img else None,
                         "rerun_hint": "復刻" in t,
                         "src": f"https://azurpromilia.jp/news/{r['id']}"})
-    return _dedupe(out)
+    return _dedupe(out + _azurp_kept(out))
 
 
 SOURCES = {"stellasora": stellasora, "czn": czn, "lads": lads, "azurp": azurp}

@@ -6,5 +6,8 @@
   "nte": {
     "イェルム": "icons/banner_art/nte-elyms.webp",
     "ニーシャ": "icons/banner_art/nte-nitsa.webp"
+  },
+  "azurp": {
+    "源千代": "icons/banner_art/azurp-minamoto-chiyo.webp"
   }
 }

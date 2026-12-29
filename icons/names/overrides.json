@@ -240,5 +240,16 @@
    "icons/faces/nte/portrait-elyms.webp"
   ],
   "why": "NTE portrait set: the character's official in-game portrait on the banner's colour (the wiki cut-outs left black/white filler)"
+ },
+ "源千代": {
+  "game": "azurp",
+  "en": "Minamoto Chiyo",
+  "art": "https://i.ytimg.com/vi/077tYmg1Umw/maxresdefault.jpg",
+  "box": [
+   0.449,
+   0.417,
+   0.352
+  ],
+  "why": "Azur Promilia 2026-12-17; her official character PV. The English name is printed on the official banner art and PV"
  }
 }

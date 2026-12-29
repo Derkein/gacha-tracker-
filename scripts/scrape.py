@@ -557,6 +557,8 @@ def scrape_official(tag, meta):
             first.setdefault(head, b["banner_img"])
         elif head in first:                                 # reruns from patch notes carry no art:
             b["banner_img"] = first[head]                   # reuse the character's earlier banner
+        # committed splash art for a banner whose notice has none (icons/banner_overrides.json)
+        b["banner_img"] = BANNER_OVERRIDES.get(tag, {}).get(b["name"]) or b.get("banner_img")
     out = fold_reruns(out)
     for b in out:
         b.pop("standard", None)
