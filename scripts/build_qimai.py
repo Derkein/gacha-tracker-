@@ -13,6 +13,11 @@ Output per game:
     daily[j] = attributed Qimai revenue on the banner's day j (start + j), aligned to its
                rank_series, so the modal can draw a real day-by-day build-up.
 
+A game with a separate CLOUD app on China's App Store (data/qimai_daily/<tag>-cloud.json) also
+gets games[tag].cloud = {name, released, first, last, monthly, banners}: that app's own revenue,
+split among the banners by the same rules. It is never mixed into the figures above; the site
+adds the two when the viewer turns "Cloud app" on.
+
 Source daily files: data/qimai_daily/<tag>.json  ({first, daily[]}), one per game.
 Run from the gacha-tracker repo root (or anywhere — paths are absolute below).
 """
@@ -50,6 +55,14 @@ CN_SCHEDULE = {
         ("ハイデマリ",   "2026-06-17", "2026-07-07"),
         ("テネブレア",   "2026-07-08", "2026-07-28"),
     ]},
+}
+
+# the cloud apps: name and release date on China's App Store
+CLOUD_APPS = {
+    "genshin":  ("云·原神", "2022-01-09"),       "hsr":   ("云·星穹铁道", "2024-05-07"),
+    "zzz":      ("云·绝区零", "2024-12-19"),     "wuwa":  ("云·鸣潮", "2025-02-12"),
+    "endfield": ("云·终末地", "2026-07-15"),     "nte":   ("云·异环", "2026-05-27"),
+    "lads":     ("云·恋与深空", "2025-12-26"),   "azurp": ("云·蓝色星原：旅谣", "2026-11-25"),
 }
 
 RANK_VAL = [[1,5.90],[2,3.47],[3,3.03],[4,2.61],[5,2.03],[10,.9034],[50,.2584],[100,.1640],[200,.10]]
@@ -103,10 +116,13 @@ out = {"meta": {"source":"qimai pred/revenue","currency":"USD","country":"cn","d
                    for t in GAMES) or None},
        "games": {}}
 
-for tag in GAMES:
+def attribute(tag, q, cloud=False):
+    """One app's daily China revenue `q` ({date: $}) split among the game's banners. Called for the
+    game's main app and again for its cloud app, whose launch spikes are smaller: the noise floors
+    of the two reattribution steps are scaled down for it."""
+    BASE_MIN, EXCESS_MIN = (100, 2500) if cloud else (1000, 25000)
     data = json.load(io.open(f"{GT}/data/{tag}.json", encoding="utf-8"))
     banners = [b for b in data["banners"] if not b.get("_synthetic")]
-    q = load_qimai(tag)
     lead = CN_LEAD.get(tag, 0)   # China server runs this many days ahead of global
     sched = CN_SCHEDULE.get(tag)
     sync = datetime.date.fromisoformat(sched["sync"]) if sched else None
@@ -220,7 +236,7 @@ for tag in GAMES:
     # banner. Fires only on a clean handoff (next banner starts the very next day) with a
     # genuine spike, so an ordinary end boost is left untouched.
     def handoff_baseline(tail):                    # tail = up to 4 real days before the spike
-        pos = [t for t in tail if t > 1000][-4:]
+        pos = [t for t in tail if t > BASE_MIN][-4:]
         if len(pos) < 3: return None               # not enough history to trust a trend
         med = sorted(pos)[len(pos)//2]
         n = len(pos); mx = (n-1)/2.0; my = sum(pos)/n
@@ -238,7 +254,7 @@ for tag in GAMES:
         base = handoff_baseline([bdaily[idx].get(L-1-k, 0.0) for k in range(4,0,-1)])
         if not base or spike < 3*base: continue                # gate: real launch-sized spike only
         excess = spike - base
-        if excess < 25000: continue                            # skip noise
+        if excess < EXCESS_MIN: continue                            # skip noise
         gmo = ym(bi["start"] + datetime.timedelta(days=L-1))   # global month of the spike day
         bdaily[idx][L-1] -= excess; btotal[idx] -= excess; bmonthly[idx][gmo] -= excess
         bdaily[nxt][0] = bdaily[nxt].get(0,0.0) + excess       # lump into the incoming's day 1
@@ -276,7 +292,7 @@ for tag in GAMES:
                 bdaily[n_idx][jn] = bdaily[n_idx].get(jn, 0.0) + move
                 btotal[n_idx] += move; bmonthly[n_idx][gmo] += move
                 moved_total += move; rec["moved"] += round(move)
-    if moved_total: print(f"{tag}: mid-run launches: moved ${moved_total:,.0f} from running banners to the newcomers", file=sys.stderr)
+    if moved_total: print(f"{tag}{' cloud' if cloud else ''}: mid-run launches: moved ${moved_total:,.0f} from running banners to the newcomers", file=sys.stderr)
 
     monthly = {}
     for m,v in gm.items():
@@ -300,14 +316,22 @@ for tag in GAMES:
     # that game-i's (global) calendar reaches but Qimai hasn't posted yet as "no data yet"
     # rather than a real ¥0 / below-#200 day.
     cov = sorted(q)
-    out["games"][tag] = {"cn_lead": lead,
+    life = round(sum(q.values())); attr = round(sum(btotal.values()))
+    print(f"{tag}{' cloud' if cloud else ''}: lifetime ${life:,} | {len(bans)} banners ${attr:,} ({100*attr/max(life,1):.1f}%) | "
+          f"daily points {sum(len(v['daily']) for v in bans.values())}")
+    return {"cn_lead": lead,
                          **({"cn_schedule": {"sync": sched["sync"], "runs": [list(r) for r in sched["runs"]]}} if sched else {}),
                          "first": cov[0].isoformat() if cov else None,
                          "last":  cov[-1].isoformat() if cov else None,
                          "monthly": dict(sorted(monthly.items())), "banners": bans}
-    life = round(sum(q.values())); attr = round(sum(btotal.values()))
-    print(f"{tag}: lifetime ${life:,} | {len(bans)} banners ${attr:,} ({100*attr/life:.1f}%) | "
-          f"daily points {sum(len(v['daily']) for v in bans.values())}")
+
+for tag in GAMES:
+    out["games"][tag] = attribute(tag, load_qimai(tag))
+    if tag in CLOUD_APPS and os.path.exists(os.path.join(DAILY, f"{tag}-cloud.json")):
+        c = attribute(tag, load_qimai(f"{tag}-cloud"), cloud=True)
+        name, released = CLOUD_APPS[tag]
+        out["games"][tag]["cloud"] = {"name": name, "released": released,
+            **{k: c[k] for k in ("first", "last", "monthly", "banners")}}
 
 path = f"{GT}/data/qimai.json"
 json.dump(out, io.open(path,"w",encoding="utf-8"), ensure_ascii=False, separators=(",",":"))

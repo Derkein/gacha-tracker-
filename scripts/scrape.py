@@ -637,6 +637,33 @@ def scrape_monthly(apid):
     return out
 
 
+# Games with a separate CLOUD app on Japan's App Store that game-i also tracks. Its ranks almost
+# never reach the top 200, so there is no daily shape to give a banner: only game-i's own monthly
+# totals are kept (data/<tag>.json "cloud_app"), shown beside the main app's and never added in.
+CLOUD_JP = {
+    "zzz":  {"apid": "6748930656", "name": "ゼンレスゾーンゼロ・クラウド版", "released": "2026-02-04"},
+    "lads": {"apid": "6747174029", "name": "恋と深空・クラウド版", "released": "2026-10-18"},
+}
+
+def cloud_app(tag):
+    """{apid, name, released, monthly} for a game in CLOUD_JP, else None. A failed or empty fetch
+    keeps the months already on disk."""
+    c = CLOUD_JP.get(tag)
+    if not c:
+        return None
+    try:
+        old = (json.loads((DATA / f"{tag}.json").read_text(encoding="utf-8")).get("cloud_app") or {}).get("monthly") or {}
+    except (OSError, ValueError):
+        old = {}
+    try:
+        new = scrape_monthly(c["apid"])
+    except Exception as e:
+        print(f"[{tag}] cloud app monthly failed (non-fatal): {e}", file=sys.stderr)
+        new = {}
+    m = {**old, **new}
+    return {**c, "monthly": dict(sorted(m.items()))} if m else None
+
+
 def attach_rank_series(apid, banners, tag=None):
     """Per-banner daily iOS top-grossing rank across each run, stitched from the
     monthly feeds and aligned to the banner's start date (index 0 = start day).
@@ -838,6 +865,7 @@ def main():
             "count": len(banners),
             "now": now,
             "monthly": monthly,
+            **({"cloud_app": cl} if (cl := cloud_app(tag)) else {}),
             "banners": banners,
         }
         (DATA / f"{tag}.json").write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
