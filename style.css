@@ -308,6 +308,12 @@ a{color:inherit}
 .cvp{font-weight:600; font-size:.9em; color:var(--ink2); white-space:nowrap}
 .mcv-v .cvsub,.ag-val .cvsub{white-space:normal; font-size:11.5px; line-height:1.25}      /* narrow boxes: the cloud part wraps, never cut off */
 .tip dd .cvw{display:inline-grid; justify-items:end; white-space:nowrap} .tip dd .cvt{grid-row:1} .tip dd .cveq{grid-row:2} .tip dd .cvq{display:none}
+/* bar rows: the total, with "main + cloud" under it */
+.row .val .cvw,.pd-val .cvw{display:inline-grid; justify-items:end; line-height:1.2; vertical-align:middle}
+.row .val .cvt,.pd-val .cvt{grid-row:1} .row .val .cveq,.pd-val .cveq{grid-row:2; font-size:12px}
+.row .val .cvq,.pd-val .cvq{display:none}
+.pd-val .cvw{justify-items:start; vertical-align:baseline}
+.barline .val .cvw{margin:-4px 0}      /* two lines, same row height as one */
 .bm-headline .cveq{font-size:.68em; vertical-align:.1em}
 .bm-peer .figs .cvp{display:block; font-size:11.5px}
 .rcsvg .bu-cloud{fill:color-mix(in srgb, var(--acc) 45%, #fff); opacity:.6}
@@ -809,14 +815,10 @@ html.scrolling .gscroll, .gscroll:hover{scrollbar-color:var(--base) transparent}
   #chart:has(.cloudseg) .row .barfill .shared{background-color:transparent; background-image:repeating-linear-gradient(-45deg, rgba(0,0,0,.42) 0 1.5px, transparent 1.5px 4px)}
   #chart .row .barfill .cloudseg + .shared{box-shadow:inset 2px 0 0 var(--dv)}
   .row .cloudseg.shr{background:repeating-linear-gradient(-45deg, rgba(0,0,0,.36) 0 1.5px, transparent 1.5px 4px), var(--cl)}
-  /* the total on the name's line, "main + cloud" under it */
-  .row .val .cvw,.pd-val .cvw{display:inline-grid; justify-items:end}
-  .row .val .cvt,.pd-val .cvt{grid-row:1} .row .val .cveq,.pd-val .cveq{grid-row:2; font-size:11.5px}
-  .row .val .cvq,.pd-val .cvq{display:none}
+  .row .val .cveq,.pd-val .cveq{font-size:11.5px}
   .bm-headline .v{white-space:normal}
   .cmp-cell .cvsub,.bm-table .cvsub{white-space:normal; font-size:10.5px; line-height:1.25}
   .pd-bar{flex-wrap:wrap; row-gap:3px} .pd-bar .pd-track{flex:1 0 100%; max-width:none}
-  .pd-val .cvw{justify-items:start}
   .cloudkey{width:26px; height:6px; vertical-align:2px}
   .cloudkey.plain{width:16px; height:6px; vertical-align:2px}
   .row .cr-stat{grid-column:1/-1; margin-top:5px}
