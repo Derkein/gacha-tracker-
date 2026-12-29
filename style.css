@@ -288,12 +288,31 @@ a{color:inherit}
   background-image:repeating-linear-gradient(-45deg, rgba(0,0,0,.30) 0 2px, rgba(255,255,255,.16) 2px 6px)}
 /* cloud-app revenue: the end of the bar in a lighter tint with a row of small clouds, set off by a gap.
    Deliberately not stripes, which mean days shared with another banner */
-.cloudseg{position:absolute; right:0; top:0; bottom:0; z-index:2; box-sizing:border-box; border-left:2px solid var(--surface);
+.cloudseg{position:absolute; top:0; bottom:0; z-index:2; box-sizing:border-box; border-left:2px solid var(--surface);
   background:color-mix(in srgb, var(--bar-l) 58%, #fff); container-type:inline-size}
 .cloudseg::before{content:""; position:absolute; inset:0 3px; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath fill='%23fff' d='M6.5 15.5a5 5 0 0 1-.6-9.96A7 7 0 0 1 19.2 6.6a4.5 4.5 0 0 1-.7 8.9z'/%3E%3C/svg%3E") 0 50%/13px 8.7px space no-repeat; display:none}
 @container (min-width:18px){ .cloudseg::before{display:block} }      /* no cut-off cloud on a short one */
+/* cloud revenue of days shared with another banner: the same tint and clouds, striped */
+.cloudseg.shr{background:repeating-linear-gradient(-45deg, rgba(0,0,0,.24) 0 2px, transparent 2px 6px), color-mix(in srgb, var(--bar-l) 58%, #fff)}
+.barfill .shared + .cloudseg,.pd-fill .pd-shared + .cloudseg{border-left-width:1.5px}
+/* "main app + cloud app = total" (app.js cvEq / cvSub / cvPar) */
+.cvc{white-space:nowrap}
+.cvc::before{content:""; display:inline-block; width:1.12em; height:.75em; margin-right:.18em; background:currentColor; vertical-align:-.02em;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath fill='%23fff' d='M6.5 15.5a5 5 0 0 1-.6-9.96A7 7 0 0 1 19.2 6.6a4.5 4.5 0 0 1-.7 8.9z'/%3E%3C/svg%3E") center/contain no-repeat; mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath fill='%23fff' d='M6.5 15.5a5 5 0 0 1-.6-9.96A7 7 0 0 1 19.2 6.6a4.5 4.5 0 0 1-.7 8.9z'/%3E%3C/svg%3E") center/contain no-repeat}
+.cveq{font-weight:600; color:var(--ink2); font-size:.88em}
+.cveq .cvc,.cvsub .cvc,.cvp .cvc{color:var(--ink)}
+.cvq{white-space:pre}
+.cvsub{display:block; font-size:12px; font-weight:600; line-height:1.3; letter-spacing:0; color:var(--ink2); white-space:nowrap; font-variant-numeric:tabular-nums}
+.cvp{font-weight:600; font-size:.9em; color:var(--ink2); white-space:nowrap}
+.mcv-v .cvsub,.ag-val .cvsub{white-space:normal; font-size:11.5px; line-height:1.25}      /* narrow boxes: the cloud part wraps, never cut off */
+.tip dd .cvw{display:inline-grid; justify-items:end; white-space:nowrap} .tip dd .cvt{grid-row:1} .tip dd .cveq{grid-row:2} .tip dd .cvq{display:none}
+.bm-headline .cveq{font-size:.68em; vertical-align:.1em}
+.bm-peer .figs .cvp{display:block; font-size:11.5px}
+.rcsvg .bu-cloud{fill:color-mix(in srgb, var(--acc) 45%, #fff); opacity:.6}
+.bu-key{font-size:12.5px; color:var(--muted); margin:2px 0 8px}
 .cloudkey{display:inline-block; position:relative; width:34px; height:12px; border-radius:0 4px 4px 0; vertical-align:-1px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath fill='%23fff' d='M6.5 15.5a5 5 0 0 1-.6-9.96A7 7 0 0 1 19.2 6.6a4.5 4.5 0 0 1-.7 8.9z'/%3E%3C/svg%3E") 4px 50%/11px 7.4px space no-repeat, #8f8fd8}
+.cloudkey.plain{background:#c3c3ec; width:16px; border-radius:2px; height:10px; vertical-align:-1px}
 .cloudbtn{display:inline-flex; align-items:center; gap:7px; font:inherit; font-size:14.5px; font-weight:650; color:var(--ink2);
   background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:8px 14px; cursor:pointer}
 .cloudbtn[hidden]{display:none}
@@ -784,8 +803,19 @@ html.scrolling .gscroll, .gscroll:hover{scrollbar-color:var(--base) transparent}
   .row .track{grid-column:1/-1; grid-row:2; height:6px; margin-top:6px; border-radius:3px}
   .row .barfill{border-radius:3px}
   .row .barfill .shared{background-image:none; background-color:color-mix(in srgb, var(--track) 55%, transparent); box-shadow:inset 1.5px 0 0 var(--surface)}
+  /* with cloud parts on screen, pale means cloud: shared days get fine stripes instead */
+  #chart:has(.cloudseg) .row .barfill .shared{background-color:transparent; background-image:repeating-linear-gradient(-45deg, rgba(0,0,0,.42) 0 1.5px, transparent 1.5px 4px)}
+  .row .cloudseg.shr{background:repeating-linear-gradient(-45deg, rgba(0,0,0,.32) 0 1.5px, transparent 1.5px 4px), color-mix(in srgb, var(--bar-l) 58%, #fff)}
+  /* the total on the name's line, "main + cloud" under it */
+  .row .val .cvw,.pd-val .cvw{display:inline-grid; justify-items:end}
+  .row .val .cvt,.pd-val .cvt{grid-row:1} .row .val .cveq,.pd-val .cveq{grid-row:2; font-size:11.5px}
+  .row .val .cvq,.pd-val .cvq{display:none}
+  .bm-headline .v{white-space:normal}
+  .cmp-cell .cvsub,.bm-table .cvsub{white-space:normal; font-size:10.5px; line-height:1.25}
+  .pd-bar{flex-wrap:wrap; row-gap:3px} .pd-bar .pd-track{flex:1 0 100%; max-width:none}
+  .pd-val .cvw{justify-items:start}
   .row .cloudseg::before{content:none}      /* the slim phone bar: tint and gap only */
-  .cloudkey{background:#c3c3ec; width:22px; height:6px; vertical-align:2px}
+  .cloudkey,.cloudkey.plain{background:#c3c3ec; width:22px; height:6px; vertical-align:2px}
   .row .cr-stat{grid-column:1/-1; margin-top:5px}
   .val{font-size:13.5px}
   .nm b{font-size:13.5px}

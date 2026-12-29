@@ -387,7 +387,25 @@ function bannerCloud(b){
 }
 const cloudMonth = ym => { const c=cloudGame(), m=c&&c.monthly&&c.monthly[ym]; return m ? m.qtot : 0; };
 // the sub-line of a Qimai scorecard: what the cloud app added, or would add
-const cloudSub = v => !(v>0) ? "" : cloudIn() ? ` · cloud app ${fmtUSD(v)} incl.` : ` · cloud app +${fmtUSD(v)}`;
+const cloudSub = v => !(v>0) || cloudIn() ? "" : ` · cloud app +${fmtUSD(v)}`;    // on: the figure itself shows both parts
+// ---- "main app + cloud app = total", the one way every figure that counts the cloud app is shown ----
+// c = the cloud part of tot, in fmt's unit. No cloud in it (or too little to print) = the plain figure.
+const hasCv = (c, fmt) => c>0 && fmt(c)!==fmt(0);
+const cvc = (c, fmt) => `<span class="cvc" title="Cloud app">${fmt(c)}</span>`;
+// on one line:   $4.22M + ☁$741K = $4.96M      (a phone row puts the sum under the total)
+const cvEq = (tot, c, fmt) => hasCv(c, fmt) ? `<span class="cvw"><span class="cveq">${fmt(tot-c)} + ${cvc(c, fmt)}<span class="cvq"> = </span></span><span class="cvt">${fmt(tot)}</span></span>` : fmt(tot);
+// the sum alone, on its own line under a total
+const cvSub = (tot, c, fmt) => hasCv(c, fmt) ? `<span class="cvsub">${fmt(tot-c)} + ${cvc(c, fmt)}</span>` : "";
+// inside a sentence or a list:   $4.96M ($4.22M + ☁$741K)
+const cvPar = (tot, c, fmt) => hasCv(c, fmt) ? `${fmt(tot)} <span class="cvp">(${fmt(tot-c)} + ${cvc(c, fmt)})</span>` : fmt(tot);
+const qmCloud = b => cloudIn() ? (bannerCloud(b)||{}).total||0 : 0;           // cloud part of a banner's Qimai figure
+const giPar = b => cvPar(b.rev, jpCloudPart(b), G), qmPar = b => cvPar(bannerQimai(b).total, qmCloud(b), fmtUSD);
+// the cloud part of a month's figure on a source (0 with the toggle off), and of a banner's month
+const giMonthC = ym => jpIn() && state.data._ck[ym] ? jpCloud(ym) : 0;
+const ckPart = ym => jpIn() && state.data._ck[ym] ? 1-1/state.data._ck[ym] : 0;
+function monthCloudAmt(ym){ const s=state.dataSource, q=cloudIn() ? cloudMonth(ym) : 0;
+  return s==="gamei" ? giMonthC(ym) : s==="qimai" ? q : s==="both" ? jpUSD(giMonthC(ym))+q : 0; }
+const qmBannerMonthC = (i, ym) => cloudIn() ? (((cloudGame().banners||{})[i]||{}).monthly||{})[ym]||0 : 0;
 // Sensor Tower's monthly dollars, by month
 function cpiAdjustST(){
   const rep=state.reported && state.reported.months; if(!rep) return; const on=inflOn();
@@ -705,16 +723,16 @@ function qimaiBD(b){
   const g=state.qimai&&state.qimai.games&&state.qimai.games[state.tag];
   const qFirst=(g&&g.first)||null, qLast=(g&&g.last)||null;   // the China dates Qimai has posted
   const s0=new Date((qm.start||b.start)+"T00:00:00");   // China run start (offset from game-i's)
-  let cum=0;
+  let cum=0, cumC=0; const cd=(cloudIn() && ((cloudGame().banners||{})[b._i]||{}).daily)||[];
   const days=qm.daily.map((add,i)=>{
     const dt=new Date(s0); dt.setDate(dt.getDate()+i);
     const iso=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,"0")}-${String(dt.getDate()).padStart(2,"0")}`;
     // game-i tracks the GLOBAL calendar, which can run a day past Qimai's latest posted day
     // (or start before Qimai's history) — those days have no estimate yet, not a real ¥0.
     const noData = (qLast!=null && iso>qLast) || (qFirst!=null && iso<qFirst);
-    if(!noData) cum+=add;                        // a pending day doesn't advance the running total
+    const c=cd[i]||0; if(!noData){ cum+=add; cumC+=c; }                        // a pending day doesn't advance the running total
     const by=run[i]&&run[i].byOther;
-    return {i, iso, rank:shown[i]!=null?shown[i]:null, isPeak:i===pk, add, cum, noData, other:by||null,
+    return {i, iso, rank:shown[i]!=null?shown[i]:null, isPeak:i===pk, add, cum, c, cumC, noData, other:by||null,
             otherShort:by?shortTaker(midRunTaker(b)):null, gameRank:by?run[i].game:null}; });
   return {days};
 }
@@ -751,16 +769,17 @@ function qimaiBurnBlock(b){
   </div>`;
   if(b.ongoing){
     const scheduled=Math.round((Date.parse(b.end)-Date.parse(b.start))/864e5)+1;
-    const pj=qimaiProjection(b), posted=qimaiPosted(b), D=posted.length, soFar=posted.reduce((a,c)=>a+c,0);
+    const pj=qimaiProjection(b), posted=qimaiPosted(b), D=posted.length, soFar=posted.reduce((a,c)=>a+c,0),
+      lastC=((qimaiBD(b)||{days:[]}).days.filter(d=>!d.noData)[D-1]||{}).c||0;
     if(!pj)
       return `<div class="bm-cap">This run is <b>still going</b> — day <b>${D}</b> of ${scheduled}. There isn't enough finished Qimai history for ${nm} to say where its China total lands yet.</div>`;
     return `<div class="bm-stats bm-share3 bm-burn">
       <div class="bm-stat"><span class="l">Day</span><span class="v">${D} of ${scheduled}</span></div>
-      <div class="bm-stat"><span class="l">Latest day</span><span class="v">${fmtUSD(posted[D-1])}</span></div>
+      <div class="bm-stat"><span class="l">Latest day</span><span class="v">${fmtUSD(posted[D-1])}</span>${cvSub(posted[D-1], lastC, fmtUSD)}</div>
       <div class="bm-stat sum"><span class="l">Tracking towards</span><span class="v">${fmtUSD(pj.mid)}</span>${placeSub(qmPlace(b, pj))}</div>
     </div>
     ${projMoveHTML(pj, fmtUSD, projDayWhy(posted, posted, "qm", fmtUSD))}
-    <div class="bm-cap">At <b>${fmtUSD(posted[D-1])}</b> on day <b>${D}</b> with <b>${fmtUSD(soFar)}</b> banked, and <b>${scheduled-D}</b> days still to run:
+    <div class="bm-cap">At <b>${cvPar(posted[D-1], lastC, fmtUSD)}</b> on day <b>${D}</b> with <b>${cvPar(soFar, qmCloud(b), fmtUSD)}</b> banked, and <b>${scheduled-D}</b> days still to run:
       the ${pj.n} finished ${nm} banners that ${pj.near?`were taking a similar amount on day ${D}`:`ran at least this long`}
       carried on in a way that puts this one ${projRangeTxt(pj, fmtUSD)}</div>
     ${projSureHTML("qm", D)}`;
@@ -800,7 +819,7 @@ function qimaiAnalysisBlock(b){
     const r=qimaiRankInfo(b);
     let place=`<div class="bm-verdict call"><span class="head">Where this run sits by China revenue</span>`;
     if(r){ const band=r.rank<=r.of/2?`top <b>${Math.max(1,Math.round(100*r.rank/r.of))}%</b>`:`bottom <b>${Math.max(1,Math.round(100*(r.of-r.rank+1)/r.of))}%</b>`;
-      place+=` This banner's <b>${fmtUSD(qm.total)}</b> ranks <b>${ordinal(r.rank)}</b> of the game's <b>${r.of}</b> banners with Qimai data — its ${band}.`;
+      place+=` This banner's <b>${qmPar(b)}</b> ranks <b>${ordinal(r.rank)}</b> of the game's <b>${r.of}</b> banners with Qimai data — its ${band}.`;
       if(r.yof>=2) place+=` Among ${b.year}'s <b>${r.yof}</b> it is <b>${ordinal(r.yrank)}</b>.`; }
     place+=` No China chart covers this run, so this is a revenue-only read.</div>`;
     return `<h3>How this run compares</h3>${place}`;
@@ -862,9 +881,9 @@ function qimaiAnalysisBlock(b){
 
   // peer lists — figures are Qimai China $ (main), with game-i/ST alongside
   const peerRow=(p,sub)=>{ const stv=bannerST(p.b);
-    const figs=[`<span class="main">${fmtUSD(qmRev(p))}</span>`];
+    const figs=[`<span class="main">${qmPar(p.b)}</span>`];
     if(stv.hasData) figs.push(`<span>ST ≈${fmtUSD(stv.total)}</span>`);
-    if(p.b.rev>0) figs.push(`<span>game-i ${G(p.b.rev)}</span>`);
+    if(p.b.rev>0) figs.push(`<span>game-i ${giPar(p.b)}</span>`);
     return `<div class="bm-peer" data-i="${p.b._i}" title="Open ${esc(peerName(p.b))}" style="--av-ring:${barColor(p.b)}">
       <span class="av">${avatarHTML(p.b)}</span>
       <span class="who"><span class="nm">${esc(peerName(p.b))}</span><span class="sub">${sub}</span></span>
@@ -898,12 +917,12 @@ function qimaiAnalysisBlock(b){
   if(!b.ongoing){ const diff=md?qm.total/md:1;
     const word=diff>=1.25?"well above":diff>=1.05?"above":diff<=0.75?"well below":diff<=0.95?"below":"in line with";
     head="How it turned out";
-    body=`This run is finished at <span class="fig">${fmtUSD(qm.total)}</span> in China-iPhone gross. The ${near.length} banners nearest it in China total earned ${spread}, so it landed <b>${word}</b> the runs it resembles.`;
+    body=`This run is finished at <span class="fig">${qmPar(b)}</span> in China-iPhone gross. The ${near.length} banners nearest it in China total earned ${spread}, so it landed <b>${word}</b> the runs it resembles.`;
   } else {
     // the same projection the Qimai build-up shows
     const pj=qimaiProjection(b);
     head="What it is tracking towards";
-    body=`Still running, day <b>${D}</b> of Qimai data in at <span class="fig">${fmtUSD(qm.total)}</span> so far in China-iPhone gross.`
+    body=`Still running, day <b>${D}</b> of Qimai data in at <span class="fig">${qmPar(b)}</span> so far in China-iPhone gross.`
       + (pj?` Following this game's finished banners that ${pj.near?`were taking a similar amount on day ${pj.D}`:`ran at least this long`}, over its own ${pj.L}-day run, puts it on track for about <span class="fig">${fmtUSD(pj.mid)}</span> (${fmtUSD(pj.lo)} to ${fmtUSD(pj.hi)}), ${placeTxt(qmPlace(b, pj))} in China-iPhone revenue.${projSureShort("qm", pj.D)}`:``)
       + (onCum && sameDay.length>=3 ? ` For context, the runs with the closest total by day ${D} (listed above) finished at ${spread}${pj?" — they are matched on what was banked, the projection on how strong the run still is":""}.` : ` For context, the banners closest to it in China total finished at ${spread}.`);
   }
@@ -945,23 +964,33 @@ const jpIn = () => !!(state.data && state.data._ck);       // this game's game-i
 function jpCloudPart(b){ if(!b || !b._ck) return 0;
   const k = b._revDaily!==undefined && revModeOf(state.data)==="month" && b.rev_month!=null ? b._ckMonth : b._ckRev;
   return b.rev*(1-1/k); }
-// how much of a banner's bar is cloud revenue, on a source -> 0..1
-function cloudFrac(b, src){ src=src||state.dataSource; if(!b || b._synthetic || !cloudOn()) return 0;
-  const q=()=>cloudIn() ? (bannerCloud(b)||{}).total||0 : 0;
-  if(src==="qimai"){ const t=bannerQimai(b).total; return t>0 ? q()/t : 0; }
-  if(src==="gamei") return b.rev>0 ? jpCloudPart(b)/b.rev : 0;
-  if(src==="both"){ const t=bannerBoth(b).total; return t>0 ? (q()+jpUSD(jpCloudPart(b)))/t : 0; }
-  return 0; }
+// the cloud part of a banner's figure on a source, in that source's unit
+function cloudAmt(b, src){ src=src||state.dataSource; if(!b || !cloudOn()) return 0;
+  return src==="gamei" ? jpCloudPart(b) : src==="qimai" ? qmCloud(b) : src==="both" ? qmCloud(b)+jpUSD(jpCloudPart(b)) : 0; }
 // the same inside one month or year ("2026-12" / "2026") of game-i's figures
 function giCloudIn(b, key){ if(!b || !b._ck) return 0; let a=0,z=0;
   for(const ym in state.monthly) if(ym.startsWith(key)) for(const x of state.monthly[ym].banners) if(x.i===b._i){ a+=x.rev; z+=x.rev*(1-1/(b._ck[ym]||1)); }
   return a>0 ? z/a : 0; }
-// that part of the bar, drawn at its end: a lighter tint with little clouds (never stripes: those
-// mean days shared with another banner)
-function cloudSeg(f, amount){ return f>0.004 ? `<span class="cloudseg" style="width:${(f*100).toFixed(1)}%" title="Cloud app: ${esc(amount)} (${Math.round(f*100)}% of this bar)"></span>` : ""; }
+// A bar's parts, left to right: on its own · its cloud · shared with another banner (striped) · that
+// part's cloud (striped + clouds). p = the four amounts, tot = the whole bar.
+function barSegs(p, tot, fmt, shCls="shared", shTitle=""){
+  if(!(tot>0)) return "";
+  const pc=v=>Math.max(0, v/tot*100), solo=pc(p.solo), soloC=pc(p.soloC), sh=pc(p.shared), shC=pc(p.sharedC), MIN=0.4;
+  const at=(l,w)=>`left:${l.toFixed(2)}%;right:auto;width:${w.toFixed(2)}%`;
+  return (soloC>MIN ? `<span class="cloudseg" style="${at(solo,soloC)}" title="Cloud app${sh>MIN?", days on its own":""}: ${esc(fmt(p.soloC))}"></span>` : "")
+    + (sh>MIN ? `<span class="${shCls}" style="${at(solo+soloC,sh)}" title="${esc(shTitle||`Shared with a concurrent banner: ${fmt(p.shared)}`)}"></span>` : "")
+    + (shC>MIN ? `<span class="cloudseg shr" style="${at(solo+soloC+sh,shC)}" title="Cloud app, days shared with a concurrent banner: ${esc(fmt(p.sharedC))}"></span>` : "");
+}
+// a banner's four amounts on the source on screen
+function barParts(b){
+  const tot=srcVal(b), c=cloudAmt(b), sh=shareFor(b); if(!(tot>0)) return {solo:0,soloC:0,shared:0,sharedC:0};
+  if(!sh || !sh.on || b._synthetic) return {solo:tot-c, soloC:c, shared:0, sharedC:0};
+  const s=tot*Math.min(1,sh.revFrac), sc=Math.min(c, s, sh.sharedC||0);
+  return {solo:Math.max(0,tot-s-(c-sc)), soloC:c-sc, shared:s-sc, sharedC:sc};
+}
 // game-i's own monthly figure for the Japan cloud app
 const jpCloud = ym => { const c=state.data && state.data.cloud_app; return (c && c.monthly && c.monthly[ym]) || 0; };
-const jpCloudSub = ym => !(jpCloud(ym)>0) ? "" : jpIn() ? ` · cloud app ${G(jpCloud(ym))} incl.` : ` · cloud app +${G(jpCloud(ym))}`;
+const jpCloudSub = ym => !(jpCloud(ym)>0) || jpIn() ? "" : ` · cloud app +${G(jpCloud(ym))}`;
 // Same sum with its month count -> {rev, months} or null, for period-over-period changes.
 function qimaiSpan(pred, tag){ const g=state.qimai&&state.qimai.games&&state.qimai.games[tag||state.tag];
   const mm=(g&&g.monthly)||{}; let rev=0, months=0;
@@ -1377,13 +1406,14 @@ function renderStats(){
     const imgs=list.slice(0,cap).map(x=>`<img class="tile-ic2" src="${esc(x.icons[0])}" alt="" referrerpolicy="no-referrer" data-fb="remove" title="${esc(x.agents&&x.agents.length?x.agents.join(" & "):x.name)}">`).join("");
     return `<div class="tile-ics">${imgs}${list.length>cap?`<span class="tile-icmore">+${list.length-cap}</span>`:""}</div>`;
   };
-  const tile=(l,v,n,icons="",attr="")=>`<div class="tile${attr?" tile-click":""}"${attr?" "+attr:""}><span class="l">${l}</span><span class="v">${v}</span><span class="n">${esc(n)}</span>${icons}</div>`;
+  const tile=(l,v,n,icons="",attr="",sub="")=>`<div class="tile${attr?" tile-click":""}"${attr?" "+attr:""}><span class="l">${l}</span><span class="v">${v}</span>${sub}<span class="n">${esc(n)}</span>${icons}</div>`;
+  const sumC=(state.dataSource==="gamei"?all:real).reduce((a,x)=>a+cloudAmt(x),0);        // the cloud app's part of the total
   const cells=
-      tile("Total revenue", fmt(sum), `across ${real.length} banner${real.length!==1?"s":""}`)
-    + tile("Highest banner", fmt(val(top)), topName, icRow([top]), `data-i="${top._i}" title="Open ${esc(topName)}"`)
-    + tile("Highest month", hmVal>=0?fmt(hmVal):"—", hmName, icRow(hmBanners), hmYm?`data-period="month" data-key="${hmYm}" title="Open ${esc(hmName)}"`:"")
+      tile("Total revenue", fmt(sum), `across ${real.length} banner${real.length!==1?"s":""}`, "", "", cvSub(sum, sumC, fmt))
+    + tile("Highest banner", fmt(val(top)), topName, icRow([top]), `data-i="${top._i}" title="Open ${esc(topName)}"`, cvSub(val(top), cloudAmt(top), fmt))
+    + tile("Highest month", hmVal>=0?fmt(hmVal):"—", hmName, icRow(hmBanners), hmYm?`data-period="month" data-key="${hmYm}" title="Open ${esc(hmName)}"`:"", hmYm?cvSub(hmVal, monthCloudAmt(hmYm), fmt):"")
     + tile("Average / banner", fmt(sum/real.length),
-           st?"mean estimate · combined" : cn?"mean estimate · global, all platforms" : qm?(cloudIn()?"mean · China iPhone + cloud":"mean estimate · China iPhone") : bo?`mean · Japan + China iPhone${cloudIn()?" + cloud app":""}, in US$` : "mean estimate")
+           st?"mean estimate · combined" : cn?"mean estimate · global, all platforms" : qm?(cloudIn()?"mean · China iPhone + cloud":"mean estimate · China iPhone") : bo?`mean · Japan + China iPhone${cloudIn()?" + cloud app":""}, in US$` : "mean estimate", "", "", cvSub(sum/real.length, sumC/real.length, fmt))
     + nowTile(state.data.now)
     + cnNowTile();
   // one panel, cells split by hairlines: all in one row on a wide screen, two even rows on a
@@ -1505,7 +1535,8 @@ function computeUnlisted(){
     if(ym<=firstYm) continue;              // skip pre-coverage months and the partial first month
     const g=gi[ym]; if(!g) continue;
     const gap=g-((bm[ym]&&bm[ym].ours)||0);
-    if(gap<1 || gap<g*0.4) continue;                 // >= 1億 (¥100M) AND >= 40% of the month
+    const kc=(state.data._ck||{})[ym]||1;            // cloud app counted in this month
+    if(gap/kc<1 || gap<g*0.4) continue;                 // >= 1億 (¥100M) AND >= 40% of the month
     const [y,mo]=ym.split("-").map(Number), last=new Date(y,mo,0).getDate();
     // Require days with NO listed banner running. Otherwise a large gap is just
     // a valuation artifact (month-start boost, or an ongoing banner whose current
@@ -1545,7 +1576,7 @@ function computeUnlisted(){
       agents:[why],
       // dated to the stretch itself (kept inside the month it belongs to), so the timeline places
       // it in the gap — after the banner that ended before it, not at the 1st of the month
-      rev:+gap.toFixed(2),
+      rev:+(gap/kc).toFixed(2)*kc, ...(kc!==1?{_ck:state.data._ck, _ckRev:kc, _ckMonth:kc}:{}),
       start: gaps.length ? iso(Math.max(gaps[0][0], Date.UTC(y,mo-1,1))) : `${ym}-01`,
       end: gaps.length ? iso(Math.min(gaps[gaps.length-1][1], Date.UTC(y,mo-1,last))) : `${ym}-${String(last).padStart(2,"0")}`,
       year:y, _synthetic:true, cum:null, cumtot:null, yrank:null, ytot:null });
@@ -1572,25 +1603,29 @@ function computeSharing(){
     // an ongoing banner's scheduled end is in the future — only count days it has
     // actually run (its rank_series length), so "shared X/Yd" reflects days elapsed.
     const eff = series&&series.length ? Math.min(e, s+(series.length-1)*DAY) : e;
-    let sharedDays=0, runDays=0, maxN=1, rawTot=0, rawShared=0; const withMap=new Map();
+    let sharedDays=0, runDays=0, maxN=1, rawTot=0, rawShared=0, cTot=0, cShared=0; const withMap=new Map();
     for(let i=0,t=s; t<=eff; t+=DAY,i++){
       if(!runsOn(b,t)) continue;                        // skip the paused gap of a split run
       runDays++;
       const raw = series ? rankValue(series[i])*giDayShare(b,t) : 1;    // that day's reconstructed value, its share of it
-      rawTot += raw;
+      const cl = raw*(jpDayK(b,i)-1);                   // the cloud app's part of the day (0 = off)
+      rawTot += raw; cTot += cl;
       const others=all.filter(o=>o!==b && runsOn(o,t));
-      if(others.length){ sharedDays++; rawShared+=raw; maxN=Math.max(maxN,others.length+1);
+      if(others.length){ sharedDays++; rawShared+=raw; cShared+=cl; maxN=Math.max(maxN,others.length+1);
         others.forEach(o=>withMap.set(o,(withMap.get(o)||0)+1)); }
     }
-    const revFrac = rawTot ? rawShared/rawTot : 0;
-    const sharedRev = b.rev*revFrac, soloRev = b.rev - sharedRev;
+    // main app and cloud app each split by their own days, so the main app's part is the same
+    // whether the cloud app is counted or not
+    const mainFrac = rawTot ? rawShared/rawTot : 0, cp = jpCloudPart(b);
+    const sharedC = cp*(cTot>0 ? cShared/cTot : mainFrac), sharedRev = (b.rev-cp)*mainFrac + sharedC, soloRev = b.rev - sharedRev;
+    const revFrac = b.rev>0 ? sharedRev/b.rev : mainFrac;
     // A running banner that has only just been joined (Pearl + the Blade rerun, both to 11/10)
     // is a real co-run from its first shared day, not a one-day changeover: count its SCHEDULED
     // overlap too, so the hatch doesn't wait for the third elapsed day.
     let schedShared=0;
     if(b.ongoing && sharedDays>0 && sharedDays<SHARE_MIN_DAYS)
       for(let t=s; t<=e; t+=DAY) if(runsOn(b,t) && all.some(o=>o!==b && runsOn(o,t))) schedShared++;
-    b._share = { days:sharedDays, totalDays:runDays, maxN, revFrac, sharedRev, soloRev,
+    b._share = { days:sharedDays, totalDays:runDays, maxN, revFrac, mainFrac, sharedRev, soloRev, sharedC, soloC:cp-sharedC,
       on: sharedDays>=SHARE_MIN_DAYS || schedShared>=SHARE_MIN_DAYS,
       with:[...withMap.entries()].sort((a,c)=>c[1]-a[1])
               .map(([o,d])=>({o, name:(o.agents&&o.agents.length?o.agents.join(" & "):o.name), days:d})) };
@@ -1607,20 +1642,22 @@ function computeSharingCN(all){
   const g=state.qimai&&state.qimai.games&&state.qimai.games[state.tag];
   if(!g || !g.banners){ all.forEach(b=>{ delete b._shareCN; }); return; }
   const DAY=864e5, win=b=>{ const e=g.banners[b._i]; if(!e||!e.daily||!e.daily.length) return null;
-    const s=Date.parse(e.start); return {s, e:s+(e.daily.length-1)*DAY, d:e.daily}; };
+    const c=cloudIn() ? (cloudGame().banners||{})[b._i] : null;
+    const s=Date.parse(e.start); return {s, e:s+(e.daily.length-1)*DAY, d:e.daily, c:(c&&c.daily)||[]}; };
   const W=new Map(all.map(b=>[b,win(b)]));
   for(const b of all){
     const w=W.get(b); if(!w){ b._shareCN=null; continue; }
-    let sharedDays=0, runDays=0, maxN=1, tot=0, shared=0; const withMap=new Map();
+    let sharedDays=0, runDays=0, maxN=1, tot=0, shared=0, cTot=0, cShared=0; const withMap=new Map();
     for(let t=w.s,i=0; t<=w.e; t+=DAY,i++){
-      runDays++; const v=w.d[i]||0; tot+=v;
+      runDays++; const v=w.d[i]||0, cl=w.c[i]||0; tot+=v; cTot+=cl;
       // a changeover day (one run ends the day the other starts) isn't real sharing
       const others=all.filter(o=>{ const x=W.get(o); return o!==b && x && x.s<=t && t<=x.e && x.s!==w.e && x.e!==w.s
         && (g.cn_schedule || !o.periods || runsOn(o,t)); });      // not while the other one was paused
-      if(others.length){ sharedDays++; shared+=v; maxN=Math.max(maxN,others.length+1); others.forEach(o=>withMap.set(o,(withMap.get(o)||0)+1)); }
+      if(others.length){ sharedDays++; shared+=v; cShared+=cl; maxN=Math.max(maxN,others.length+1); others.forEach(o=>withMap.set(o,(withMap.get(o)||0)+1)); }
     }
-    const revFrac=tot?shared/tot:0;
-    b._shareCN={days:sharedDays, totalDays:runDays, maxN, revFrac, sharedRev:b.rev*revFrac, soloRev:b.rev*(1-revFrac),
+    // amounts in US$, of this banner's China total
+    const revFrac=tot?shared/tot:0, full=bannerQimai(b).total, qc=qmCloud(b), sharedC=cTot>0?qc*cShared/cTot:0;
+    b._shareCN={days:sharedDays, totalDays:runDays, maxN, revFrac, sharedRev:full*revFrac, soloRev:full*(1-revFrac), sharedC, soloC:qc-sharedC,
       // a co-run too young for three days still counts once the global one does (computeSharing)
       on:sharedDays>=SHARE_MIN_DAYS || (!g.cn_schedule && sharedDays>0 && !!(b._share&&b._share.on)),
       with:[...withMap.entries()].sort((a,c)=>c[1]-a[1]).map(([o,d])=>({o, name:(o.agents&&o.agents.length?o.agents.join(" & "):o.name), days:d}))};
@@ -1629,14 +1666,16 @@ function computeSharingCN(all){
 // the overlap figure that matches what's on screen: China's in the Qimai view, game-i's in the
 // others, and the two weighted by their revenue in game-i + Qimai
 function shareFor(b){
-  const src=state.dataSource; if(src!=="qimai" && src!=="both") return b._share;
+  const src=state.dataSource; if(src==="gamei") return b._share;
+  // Sensor Tower and Global follow the main app's days: the cloud app never moves them
+  if(src!=="qimai" && src!=="both") return b._share && {...b._share, revFrac:b._share.mainFrac};
   if(b._shareCN===undefined && state.qimai) computeSharingCN(state.data.banners.filter(x=>!x._synthetic));
-  const c=b._shareCN; if(c===undefined) return b._share;
-  if(src==="qimai") return c;
-  const j=b._share, x=bannerBoth(b), q=bannerQimai(b), qv=q.hasData?q.total:0, jv=Math.max(0,x.total-qv);
-  if(!c||!qv) return j;
-  if(!j||!jv) return c;
-  return {...j, on:j.on||c.on, revFrac:((j.on?j.revFrac*jv:0)+(c.on?c.revFrac*qv:0))/(jv+qv)};
+  const c=b._shareCN;                          // undefined = this game isn't on Qimai
+  if(src==="qimai") return c||null;
+  // both, in US$: each market's own overlap, weighted by its revenue
+  const j=b._share, x=bannerBoth(b), q=bannerQimai(b), qv=q.hasData?q.total:0, jv=Math.max(0,x.total-qv), tot=jv+qv;
+  const jo=!!(j&&j.on), co=!!(c&&c.on&&qv), sharedRev=(jo?jpUSD(j.sharedRev):0)+(co?c.sharedRev:0), sharedC=(jo?jpUSD(j.sharedC):0)+(co?c.sharedC:0);
+  return {...(j||c||{}), on:jo||co, revFrac:tot>0?sharedRev/tot:0, sharedRev, soloRev:tot-sharedRev, sharedC, soloC:cloudAmt(b,"both")-sharedC};
 }
 
 // ---- bar rows (timeline / ranking) with FLIP reordering ----
@@ -1685,10 +1724,8 @@ function rowHTML(b,rank,max){
   const c=barColor(b), [bl,bd]=barShades(c);
   const en=b.agents&&b.agents.length?b.agents.join(" & "):"";
   const rr=b.rerun?`<span class="rr" title="${esc(b.extra?"Rerun banner — "+extraNote(b):"Rerun banner")}">↻ rerun</span>`:"";
-  const cf=cloudFrac(b);                                    // cloud revenue: the end of the bar
-  const sh=shareFor(b);
-  const shSeg = sh&&sh.on
-    ? `<span class="shared" style="right:${(cf*100).toFixed(1)}%;width:${(Math.min(1,sh.revFrac)*(1-cf)*100).toFixed(1)}%" title="~${Math.round(sh.revFrac*100)}% of this run's revenue was split equally with a concurrent banner"></span>` : "";
+  const sh=shareFor(b), fmtS=srcFmtOf(state.dataSource);
+  const segs=barSegs(barParts(b), srcVal(b), fmtS, "shared", sh&&sh.on ? `~${Math.round(sh.revFrac*100)}% of this run's revenue was split equally with a concurrent banner` : "");
   let val, valStr;
   if(b.pending){ val=0;
     valStr = `<span class="val pendingval" title="This banner isn't in game-i's data yet, so there's no daily revenue estimate — it'll fill in automatically once game-i lists it.">not on game-i yet</span>`;
@@ -1706,12 +1743,12 @@ function rowHTML(b,rank,max){
   } else if(state.dataSource==="qimai"){ const qm=bannerQimai(b); val=qm.total||0;
     valStr = b._synthetic ? `<span class="val muted">—</span>`
       : !qm.hasData ? `<span class="val nodata" title="No Qimai China-iPhone revenue for this banner (its game isn't in the Qimai set yet, or it ran before Qimai's data)">no Qimai data</span>`
-      : `<span class="val">${fmtUSD(val)}</span>`;
+      : `<span class="val">${cvEq(val, cloudAmt(b), fmtUSD)}</span>`;
   } else if(state.dataSource==="both"){ const x=bannerBoth(b); val=x.total;
     const how=`Japan ${fmtUSD(x.jp)} from game-i's ¥${fmtG(b._rev0??b.rev)}${jpCloudPart(b)>0?" plus its cloud app":""} + China iPhone ${x.hasCN?fmtUSD(x.cn)+" from Qimai":"(no Qimai figure)"}. Yen at ${fxLine()}.`;
-    valStr = `<span class="val" title="${esc(how)}">${fmtUSD(val)}`
+    valStr = `<span class="val" title="${esc(how)}">${cvEq(val, cloudAmt(b), fmtUSD)}`
       + (!x.hasCN && !b._synthetic ? `<span class="partialbadge" title="No Qimai China-iPhone figure for this banner, so this is Japan alone">JP only</span>` : "") + simBadge(b) + `</span>`;
-  } else { val=b.rev; valStr=`<span class="val">${G(val)}${simBadge(b)}</span>`; }
+  } else { val=b.rev; valStr=`<span class="val">${cvEq(val, cloudAmt(b), G)}${simBadge(b)}</span>`; }
   const w=Math.max(val>0?1.2:0,(val/max)*100), m=rank<=3?` m${rank}`:"";
   return `<div class="row${b._synthetic?" synrow":""}${b.pending?" pendrow":""}" data-i="${b._i}" style="--bar-l:${bl};--bar-d:${bd};--av-ring:${c}">
     ${b._rk!=null
@@ -1720,7 +1757,7 @@ function rowHTML(b,rank,max){
     <div class="av">${avatarHTML(b)}</div>
     <div class="meta">
       <div class="nm"><b>${esc(bLabel(b))}</b>${en&&en!==bLabel(b)?`<span class="en">${esc(en)}</span>`:""}${rr}</div>
-      <div class="barline"><div class="track"><div class="barfill" style="width:${w}%">${shSeg}${cloudSeg(cf, srcFmtOf(state.dataSource)(srcVal(b)*cf))}</div></div>
+      <div class="barline"><div class="track"><div class="barfill" style="width:${w}%">${segs}</div></div>
         ${valStr}</div>
     </div></div>`;
 }
@@ -1734,10 +1771,15 @@ function axesHTML(max){
 // Every bar's track shrinks to fit its value label, so "¥0" next to "¥146M" left the tracks
 // ending at different points. Give every value column in the chart the width of the widest.
 function alignVals(){
+  const ch=$("#chart"); ["--ax-l","--ax-r"].forEach(k=>ch.style.removeProperty(k));
   const vs=[...document.querySelectorAll("#chart .barline > .val")]; if(!vs.length) return;
   vs.forEach(v=>v.style.minWidth="");
   const w=Math.ceil(Math.max(...vs.map(v=>v.getBoundingClientRect().width)));
   vs.forEach(v=>v.style.minWidth=w+"px");
+  // the gridlines span exactly the bars, whatever the labels leave them
+  const ax=document.querySelector("#chart .axis"), tr=document.querySelector("#chart .row .track"), p=ax&&ax.offsetParent; if(!p||!tr) return;
+  const P=p.getBoundingClientRect(), T=tr.getBoundingClientRect(); if(!(T.width>0)) return;
+  ch.style.setProperty("--ax-l", (T.left-P.left).toFixed(1)+"px"); ch.style.setProperty("--ax-r", (P.right-T.right).toFixed(1)+"px");
 }
 function renderBars(){
   const stMode=state.dataSource==="st";
@@ -2009,7 +2051,7 @@ function scoreSrcValue(b, k){
   return v>0 ? {v} : {v:null, warn:`no ${k==="jp"?"JP":"CN"} chart data`};
 }
 // shared leaderboard row for the scored rankings
-function scoredRowHTML(b, pos, fillPct, valStr, statHTML, chartMode){
+function scoredRowHTML(b, pos, fillPct, valStr, statHTML, chartMode, segs=""){
   const c=barColor(b), [bl,bd]=barShades(c), m=pos<=3?` m${pos}`:"";
   const en=b.agents&&b.agents.length?b.agents.join(" & "):"";
   const rr=b.rerun?`<span class="rr" title="${esc(b.extra?"Rerun banner — "+extraNote(b):"Rerun banner")}">↻ rerun</span>`:"";
@@ -2024,7 +2066,7 @@ function scoredRowHTML(b, pos, fillPct, valStr, statHTML, chartMode){
       <div class="av">${avatarHTML(b)}</div>
       <div class="meta">
         <div class="nm"><b>${esc(bLabel(b))}</b>${en&&en!==bLabel(b)?`<span class="en">${esc(en)}</span>`:""}${rr}${live}${short}${paused}${shared}</div>
-        <div class="barline"><div class="track"><div class="barfill" style="width:${Math.max(1.2, Math.min(100, fillPct))}%"></div></div>
+        <div class="barline"><div class="track"><div class="barfill" style="width:${Math.max(1.2, Math.min(100, fillPct))}%">${segs}</div></div>
           <span class="val">${valStr}</span></div>
         <div class="cr-stat">${statHTML}</div>
       </div></div>`;
@@ -2091,7 +2133,7 @@ function renderChartRanking(pool){
     + `<i>shared</i> marks days it ran alongside another banner — a chart rank is the whole game's, so those days reflect both.`
     + missingNote(missing.length, `${market} chart data${which!=="jp"?" (the China chart archive doesn't reach back that far, or those days weren't recorded)":""}`)
     + `</div>`;
-  $("#chart").innerHTML=html;
+  $("#chart").innerHTML=html; alignVals();
 }
 // Total revenue: every enabled source converted to US$ at the day's rate and ADDED UP (user rule,
 // Nov 2026). They overlap (Sensor Tower's worldwide figure already holds Japan and China iPhone;
@@ -2147,7 +2189,7 @@ function renderSourceRanking(pool, everything){
       + `so leaving both on gives Japan's chart extra weight — switch one off for an even split.` : "")
     + missingNote(missing.length, "data on any selected source")
     + `</div>`;
-  $("#chart").innerHTML=html;
+  $("#chart").innerHTML=html; alignVals();
 }
 
 // a banner's value on one money source, in US$ (null = no data / no rate)
@@ -2162,10 +2204,10 @@ function renderUSDRanking(pool, on, bar){
   const rows=[], missing=[];
   for(const b of pool){
     const parts=[], warns=[];
-    for(const s of on){ const {v,warn}=scoreSrcValue(b,s.k); if(warn) warns.push(warn); parts.push({s, usd: srcUSD(s.k, v)}); }
+    for(const s of on){ const {v,warn}=scoreSrcValue(b,s.k); if(warn) warns.push(warn); parts.push({s, usd: srcUSD(s.k, v), c: v==null ? 0 : srcUSD(s.k, cloudAmt(b, s.k))||0}); }
     const have=parts.filter(p=>p.usd!=null);
     if(!have.length){ missing.push(b); continue; }
-    rows.push({b, parts, warns, n:have.length, total:have.reduce((a,p)=>a+p.usd,0)});
+    rows.push({b, parts, warns, n:have.length, total:have.reduce((a,p)=>a+p.usd,0), cloud:have.reduce((a,p)=>a+p.c,0)});
   }
   if(!rows.length){ $("#chart").innerHTML=bar+`<div class="noresults">None of the selected sources has data for <b>${esc(state.data.name)}</b> in this range.</div>`; return; }
   rows.sort((x,y)=> y.total-x.total || y.n-x.n || y.b.start.localeCompare(x.b.start));
@@ -2174,10 +2216,11 @@ function renderUSDRanking(pool, on, bar){
   if(state.reverse) rows.reverse();
   let html=bar;
   for(const r of rows){
-    const stat = r.parts.map(p=> p.usd==null ? `${esc(p.s.lab)} —` : `${esc(p.s.lab)} <b>${fmtUSD(p.usd)}</b>`).join(" + ")
+    const stat = r.parts.map(p=> p.usd==null ? `${esc(p.s.lab)} —` : `${esc(p.s.lab)} <b>${cvPar(p.usd, p.c, fmtUSD)}</b>`).join(" + ")
       + (r.n<on.length ? ` · <span class="cr-n">${r.n} of ${on.length} sources</span>` : "")
       + r.warns.map(w=>`<span class="partialbadge" title="${esc(w)} — this banner's total adds up only the sources that do have data, so it reads low next to banners that have them all">${esc(w)}</span>`).join("");
-    html+=scoredRowHTML(r.b, r.pos, 100*r.total/max, fmtUSD(r.total), stat, false);
+    html+=scoredRowHTML(r.b, r.pos, 100*r.total/max, cvEq(r.total, r.cloud, fmtUSD), stat, false,
+      barSegs({solo:r.total-r.cloud, soloC:r.cloud, shared:0, sharedC:0}, r.total, fmtUSD));
   }
   const ids=on.map(s=>s.k), only=(...k)=>ids.length===k.length && k.every(x=>ids.includes(x));
   const overlap = ids.includes("cn") && ids.length>1 ? `<b>Global</b> is already worldwide on every platform, so it contains every other source here`
@@ -2189,7 +2232,7 @@ function renderUSDRanking(pool, on, bar){
     + `A banner missing a source (most often Sensor Tower or CN, whose month isn't out yet, or a banner from before Qimai's data) adds up only the ones it has and is flagged, so it reads low. Ongoing banners (● live) are still adding revenue.`
     + missingNote(missing.length, "data on any selected source")
     + `</div>`;
-  $("#chart").innerHTML=html;
+  $("#chart").innerHTML=html; alignVals();
 }
 
 $("#rankByWrap").querySelectorAll("[data-rankby]").forEach(btn=>btn.onclick=()=>{
@@ -2377,7 +2420,7 @@ function renderGraph(){
   let keys=Object.keys(groups).sort();
   const seg=k=>{ const [x0,x1]=groupRange(k, groups[k]); return {key:k, x0, x1, items:groups[k]}; };
   const fmt = srcFmtOf(state.dataSource);
-  const tot = items => `<span class="yhead-sub">${fmt(items.reduce((a,b)=>a+(graphVal(b)||0),0))}</span>`;
+  const tot = items => `<span class="yhead-sub">${cvEq(items.reduce((a,b)=>a+(graphVal(b)||0),0), items.reduce((a,b)=>a+cloudAmt(b),0), fmt)}</span>`;
   setGraphWide(graphTimeline() && keys.length>1);
   if(graphTimeline()){
     const label = keys.length>1 ? `${keys[0]} – ${keys[keys.length-1]}` : keys[0];
@@ -2417,11 +2460,11 @@ function monthBanners(ym){
   const bl=((bm&&bm.banners)||[]).filter(x=>!state.data.banners[x.i]._synthetic);
   const qg=state.qimai&&state.qimai.games&&state.qimai.games[state.tag];
   let out;
-  if(s==="gamei") out=bl.map(x=>({b:state.data.banners[x.i], v:x.rev}));
+  if(s==="gamei") out=bl.map(x=>({b:state.data.banners[x.i], v:x.rev, c:x.rev*ckPart(ym)}));
   else if(s==="qimai") out=bl.map(x=>({b:state.data.banners[x.i],
-    v:((qg&&qg.banners&&qg.banners[x.i]&&qg.banners[x.i].monthly)||{})[ym]||0}));
+    v:((qg&&qg.banners&&qg.banners[x.i]&&qg.banners[x.i].monthly)||{})[ym]||0, c:qmBannerMonthC(x.i, ym)}));
   else if(s==="both") out=bl.map(x=>({b:state.data.banners[x.i],
-    v:jpUSD(x.rev)+(((qg&&qg.banners&&qg.banners[x.i]&&qg.banners[x.i].monthly)||{})[ym]||0)}));
+    v:jpUSD(x.rev)+(((qg&&qg.banners&&qg.banners[x.i]&&qg.banners[x.i].monthly)||{})[ym]||0), c:jpUSD(x.rev*ckPart(ym))+qmBannerMonthC(x.i, ym)}));
   else {
     const g=(state.data.monthly||{})[ym], base=(g!=null&&g>0)?g:((bm&&bm.ours)||0);
     const sh=bl.map(x=>{ const b=state.data.banners[x.i];
@@ -2530,18 +2573,18 @@ function renderMonthGraph(){
   const byY={}; months.forEach(ym=>(byY[ym.slice(0,4)]=byY[ym.slice(0,4)]||[]).push(ym));
   const capTop = v => state.bracket && !money ? roundTop(v, true) : v;   // axis tops out at the biggest month
   const top=Math.max(...months.map(monthVal)), sharedMax = capTop(top);
-  const sum=ms=>ms.reduce((a,ym)=>a+monthVal(ym),0);
+  const sum=ms=>ms.reduce((a,ym)=>a+monthVal(ym),0), sumEq=ms=>cvEq(sum(ms), ms.reduce((a,ym)=>a+monthCloudAmt(ym),0), fmt);
   setGraphWide(graphTimeline() && Object.keys(byY).length>1);
   if(graphTimeline()){
     const ys=Object.keys(byY).sort();
-    $("#chart").innerHTML=`<div class="gyear"><div class="yhead">${ys.length>1?`${ys[0]} – ${ys[ys.length-1]}`:ys[0]} <span class="yhead-sub">${fmt(sum(months))}</span></div>`
+    $("#chart").innerHTML=`<div class="gyear"><div class="yhead">${ys.length>1?`${ys[0]} – ${ys[ys.length-1]}`:ys[0]} <span class="yhead-sub">${sumEq(months)}</span></div>`
       + `<div class="mnote">The icon above each month is its <b>biggest banner</b> — by its share of the month on <b>game-i</b> (Japan) and <b>Qimai</b> (China iPhone), averaged where both have it. Each column is split into the banners that ran; the <b>grey piece</b> on top is the part of the month no banner accounts for.</div>` + draw(months, sharedMax, true) + `</div>`;
     scrollGraphsToEnd(); return;
   }
   let keys=Object.keys(byY).sort(); if(!state.reverse) keys.reverse();
   $("#chart").innerHTML=`<div class="mnote">The icon above each month is its <b>biggest banner</b> — by its share of the month on <b>game-i</b> (Japan) and <b>Qimai</b> (China iPhone), averaged where both have it. Each column is split into the banners that ran; the <b>grey piece</b> on top is the part of the month no banner accounts for.</div>`+keys.map(y=>{
     const peak=Math.max(...byY[y].map(monthVal)), gmax=state.matchHigh ? capTop(peak) : sharedMax;
-    return `<div class="gyear"><div class="yhead">${esc(y)} <span class="yhead-sub">${fmt(sum(byY[y]))}</span></div>${draw(byY[y], gmax, false)}</div>`;
+    return `<div class="gyear"><div class="yhead">${esc(y)} <span class="yhead-sub">${sumEq(byY[y])}</span></div>${draw(byY[y], gmax, false)}</div>`;
   }).join("");
 }
 // a banner's tooltip row: its icon, its name with the English one under it, its part of the month
@@ -2549,7 +2592,7 @@ function monthBannerRow(x, est, fmt){
   const b=x.b, en=b.agents&&b.agents.length?b.agents.join(" & "):"", ic=(b.icons&&b.icons[0])||"";
   return `<li><span class="mt-av" style="--av-ring:${barColor(b)}">${ic?`<img src="${esc(ic)}" alt="" referrerpolicy="no-referrer">`:""}</span>`
     + `<span class="mt-txt"><span class="mt-nm">${esc(bLabel(b))}${b.rerun?` <span class="rr">↻</span>`:""}${x.lead?` <span class="mt-lead" title="The month's biggest banner on game-i + Qimai — the icon on its column">★</span>`:""}</span>${en&&en!==bLabel(b)?`<span class="mt-en">${esc(en)}</span>`:""}</span>`
-    + `<b>${x.v>0?(est?"≈":"")+fmt(x.v):"—"}</b></li>`;
+    + `<b>${x.v>0?(est?"≈":"")+fmt(x.v)+cvSub(x.v, x.c||0, fmt):"—"}</b></li>`;
 }
 function showMonthTip(ym, e){
   const fmt=monthFmt(), est = state.dataSource==="st"||state.dataSource==="cn";
@@ -2557,7 +2600,7 @@ function showMonthTip(ym, e){
     : state.dataSource==="qimai" ? "Qimai · China iPhone" : state.dataSource==="both" ? "game-i + Qimai · Japan + China iPhone" : ((state.data.monthly||{})[ym]!=null ? "game-i monthly · 月次売上予測" : "game-i · from daily ranks");
   const list=monthBanners(ym), shown=list.slice(0,8), partial=ym===new Date().toISOString().slice(0,7), lead=monthLead(ym);
   tip.innerHTML=`<div class="body"><h4>${MONTHS[+ym.slice(5,7)-1]} ${ym.slice(0,4)}${partial?` <span class="mt-so">so far</span>`:""}</h4>
-    <div class="mtip-tot"><b>${fmt(monthVal(ym))}</b><span>${esc(srcLbl)}</span></div>
+    <div class="mtip-tot"><b>${cvEq(monthVal(ym), monthCloudAmt(ym), fmt)}</b><span>${esc(srcLbl)}</span></div>
     ${list.length?`<ul class="mtip-list">${shown.map(x=>monthBannerRow({...x, lead:x.b===lead}, est, fmt)).join("")}</ul>${list.length>8?`<div class="mtip-more">+${list.length-8} more</div>`:""}`
       :`<div class="mtip-more">No listed banner ran this month</div>`}
     ${state.dataSource==="st"&&stMonthNote(ym)?`<div class="mtip-more">⚠ ${esc(stMonthNote(ym).title)}</div>`:""}
@@ -2987,8 +3030,8 @@ function renderAgreement(){
                        : n=>n==null?"":` — ${n}th percentile of its era`;
     const rk = banner ? "(peak while it ran; lower is better)" : "(peak that month; lower is better)";
     return `<div class="ag-bars">
-        ${bar("gi",r.gi, r.giRaw!=null?G(r.giRaw):"—", `game-i · Japan mobile${pct(r.gi)}`)}
-        ${bar("qm",r.qm, r.qmRaw!=null?fmtUSD(r.qmRaw):"—", `Qimai · China iPhone${pct(r.qm)}`)}
+        ${bar("gi",r.gi, r.giRaw!=null?G(r.giRaw)+cvSub(r.giRaw, banner?jpCloudPart(r.b):giMonthC(r.ym), G):"—", `game-i · Japan mobile${pct(r.gi)}`)}
+        ${bar("qm",r.qm, r.qmRaw!=null?fmtUSD(r.qmRaw)+cvSub(r.qmRaw, banner?qmCloud(r.b):cloudIn()?cloudMonth(r.ym):0, fmtUSD):"—", `Qimai · China iPhone${pct(r.qm)}`)}
         ${bar("st",r.st, r.stRaw!=null?fmtUSD(r.stRaw):"—", `Sensor Tower · worldwide mobile${pct(r.st)}`)}
         ${bar("cn",r.cn, r.cnRaw?fmtCNYRange(r.cnRaw.lo,r.cnRaw.hi):"—", `Global ranking · worldwide, all platforms${pct(r.cn)}`)}
         ${bar("jr",r.jr, r.jrRaw!=null?"#"+Math.round(r.jrRaw):"—", `JP store rank · game-i ${rk}${pct(r.jr)}`)}
@@ -3097,14 +3140,14 @@ function bannerContribHTML(x, base, st, ym, cnR){
   cells.push(zero
     ? {cls:"gi below", k:"game-i", v:"¥0", x:"below Japan iOS #200",
        tip:"Ran this month but stayed below Japan's iOS top 200, which game-i tracks — counted as ~¥0"}
-    : {cls:"gi", k:"game-i", v:G(x.rev),
+    : {cls:"gi", k:"game-i", v:G(x.rev)+cvSub(x.rev, x.rev*ckPart(ym), G),
        x:(base>0?(share*100).toFixed(0)+"% of mo":"")+(part?` · of ${G(x.total)}`:""), tip:""});
   const qg=state.qimai&&state.qimai.games&&state.qimai.games[state.tag];
   if(qg){
     const qe=qg.banners&&qg.banners[x.i];
     if(qe){ const qmm=(qe.monthly&&qe.monthly[ym])||0;
       const qbase=(qimaiMonth(ym)||{}).base||0, qpct=qbase>0?Math.round(qmm/qbase*100):0;
-      cells.push({cls:"qm", k:"Qimai", v:qmm>0?fmtUSD(qmm):"$0", x:qmm>0?qpct+"% of mo":"China&nbsp;iOS",
+      cells.push({cls:"qm", k:"Qimai", v:qmm>0?fmtUSD(qmm)+cvSub(qmm, qmBannerMonthC(x.i, ym), fmtUSD):"$0", x:qmm>0?qpct+"% of mo":"China&nbsp;iOS",
         tip:`Qimai's China iPhone gross estimate for this banner in ${ym} — a real per-banner monthly figure`});
     } else cells.push({cls:"qm na", k:"Qimai", v:"—", x:"", tip:"No Qimai China-iPhone data for this banner"});
   }
@@ -3254,18 +3297,18 @@ function renderMonthly(){
     const base = (showUnlisted && g!=null && g>0) ? g : o;
     // KPI scorecards
     const diff = (g!=null && g>0) ? (o-g)/g*100 : null;
-    const kGi = g!=null ? `<div class="mck gi"><span class="mck-k">game-i monthly</span><span class="mck-v">${G(g)}</span><span class="mck-n">月次売上予測${jpCloudSub(ym)}</span></div>` : "";
+    const kGi = g!=null ? `<div class="mck gi"><span class="mck-k">game-i monthly</span><span class="mck-v">${G(g)}</span>${cvSub(g, giMonthC(ym), G)}<span class="mck-n">月次売上予測${jpCloudSub(ym)}</span></div>` : "";
     // a rebuilt (official-source) game's banner sum follows the Daily / Monthly share toggle:
     // name the rule rather than "from daily ranks", which reads as a mismatch under either
     const offl = state.data.banners_from==="official", shareMode = offl && revModeOf(state.data)==="month";
-    const kRe = `<div class="mck re"><span class="mck-k">${offl?(shareMode?"banners · monthly share":"banners · game-i rule"):"from daily ranks"}</span><span class="mck-v">${G(o)}</span>`
+    const kRe = `<div class="mck re"><span class="mck-k">${offl?(shareMode?"banners · monthly share":"banners · game-i rule"):"from daily ranks"}</span><span class="mck-v">${G(o)}</span>${cvSub(o, o*ckPart(ym), G)}`
       + `<span class="mck-n">${shareMode?"every day counted":offl?`top-200 days only${diff!=null?` · ${diff>=0?"+":""}${diff.toFixed(0)}%`:""}`:diff!=null?`${diff>=0?"+":""}${diff.toFixed(0)}% vs game-i`:"reconstruction"}</span></div>`;
     const stApprox = st && st.method==="reported_approx";
     const stSub = st ? st.rough ? `<span class="usonly-tag" title="${esc((stMonthNote(ym)||{}).text||"")}">rough estimate</span>` : (st.usonly ? `<span class="usonly-tag" title="Global (US) only — no China figure available for this month, so it's undercounted">global only</span>` : (st.method==="reported"||st.method==="reported_approx" ? "combined · reported" : "combined · reconstructed")) : "";
     const kSt = st ? `<div class="mck st${st.usonly?" usonly":""}"><span class="mck-k">Sensor Tower${stApprox?" *":""}</span><span class="mck-v">${fmtUSD(st.rev)}</span><span class="mck-n">${stSub}</span></div>` : "";
     // Qimai scorecard: China iPhone gross for the month (daily source, summed)
     const qmR = qimaiMonth(ym);
-    const kQm = qmR ? `<div class="mck qm"><span class="mck-k">Qimai · CN iPhone</span><span class="mck-v">${fmtUSD(qmR.qtot)}</span><span class="mck-n">China iOS · gross${cloudSub(cloudMonth(ym))}</span></div>` : "";
+    const kQm = qmR ? `<div class="mck qm"><span class="mck-k">Qimai · CN iPhone</span><span class="mck-v">${fmtUSD(qmR.qtot)}</span>${cvSub(qmR.qtot, cloudIn()?cloudMonth(ym):0, fmtUSD)}<span class="mck-n">China iOS · gross${cloudSub(cloudMonth(ym))}</span></div>` : "";
     // CN scorecard: the published monthly figure, its on-screen metric, and a note when
     // the value is a range because miHoYo's 支付中心 channel is excluded.
     const cnR = cnMonth(ym);
@@ -3303,7 +3346,7 @@ function renderMonthly(){
     // match a taller row-mate.
     html+=`<div class="mc" data-period="month" data-key="${ym}">
       <div class="mc-hd"><div class="mc-month">${MONTHS[mo-1]||ym} <span class="mc-yr">${y}</span></div>
-        <div class="mc-kpis">${kBoth(jpUSD(g!=null?g:o), qmR?qmR.qtot:0, "month")}${kGi}${kRe}${kQm}${kSt}${kCn}</div></div>
+        <div class="mc-kpis">${kBoth(jpUSD(g!=null?g:o), qmR?qmR.qtot:0, "month", jpUSD(g!=null?giMonthC(ym):o*ckPart(ym))+(cloudIn()?cloudMonth(ym):0))}${kGi}${kRe}${kQm}${kSt}${kCn}</div></div>
       ${st?stNoteHTML(ym):""}${bar}<div class="mc-body">${contribs}${overlap}</div></div>`;
   });
   $("#chart").innerHTML=html;
@@ -3331,23 +3374,24 @@ function fitBannerNames(root){
 // click-through dialog (banners of that period, ranked).
 // the "game-i + Qimai $" scorecard: only while that source is picked, so the cards don't grow a
 // fifth figure for everyone
-function kBoth(jp, cn, kind){
+function kBoth(jp, cn, kind, c=0){
   if(state.dataSource!=="both" || !(jp+cn>0)) return "";
   return `<div class="mck bo" title="${esc(`Japan ${fmtUSD(jp)} from game-i + China iPhone ${fmtUSD(cn)} from Qimai. Yen at ${fxLine()}.`)}"><span class="mck-k">Japan + China iPhone</span>`
-    + `<span class="mck-v">${fmtUSD(jp+cn)}</span><span class="mck-n">game-i + Qimai · US$</span></div>`;
+    + `<span class="mck-v">${fmtUSD(jp+cn)}</span>${cvSub(jp+cn, c, fmtUSD)}<span class="mck-n">game-i + Qimai · US$</span></div>`;
 }
 // the By Year / By Version headline total: game-i's, or Japan + China iPhone under "game-i + Qimai $"
-const headTot = oku => state.dataSource==="both" ? fmtUSD(jpUSD(oku)+qimaiSum(()=>true)) : G(oku);
+const headTot = oku => { const c=state.data.banners.reduce((a,b)=>a+jpCloudPart(b),0);
+  return state.dataSource==="both" ? cvEq(jpUSD(oku)+qimaiSum(()=>true), jpUSD(c)+(cloudIn()?cloudSum(()=>true):0), fmtUSD) : cvEq(oku, c, G); };
 function periodCard(o){
   const chgB = c => c!=null ? ` · <span class="chg ${c>=0?"up":"down"}"${o.lflNote?` title="${esc(o.lflNote)}"`:""}>${c>=0?"▲":"▼"}${Math.abs(c).toFixed(0)}% vs ${esc(o.chgVs)}</span>` : "";
-  const giChgHTML = chgB(o.chg);
-  const kGi=`<div class="mck"><span class="mck-k">game-i total</span><span class="mck-v">${G(o.rev)}</span>`
+  const giChgHTML = chgB(o.chg), giC=(o.bans||[]).reduce((a,b)=>a+jpCloudPart(b),0);
+  const kGi=`<div class="mck"><span class="mck-k">game-i total</span><span class="mck-v">${G(o.rev)}</span>${cvSub(o.rev, giC, G)}`
     +`<span class="mck-n">${o.cnt} banner${o.cnt!==1?"s":""} · ${o.pct.toFixed(0)}% of all-time${giChgHTML}</span></div>`;
   const stChgHTML = o.st ? chgB(o.stChg) : "";
   const kSt=o.st?`<div class="mck st"><span class="mck-k">Sensor Tower${o.st.hasApprox?" *":""}</span><span class="mck-v">${fmtUSD(o.st.rev)}</span>`
     +`<span class="mck-n">${o.st.months} mo${o.st.hasApprox?" · approx":""}${stChgHTML}</span></div>`
     :`<div class="mck ghost"><span class="mck-k">Sensor Tower</span><span class="mck-v">—</span><span class="mck-n">no coverage</span></div>`;
-  const kQm=o.qm?`<div class="mck qm"><span class="mck-k">Qimai · CN iPhone</span><span class="mck-v">${fmtUSD(o.qm.rev)}</span>`
+  const kQm=o.qm?`<div class="mck qm"><span class="mck-k">Qimai · CN iPhone</span><span class="mck-v">${fmtUSD(o.qm.rev)}</span>${cvSub(o.qm.rev, cloudIn()?o.cloud:0, fmtUSD)}`
     +`<span class="mck-n">${o.qm.months} mo · China iOS${cloudSub(o.cloud)}${chgB(o.qmChg)}</span></div>`:"";
   // Global ranking (the monthly 收入/流水 video): a range summed month by month; its change reads
   // midpoint to midpoint. A span crossing the 收入→流水 switch adds net to gross, so it says so.
@@ -3370,7 +3414,7 @@ function periodCard(o){
       `<span class="yc-lg"><span class="yc-lg-dot" style="background:${barColor(b)}"></span>${esc(bnm(b))}</span>`).join("")}${bans.length>6?`<span class="yc-lg muted">+${bans.length-6} more</span>`:""}</div>` : "";
   return `<div class="yc" data-period="${o.kind}" data-key="${esc(String(o.key))}">
     <div class="yc-hd"><div class="yc-label">${esc(o.label)}${o.prog?`<span class="yc-prog">in progress</span>`:""}</div>
-      <div class="mc-kpis yc-kpis">${kBoth(jpUSD(o.rev), o.qm?o.qm.rev:0, o.kind)}${kGi}${kQm}${kSt}${kCn}</div></div>
+      <div class="mc-kpis yc-kpis">${kBoth(jpUSD(o.rev), o.qm?o.qm.rev:0, o.kind, jpUSD(giC)+(cloudIn()?o.cloud||0:0))}${kGi}${kQm}${kSt}${kCn}</div></div>
     <div class="yc-track">${fill}</div>${legend}</div>`;
 }
 // banner display name (agents joined, else banner name) — shared by cards & bars
@@ -3459,7 +3503,7 @@ function buildTable(){
   const rows=[...state.data.banners].filter(searchMatch).sort((a,b)=>b.rev-a.rev).map(b=>`<tr data-i="${b._i}" class="clk">
     <td>${b.cum!=null?"#"+b.cum:"—"}</td><td class="l">${esc(b.name)}</td>
     <td class="l" style="color:var(--muted)">${esc((b.agents||[]).join(", "))}</td>
-    <td>${G(b.rev)}</td>
+    <td>${cvEq(b.rev, jpCloudPart(b), G)}</td>
     <td class="l" style="color:var(--muted)">${per(b.start)} – ${per(b.end)}</td>
     <td class="l">${b.yrank!=null?`${b.year} · #${b.yrank}/${b.ytot}`:b.year}</td></tr>`).join("");
   $("#tablewrap").innerHTML=`<table><thead><tr><th>Rank</th><th class="l">Banner</th>
@@ -3481,7 +3525,7 @@ function showTip(b,e){
   if(b._synthetic){
     tip.innerHTML=`<div class="body"><h4><span class="dot" style="background:var(--muted)"></span>${esc(b.name)}</h4>
       <div style="color:var(--muted);font-size:11.5px">${MONTHS[+b.start.slice(5,7)-1]} ${b.year}</div>
-      <dl><dt>Est. revenue</dt><dd><b>${G(b.rev)}</b></dd></dl>
+      <dl><dt>Est. revenue</dt><dd><b>${cvEq(b.rev, jpCloudPart(b), G)}</b></dd></dl>
       <div class="tiphint" style="color:var(--muted);border-color:var(--border)">game-i's monthly total that no listed banner covers — likely an event game-i hasn't logged</div></div>`;
     tip.hidden=false; place(tip,e); return;
   }
@@ -3491,16 +3535,22 @@ function showTip(b,e){
   const hint=(b.rank_series&&b.rank_series.length)
     ? `<div class="tiphint">▸ Click to see daily rankings during the run</div>` : "";
   const sh=shareFor(b);
+  // the figures of the source on screen: Qimai's and game-i + Qimai's in US$, game-i's elsewhere
+  const own = state.dataSource==="qimai"||state.dataSource==="both", f = own ? fmtUSD : G, src = own ? state.dataSource : "gamei";
+  const v = own ? srcVal(b) : b.rev, vc = cloudAmt(b, src), na = src==="qimai" && !bannerQimai(b).hasData;
   const shRow = sh&&sh.on
-    ? `<dt>On its own</dt><dd>${G(sh.soloRev)}</dd>`
-    + `<dt>While shared</dt><dd>${G(sh.sharedRev)}</dd>` : "";
+    ? `<dt>On its own</dt><dd>${cvEq(sh.soloRev, sh.soloC||0, f)}</dd>`
+    + `<dt>While shared</dt><dd>${cvEq(sh.sharedRev, sh.sharedC||0, f)}</dd>` : "";
+  let rkAll=[b.cum, b.cumtot], rkYr=[b.yrank, b.ytot];
+  if(own && !na){ const L=state.data.banners.filter(x=>!x._synthetic && !x.pending && srcVal(x)>0), at=A=>[A.filter(x=>srcVal(x)>v).length+1, A.length];
+    rkAll=at(L); rkYr=at(L.filter(x=>x.year===b.year)); }
   tip.innerHTML=`${art}<div class="body">
     <h4><span class="dot" style="background:${barColor(b)}"></span>${esc(b.name)}${rr}</h4>
     <div style="color:var(--muted);font-size:11.5px">${esc(en)}</div>
     <dl><dt>Period</dt><dd>${per(b.start)} – ${per(b.end)}</dd>
-    <dt>Est. revenue</dt><dd><b>${G(b.rev)}</b></dd>
-    <dt>All-time rank</dt><dd>#${b.cum} / ${b.cumtot}</dd>
-    <dt>${b.year} rank</dt><dd>#${b.yrank} / ${b.ytot}</dd>${shRow}</dl>${hint}</div>`;
+    <dt>Est. revenue</dt><dd><b>${na ? "no Qimai data" : cvEq(v, vc, f)}</b></dd>${na ? "" : `
+    <dt>All-time rank</dt><dd>#${rkAll[0]} / ${rkAll[1]}</dd>
+    <dt>${b.year} rank</dt><dd>#${rkYr[0]} / ${rkYr[1]}</dd>`}${shRow}</dl>${hint}</div>`;
   tip.hidden=false;
   const pad=15,w=tip.offsetWidth,h=tip.offsetHeight;
   let x=e.clientX+pad,y=e.clientY+pad;
@@ -3611,7 +3661,7 @@ function openPeriod(kind, key){
     items=bs.map(b=>({b, rev:b.rev}));
     title=`${gname} — ${esc(key)}`;
     const st=extSum(ym=>ym.slice(0,4)===key);
-    sub=`<b>game-i</b> ${G(bs.reduce((a,b)=>a+b.rev,0))} · ${bs.length} banner${bs.length!==1?"s":""}`
+    sub=`<b>game-i</b> ${cvEq(bs.reduce((a,b)=>a+b.rev,0), bs.reduce((a,b)=>a+jpCloudPart(b),0), G)} · ${bs.length} banner${bs.length!==1?"s":""}`
       + (st?` &nbsp;·&nbsp; ${stChip(st.rev, st, `${st.months} month${st.months>1?"s":""} summed`)}`:"");
     extra=stMonthsHTML(ym=>ym.slice(0,4)===key);
   } else if(kind==="version"){
@@ -3619,7 +3669,7 @@ function openPeriod(kind, key){
     items=bs.map(b=>({b, rev:b.rev}));
     title=`${gname} — Version ${esc(key)}`;
     const st=extSum(ym=>versionOfYm(ym)===key);
-    sub=`<b>game-i</b> ${G(bs.reduce((a,b)=>a+b.rev,0))} · ${bs.length} banner${bs.length!==1?"s":""}`
+    sub=`<b>game-i</b> ${cvEq(bs.reduce((a,b)=>a+b.rev,0), bs.reduce((a,b)=>a+jpCloudPart(b),0), G)} · ${bs.length} banner${bs.length!==1?"s":""}`
       + (st?` &nbsp;·&nbsp; ${stChip(st.rev, st, `${st.months} month${st.months>1?"s":""} summed, approximate`)}`:"");
     extra=stMonthsHTML(ym=>versionOfYm(ym)===key);
   } else {                                             // month — each banner's share of that calendar month
@@ -3641,7 +3691,7 @@ function openPeriod(kind, key){
         <h3 class="pd-h pd-h-gi">game-i — Japan revenue (this month)</h3>
         <div class="pd-subtitle">${items.length} banner${items.length!==1?"s":""} — ${esc(state.data.name)}'s estimated <b>Japan</b> revenue for ${MONTHS[Mo-1]} ${Y}, split among the banners that ran by each day's top-grossing rank${gi!=null?` (reconstructed from ranks: ${G(o)})`:""}.${jpCloud(key)>0?` Its separate <b>cloud app</b> (${esc(state.data.cloud_app.name)}) ${jpIn()?`made about <b>${G(jpCloud(key))}</b> of this. game-i gives it one figure a month, split here like the main app's`:`made about <b>${G(jpCloud(key))}</b> more, not counted here: switch on <b>Cloud app</b> beside the data sources to add it`}.`:""}</div>
       </div>
-      <div class="pd-tot pd-tot-gi"><span class="pd-tot-v">${gi!=null?G(gi):G(o)}</span><span class="pd-tot-l">${gi!=null?"月次売上予測 · monthly total":"reconstructed total"}</span></div>
+      <div class="pd-tot pd-tot-gi"><span class="pd-tot-v">${gi!=null?G(gi):G(o)}</span>${gi!=null?cvSub(gi, giMonthC(key), G):cvSub(o, o*ckPart(key), G)}<span class="pd-tot-l">${gi!=null?"月次売上予測 · monthly total":"reconstructed total"}</span></div>
     </div>`;
     // Sensor Tower section for the month: the game's global monthly total, then each
     // banner's assumed slice of it (its share of the game-i month × the global total).
@@ -3722,16 +3772,16 @@ function openPeriod(kind, key){
       const qmMax=Math.max(...qmItems.map(x=>x.val),1);
       const qmRows=qmItems.map((it,i)=>{ const b=it.b,c=barColor(b),[bl,bd]=barShades(c),zero=it.val<1;
         const w=zero?0:Math.max(2,it.val/qmMax*100);
-        const cq=cloudIn()&&it.val>0 ? (((((cloudGame().banners||{})[b._i]||{}).monthly||{})[key])||0)/it.val : 0;
+        const cq=qmBannerMonthC(b._i, key);
         const en=b.agents&&b.agents.length?b.agents.join(" & "):"";
         const rr=b.rerun?`<span class="rr">↻</span>`:"";
-        const val=zero?`<span class="pd-val pd-below" title="No Qimai China-iPhone revenue for this banner this month">$0</span>`:`<span class="pd-val">${fmtUSD(it.val)}</span>`;
+        const val=zero?`<span class="pd-val pd-below" title="No Qimai China-iPhone revenue for this banner this month">$0</span>`:`<span class="pd-val">${cvEq(it.val, cq, fmtUSD)}</span>`;
         return `<div class="pd-row" data-i="${b._i}" style="--bar-l:${bl};--bar-d:${bd};--av-ring:${c}">
           <div class="pd-rk${i<3&&!zero?` m${i+1}`:""}">${i+1}</div>
           <div class="pd-av">${avatarHTML(b)}</div>
           <div class="pd-meta">
             <div class="pd-nm"><b>${esc(bLabel(b))}</b>${en&&en!==bLabel(b)?`<span class="pd-en">${esc(en)}</span>`:""}${rr}</div>
-            <div class="pd-bar"><div class="pd-track"><div class="pd-fill" style="width:${w}%">${cloudSeg(cq, fmtUSD(it.val*cq))}</div></div>${val}</div>
+            <div class="pd-bar"><div class="pd-track"><div class="pd-fill" style="width:${w}%">${barSegs({solo:it.val-cq, soloC:cq, shared:0, sharedC:0}, it.val, fmtUSD)}</div></div>${val}</div>
             <div class="pd-sub">${qtot>0?Math.round(it.val/qtot*100):0}% of the month</div>
           </div></div>`;}).join("");
       qmSection=`<div class="pd-hd pd-hd-qm">
@@ -3739,7 +3789,7 @@ function openPeriod(kind, key){
           <h3 class="pd-h pd-h-qm">Qimai — China iPhone (this month)</h3>
           <div class="pd-subtitle">${esc(state.data.name)}'s China iPhone App&nbsp;Store <b>gross</b> for ${MONTHS[Mo-1]} ${Y}, summed per banner from Qimai's daily figures — a real per-banner number, not a share of the month.${cloudMonth(key)>0 ? cloudIn() ? ` Includes <b>${fmtUSD(cloudMonth(key))}</b> from its cloud app (${esc(cloudGame().name)}).` : ` Its cloud app (${esc(cloudGame().name)}) made another <b>${fmtUSD(cloudMonth(key))}</b>, not counted here: switch on <b>Cloud app</b> beside the data sources to add it.` : ""}</div>
         </div>
-        <div class="pd-tot pd-tot-qm"><span class="pd-tot-v">${fmtUSD(qtot)}</span><span class="pd-tot-l">China iOS total</span></div>
+        <div class="pd-tot pd-tot-qm"><span class="pd-tot-v">${fmtUSD(qtot)}</span>${cvSub(qtot, cloudIn()?cloudMonth(key):0, fmtUSD)}<span class="pd-tot-l">China iOS total</span></div>
       </div>
       <div class="pd-list">${qmRows}</div>`;
     }
@@ -3755,11 +3805,12 @@ function openPeriod(kind, key){
     const part=it.total && it.rev<it.total-1e-9 ? ` <span class="pd-of">of ${G(it.total)}</span>`:"";
     // run detail: days & dates and SHARING, all scoped to this period (month view = that month)
     const dd = bannerDays(b, Y, Mo), shrFrac = dd&&dd.days ? dd.shared/dd.days : 0;
-    const cg = zero ? 0 : giCloudIn(b, String(key));
-    const shSeg = (!zero && shrFrac>0) ? `<span class="pd-shared" style="right:${(cg*100).toFixed(1)}%;width:${(Math.min(1,shrFrac)*(1-cg)*100).toFixed(1)}%" title="Ran alongside ${esc(dd.withList.map(x=>x.name).join(", "))} on ${dd.shared}/${dd.days} days here"></span>`:"";
+    const cg = zero ? 0 : (kind==="month" ? it.rev*giCloudIn(b, String(key)) : jpCloudPart(b)), sf = zero ? 0 : Math.min(1, shrFrac);
+    const segs = zero ? "" : barSegs({solo:(it.rev-cg)*(1-sf), soloC:cg*(1-sf), shared:(it.rev-cg)*sf, sharedC:cg*sf}, it.rev, G, "pd-shared",
+      sf>0 ? `Ran alongside ${dd.withList.map(x=>x.name).join(", ")} on ${dd.shared}/${dd.days} days here` : "");
     const valHTML = zero
       ? `<span class="pd-val pd-below" title="Ran this period but stayed below Japan's iOS top 200, which game-i tracks, so game-i attributes ~¥0">¥0 · below Japan iOS #200</span>`
-      : `<span class="pd-val">${G(it.rev)}${part}</span>`;
+      : `<span class="pd-val">${cvEq(it.rev, cg, G)}${part}</span>`;
     const meta=[];
     if(dd){ meta.push(`${fmtDayMs(dd.first)}–${fmtDayMs(dd.last)}`); meta.push(`${dd.days} day${dd.days!==1?"s":""}`);
       if(dd.shared>0) meta.push(`<span class="pd-shr-d" title="Ran alongside ${esc(dd.withList.map(x=>x.name).join(", "))}">shared ${dd.shared}/${dd.days}d</span>`); }
@@ -3770,7 +3821,7 @@ function openPeriod(kind, key){
       <div class="pd-av">${avatarHTML(b)}</div>
       <div class="pd-meta">
         <div class="pd-nm"><b>${esc(bLabel(b))}</b>${en&&en!==bLabel(b)?`<span class="pd-en">${esc(en)}</span>`:""}${rr}</div>
-        <div class="pd-bar"><div class="pd-track"><div class="pd-fill" style="width:${w}%">${shSeg}${cloudSeg(cg, G(it.rev*cg))}</div></div>${valHTML}</div>
+        <div class="pd-bar"><div class="pd-track"><div class="pd-fill" style="width:${w}%">${segs}</div></div>${valHTML}</div>
         <div class="pd-sub">${meta.join(" · ")}</div>
       </div></div>`;
   }).join("");
@@ -4268,7 +4319,7 @@ function burnBlock(b){
     if(!pj){
       const last=(b.rank_series||[])[D-1];
       return `<div class="bm-cap">This run is <b>still going</b> — day <b>${D}</b> of ${scheduled}.
-        ${last==null&&D>=2?`Its latest day sat below game-i's #200, where a banner earns nothing, so it holds at <b>${G(b.rev)}</b> unless it climbs back.`
+        ${last==null&&D>=2?`Its latest day sat below game-i's #200, where a banner earns nothing, so it holds at <b>${giPar(b)}</b> unless it climbs back.`
           :`There isn't enough finished history for ${esc(gameName())} to say where it lands yet.`}</div>`;
     }
     return `<div class="bm-stats bm-share3 bm-burn">
@@ -4278,9 +4329,9 @@ function burnBlock(b){
     </div>
     ${projMoveHTML(pj, G, projDayWhy((b.rank_series||[]).map(rankValue), b.rank_series||[], "gi"))}
     ${pj.off
-      ? `<div class="bm-cap">Its latest day sat below game-i's #200, where game-i adds nothing for the day, with <b>${G(b.rev)}</b> banked and <b>${scheduled-D}</b> days still to run:
+      ? `<div class="bm-cap">Its latest day sat below game-i's #200, where game-i adds nothing for the day, with <b>${giPar(b)}</b> banked and <b>${scheduled-D}</b> days still to run:
       ${projPeersTxt(pj, esc(gameName()))} went on to add a median of <b>+${Math.round((pj.gmed-1)*100)}%</b> from there, which puts this one ${projRangeTxt(pj, G, ", depending on which of them it follows.")}</div>`
-      : `<div class="bm-cap">At <b>#${pj.rank}</b> on day <b>${D}</b> with <b>${G(b.rev)}</b> banked, and <b>${scheduled-D}</b> days still to run:
+      : `<div class="bm-cap">At <b>#${pj.rank}</b> on day <b>${D}</b> with <b>${giPar(b)}</b> banked, and <b>${scheduled-D}</b> days still to run:
       ${projPeersTxt(pj, esc(gameName()))} carried on in a way that puts this one ${projRangeTxt(pj, G, ", depending on which of them it follows.")}</div>
     ${projSureHTML("gi", D)}`}`;
   }
@@ -4307,9 +4358,12 @@ function dailyBreakdown(b){
   const raw=revShape(b), sum=raw.reduce((a,c)=>a+c,0);
   if(sum<=0) return null;
   const all=state.data.banners, DAY=864e5, s0=Date.parse(b.start);
-  let cum=0;
+  let cum=0, cumC=0;
+  // the cloud app's part of each day (months it was out), adding up to its part of the banner
+  const cRaw=raw.map((w,i)=>w*(1-1/jpDayK(b,i))), cSum=cRaw.reduce((a,c)=>a+c,0), cp=jpCloudPart(b);
   const own=jpOwn(b), tk=midRunTaker(b);
   const days=s.map((rank,i)=>{ const add=b.rev*raw[i]/sum; cum+=add;
+    const c=cSum>0 ? cp*cRaw[i]/cSum : 0; cumC+=c;
     const t=s0+i*DAY;
     const shared=all.some(o=>o!==b && !o._synthetic && o._runs && runsOn(o,t) && runsOn(b,t));
     // A banner taken off the store for part of its window (game-i lists it as two
@@ -4321,7 +4375,7 @@ function dailyBreakdown(b){
     // the game's rank that day: its own series' (a mid-run launch's day), or, on a paused day,
     // the series of the banner that ran instead
     const gr = rank!=null ? rank : (by && by.rank_series ? by.rank_series[Math.round((t-Date.parse(by.start))/DAY)] : null);
-    return {i,rank:own[i],add,cum,shared,paused,other:by?takerName(by):null,otherShort:by?shortTaker(by):null,
+    return {i,rank:own[i],add,cum,c,cumC,shared,paused,other:by?takerName(by):null,otherShort:by?shortTaker(by):null,
             gameRank: own[i]==null && by ? (gr ?? null) : null}; });
   return {days};
 }
@@ -4340,7 +4394,8 @@ function buildupSVG(bd,b,fmt=G,hitAttr="day"){
   const bw=Math.min(16, pW/n*0.7);
   const bars=days.map(d=>{ if(d.add<=0||d.noData) return ""; const x=xOf(d.i);
     const top=MT+(1-d.add/total)*pH, h=MT+pH-top;
-    return `<rect class="bu-bar${d.shared?' shr':''}" x="${(x-bw/2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" rx="2"/>`;}).join("");
+    return `<rect class="bu-bar${d.shared?' shr':''}" x="${(x-bw/2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,h).toFixed(1)}" rx="2"/>`
+      + (d.c>0 ? `<rect class="bu-cloud" x="${(x-bw/2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,Math.min(h, d.c/total*pH)).toFixed(1)}" rx="2"/>` : "");}).join("");
   const line=drawn.map((d,k)=>(k?"L":"M")+xOf(d.i).toFixed(1)+" "+yOf(d.cum).toFixed(1)).join(" ");
   const cdots=drawn.map(d=>`<circle class="rc-dot" cx="${xOf(d.i).toFixed(1)}" cy="${yOf(d.cum).toFixed(1)}" r="${dr}"/>`).join("");
   const hits=drawn.map(d=>`<circle class="rc-hit" data-${hitAttr}="${d.i}" cx="${xOf(d.i).toFixed(1)}" cy="${yOf(d.cum).toFixed(1)}" r="9"/>`).join("");
@@ -4348,7 +4403,7 @@ function buildupSVG(bd,b,fmt=G,hitAttr="day"){
   const lbl=i=>days[i]&&days[i].iso?isoMD(days[i].iso):dayLabel(i);   // chart's own dates when it carries them
   const xt=xIdx.map(i=>`<text class="axislbl" x="${xOf(i).toFixed(1)}" y="${H-8}" text-anchor="middle">${lbl(i)}</text>`).join("");
   return `<svg class="rcsvg buildup" viewBox="0 0 ${W} ${H}" role="img" style="--acc:${barColor(b)}">
-    ${grid}${bars}<path class="bu-line" d="${line}"/>${cdots}${hits}${xt}</svg>`;
+    ${grid}${bars}<path class="bu-line" d="${line}"/>${cdots}${hits}${xt}</svg>${days.some(d=>d.c>0)?`<div class="bu-key"><span class="cloudkey plain" aria-hidden="true"></span> light top of a bar = the cloud app's part of that day</div>`:""}`;
 }
 function dailyTable(bd,fmt=G,rankHdr="iOS&nbsp;rank"){
   const cell=d=>`<tr>
@@ -4359,8 +4414,8 @@ function dailyTable(bd,fmt=G,rankHdr="iOS&nbsp;rank"){
           : d.paused&&d.other?`<span class="muted" title="Banner paused: ${esc(d.other)} ran alone on this day, so the chart rank was theirs and this banner earned nothing">${d.gameRank!=null?`#${d.gameRank} · `:""}paused · ${esc(d.otherShort||d.other)}</span>`
           : d.other?`<span class="muted" title="${esc(d.other)} opened mid-run: the game's rank from this day is lifted by that launch, so it isn't counted as this banner's peak">${d.gameRank!=null?`#${d.gameRank} `:""}→ ${esc(d.otherShort||d.other)}</span>`
           : '<span class="muted">200+</span>'}</td>`
-        + `<td>${d.add>=0.005?fmt(d.add):'<span class="muted">—</span>'}</td>`
-        + `<td>${fmt(d.cum)}</td>`)
+        + `<td>${d.add>=0.005?fmt(d.add)+cvSub(d.add, d.c||0, fmt):'<span class="muted">—</span>'}</td>`
+        + `<td>${fmt(d.cum)}${cvSub(d.cum, d.cumC||0, fmt)}</td>`)
     + `</tr>`;
   // Dealt across two columns like the China rank table. A run is 20-30 days, which
   // is a tall scroller in one column and fits without scrolling in two. Two rather
@@ -4384,11 +4439,12 @@ function pctSub(it){ const p=x=>Math.round(x*100)+"%", mode=shareMode(it);
   if(mode==="both") return `game-i ${p(it.giShare)} · Qimai ${p(it.qmShare)} → ${p(it.share)} of month`;
   return `${p(it.share)} of the month`; }
 function shareMath(m){
-  const p=x=>Math.round(x*100)+"%", mode=shareMode(m);
+  // both sides are the main apps: Sensor Tower and Global are split without the cloud app
+  const p=x=>Math.round(x*100)+"%", mode=shareMode(m), kc=ckPart(m.ym), jp=G(m.jp*(1-kc)), mn=kc>0?" (main app)":"";
   if(mode==="both")
-    return `game-i <b>${G(m.jp)}</b> = <b>${p(m.giShare)}</b> · Qimai${cloudIn()?" (main app)":""} <b>${fmtUSD(m.qmRev)}</b> = <b>${p(m.qmShare)}</b> → blended <b>${p(m.share)}</b>`
+    return `game-i${mn} <b>${jp}</b> = <b>${p(m.giShare)}</b> · Qimai${cloudIn()?" (main app)":""} <b>${fmtUSD(m.qmRev)}</b> = <b>${p(m.qmShare)}</b> → blended <b>${p(m.share)}</b>`
       + (m.giShare<=0?` <span class="muted">(below game-i's #200, so its ¥0 halves the Qimai share)</span>`:"");
-  return `<b>${G(m.jp)}</b> JP = <b>${p(m.share)}</b> of the month`;
+  return `<b>${jp}</b> JP${mn} = <b>${p(m.share)}</b> of the month`;
 }
 function bannerSTBlock(b){
   if(b._synthetic) return "";
@@ -4461,7 +4517,7 @@ function alongsideChips(sh){
 function bannerSTShareBlock(b){
   const sh=b._share, st=bannerST(b);
   if(!sh || !sh.on || !st.hasData) return "";
-  const sharedRev=st.total*sh.revFrac, soloRev=st.total-sharedRev;
+  const sharedRev=st.total*sh.mainFrac, soloRev=st.total-sharedRev;
   return `<h3>Shared with concurrent banners</h3>
     <p class="bm-note">The combined figure inherits game-i's daily split — a day two or more banners ran is divided between them (equally, first day +80%, last day −80%). This one overlapped <b>${sh.with.length}</b> other banner${sh.with.length>1?"s":""} on <b>${sh.days}</b> of its ${sh.totalDays} days (up to a <b>${sh.maxN}-way</b> split), so the same <b>${Math.round(sh.revFrac*100)}%</b> of its combined total falls in shared days.</p>
     <div class="bm-stats bm-share3">
@@ -5038,7 +5094,7 @@ function jpAnalysisBlock(b){
   // one row, shared by the two peer lists below so their look can't drift apart
   const peerRow=(p, sub)=>{
     const stv=bannerST(p.b), cnv=bannerCN(p.b);
-    const figs=[`<span class="main">${G(p.b.rev)}</span>`];
+    const figs=[`<span class="main">${giPar(p.b)}</span>`];
     if(stv.hasData) figs.push(`<span>ST \u2248${fmtUSD(stv.total)}</span>`);
     if(cnv.hasData) figs.push(`<span>CN \u2248${fmtCNYRange(cnv.lo,cnv.hi)}</span>`);
     return `<div class="bm-peer" data-i="${p.b._i}" title="Open ${esc(peerName(p.b))}" style="--av-ring:${barColor(p.b)}">
@@ -5077,15 +5133,15 @@ function jpAnalysisBlock(b){
   if(!b.ongoing){
     const diff=b.rev/md, word=diff>=1.25?"well above":diff>=1.05?"above":diff<=0.75?"well below":diff<=0.95?"below":"in line with";
     head="How it turned out";
-    body=`game-i puts this run at <span class="fig">${G(b.rev)}</span>${ownST}. The ${near.length} banners that peaked nearest <b>#${st.peak}</b> earned ${moneySpread(J)} \u2014 it landed <b>${word}</b> the peaks it resembles.${stAside(money)}`;
+    body=`game-i puts this run at <span class="fig">${giPar(b)}</span>${ownST}. The ${near.length} banners that peaked nearest <b>#${st.peak}</b> earned ${moneySpread(J)} \u2014 it landed <b>${word}</b> the peaks it resembles.${stAside(money)}`;
   } else if(daysLeft<3){
     head="Almost done";
-    body=`This run ends in <b>${daysLeft}</b> day${daysLeft===1?"":"s"}, so game-i's figure \u2014 <span class="fig">${G(b.rev)}</span> so far \u2014 is all but final${ownST}. No estimate needed now.`;
+    body=`This run ends in <b>${daysLeft}</b> day${daysLeft===1?"":"s"}, so game-i's figure \u2014 <span class="fig">${giPar(b)}</span> so far \u2014 is all but final${ownST}. No estimate needed now.`;
   } else if(bannerProjection(b)){
     // the same projection the build-up shows, so the page gives one answer
     const pj=bannerProjection(b);
     head="Tracking towards";
-    body=`Day <b>${pj.D}</b> of ${pj.L}, ${pj.off?"below game-i's #200":`at <b>#${pj.rank}</b>`} and <span class="fig">${G(b.rev)}</span> so far${ownST}.
+    body=`Day <b>${pj.D}</b> of ${pj.L}, ${pj.off?"below game-i's #200":`at <b>#${pj.rank}</b>`} and <span class="fig">${giPar(b)}</span> so far${ownST}.
       Following ${projPeersTxt(pj, esc(gameName()))} over its own ${pj.L}-day run puts it near <span class="fig">${G(pj.mid)}</span>, somewhere between <b>${G(pj.lo)}</b> and <b>${G(pj.hi)}</b>, ${placeTxt(giPlace(b, pj))}.${pj.off?"":projSureShort("gi", pj.D)}${stAside(money)}`;
   } else if(st.charted>=5 || (onCum && st.charted>=2)){
     head="Tracking towards";
@@ -5097,12 +5153,12 @@ function jpAnalysisBlock(b){
     if(mult.length>=3){
       const lo=b.rev*Math.min(...mult), hi=b.rev*Math.max(...mult), mid=b.rev*_med(mult);
       const atD=near.map(p=>cumAtDay(p.b,D));
-      body=`<b>${st.charted}</b> charted day${st.charted===1?"":"s"} in, <b>${daysLeft}</b> left, at <span class="fig">${G(b.rev)}</span> so far${ownST}.
+      body=`<b>${st.charted}</b> charted day${st.charted===1?"":"s"} in, <b>${daysLeft}</b> left, at <span class="fig">${giPar(b)}</span> so far${ownST}.
         The ${near.length} runs closest to it at this same point had banked <b>${G(Math.min(...atD))}</b> to <b>${G(Math.max(...atD))}</b>
         by day ${D}, and went on to multiply that by a median <b>${_med(mult).toFixed(2)}\u00d7</b> \u2014 which puts this one near
         <span class="fig">${G(mid)}</span>, somewhere between <b>${G(lo)}</b> and <b>${G(hi)}</b>.${stAside(money)}`;
     } else {
-      body=`<b>${st.charted}</b> charted day${st.charted===1?"":"s"} in, <b>${daysLeft}</b> left, at <span class="fig">${G(b.rev)}</span> so far${ownST}. Banners that peaked nearest <b>#${st.peak}</b> finished at ${moneySpread(J)} \u2014 if this one follows them it ends around that middle.${stAside(money)}`;
+      body=`<b>${st.charted}</b> charted day${st.charted===1?"":"s"} in, <b>${daysLeft}</b> left, at <span class="fig">${giPar(b)}</span> so far${ownST}. Banners that peaked nearest <b>#${st.peak}</b> finished at ${moneySpread(J)} \u2014 if this one follows them it ends around that middle.${stAside(money)}`;
     }
   } else {
     head="Too early to call";
@@ -5261,9 +5317,9 @@ function cnAnalysisBlock(b){
     const figs=[];
     figs.push(cnPrimary&&cnv.hasData
       ? `<span class="main">≈${fmtCNYRange(cnv.lo,cnv.hi)}</span>`
-      : `<span class="main">${G(p.b.rev)}</span>`);
+      : `<span class="main">${giPar(p.b)}</span>`);
     if(stv.hasData) figs.push(`<span>ST ≈${fmtUSD(stv.total)}</span>`);
-    if(cnPrimary&&cnv.hasData) figs.push(`<span>game-i ${G(p.b.rev)}</span>`);
+    if(cnPrimary&&cnv.hasData) figs.push(`<span>game-i ${giPar(p.b)}</span>`);
     else if(cnv.hasData) figs.push(`<span>CN ≈${fmtCNYRange(cnv.lo,cnv.hi)}</span>`);
     return `<div class="bm-peer" data-i="${p.b._i}" title="Open ${esc(peerName(p.b))}" style="--av-ring:${barColor(p.b)}">
       <span class="av">${avatarHTML(p.b)}</span>
@@ -5295,9 +5351,9 @@ function cnAnalysisBlock(b){
   const ownCN=cnPrimary && mineCN.hasData && !mineCN.partial;
   const PV=ownCN?P:(money.jp||P), md=PV.md;
   const ownName=ownCN?"the Global ranking":"game-i";
-  const ownFig=ownCN?`≈${fmtCNYRange(mineCN.lo,mineCN.hi)}`:G(b.rev);
+  const ownFig=ownCN?`≈${fmtCNYRange(mineCN.lo,mineCN.hi)}`:giPar(b);
   const ownST=mine.hasData?`, Sensor Tower's share of those months at <span class="fig">≈${fmtUSD(mine.total)}</span>`:"";
-  const ownJP=ownCN?`, game-i at <span class="fig">${G(b.rev)}</span>`
+  const ownJP=ownCN?`, game-i at <span class="fig">${giPar(b)}</span>`
     : (mineCN.hasData?`, the Global ranking at <span class="fig">≈${fmtCNYRange(mineCN.lo,mineCN.hi)}</span> across the ${mineCN.covered} of its ${mineCN.covered+mineCN.missing} months China has published`:"");
   const read=cnRead(b), daysLeft=read?read.daysLeft:0;
   let head, body;
@@ -5316,7 +5372,7 @@ function cnAnalysisBlock(b){
     // "finished at ¥651M–¥1.14B" with ¥1.12B already in), so they stay as context only.
     const pj=bannerProjection(b);
     head="What it is tracking towards";
-    body=`Still running, day <b>${pj.D}</b> of ${pj.L}, with game-i at <span class="fig">${G(b.rev)}</span> so far${ownST}. The game-i tab's projection — its latest Japan rank, followed by ${projPeersTxt(pj, esc(gameName()))} — puts it near <span class="fig">${G(pj.mid)}</span> (${G(pj.lo)} to ${G(pj.hi)}), ${placeTxt(giPlace(b, pj))}.${pj.off?"":projSureShort("gi", pj.D)} For context, the banners that peaked nearest <b>#${st.peak}</b> in China finished at ${moneySpread(PV)}.${stAside(money)}`;
+    body=`Still running, day <b>${pj.D}</b> of ${pj.L}, with game-i at <span class="fig">${giPar(b)}</span> so far${ownST}. The game-i tab's projection — its latest Japan rank, followed by ${projPeersTxt(pj, esc(gameName()))} — puts it near <span class="fig">${G(pj.mid)}</span> (${G(pj.lo)} to ${G(pj.hi)}), ${placeTxt(giPlace(b, pj))}.${pj.off?"":projSureShort("gi", pj.D)} For context, the banners that peaked nearest <b>#${st.peak}</b> in China finished at ${moneySpread(PV)}.${stAside(money)}`;
   } else if(st.charted>=7){
     head="What it is tracking towards";
     body=`Still running, <b>${st.charted}</b> charted day${st.charted>1?"s":""} in, with ${ownName} at <span class="fig">${ownFig}</span> so far${ownST}. Banners that peaked nearest <b>#${st.peak}</b> finished at ${moneySpread(PV)} — if this one follows them it ends around that middle.${stAside(money)}`;
@@ -5390,7 +5446,7 @@ function cnRankBlock(b, noTable){
 function cnShareBlock(b){
   const sh=b._share, cn=bannerCN(b);
   if(!sh || !sh.on || !cn.hasData) return "";
-  const shLo=cn.lo*sh.revFrac, shHi=cn.hi*sh.revFrac;
+  const shLo=cn.lo*sh.mainFrac, shHi=cn.hi*sh.mainFrac;
   return `<h3>Shared with concurrent banners</h3>
     <p class="bm-note">The Global figure inherits game-i's daily split — a day two or more banners ran is divided between them (equally, first day +80%, last day −80%). This one overlapped <b>${sh.with.length}</b> other banner${sh.with.length>1?"s":""} on <b>${sh.days}</b> of its ${sh.totalDays} days (up to a <b>${sh.maxN}-way</b> split), so the same <b>${Math.round(sh.revFrac*100)}%</b> of its Global total falls in shared days.</p>
     <div class="bm-stats bm-share3">
@@ -5457,10 +5513,10 @@ function bannerCNView(b){
 }
 // A KPI tile. A CN range is half again as long as a yen figure, so anything long enough
 // to wrap gets a smaller size rather than breaking across lines mid-number.
-function tileHTML(label, value){
+function tileHTML(label, value, sub=""){
   const plain=String(value).replace(/<[^>]*>/g,"");
   return `<div class="bm-stat"><span class="l">${label}</span>`
-       + `<span class="v${plain.length>14?" long":""}">${value}</span></div>`;
+       + `<span class="v${plain.length>14?" long":""}">${value}</span>${sub}</div>`;
 }
 function bannerSTView(b){
   // a game no Sensor Tower report covers yet (one just launched) says so, as the main views do
@@ -5522,13 +5578,13 @@ function cloudLine(b){
   const x=bannerCloud(b); if(!x) return "";
   const nm=esc(x.c.name), g=qimaiMain(), late=b.ongoing && g.last && x.c.last && x.c.last<g.last ? ` Cloud figures run to ${esc(per(x.c.last))}, the main app's to ${esc(per(g.last))}.` : "";
   if(x.before) return `<p class="bm-note bm-both"><b>No cloud app yet.</b> ${esc(gameName())}'s cloud app in China (${nm}) came out on ${esc(per(x.c.released))}, after this banner.</p>`;
-  return `<p class="bm-note bm-both"><b>With the cloud app: ${fmtUSD(x.main+x.total)}</b> — main app ${fmtUSD(x.main)} + ${nm} ${fmtUSD(x.total)}. ${esc(gameName())}'s cloud version is a separate app on China's App&nbsp;Store, so Qimai counts it apart. ${cloudIn() ? "Every figure on this tab <b>includes</b> it." : "The figures on this tab are the <b>main app only</b>."}${late} ${cloudSwitch(cloudIn())}</p>`;
+  return `<p class="bm-note bm-both"><b>${cloudIn()?"Cloud app included":"With the cloud app"}:</b> main app ${fmtUSD(x.main)} + ${nm} ${cvc(x.total, fmtUSD)} = <b>${fmtUSD(x.main+x.total)}</b>. ${esc(gameName())}'s cloud version is a separate app on China's App&nbsp;Store, so Qimai counts it apart. ${cloudIn() ? "Every figure on this tab <b>includes</b> it." : "The figures on this tab are the <b>main app only</b>."}${late} ${cloudSwitch(cloudIn())}</p>`;
 }
 // and Japan (game-i): its month totals split like the main app's
 function jpCloudLine(b){
   const c=state.data && state.data.cloud_app; if(!c || !b || b._synthetic || b.end<c.released) return "";
   if(jpIn()){ const v=jpCloudPart(b);
-    return `<p class="bm-note bm-both"><b>Cloud app included: about ${G(v)}</b> — main app ${G(b.rev-v)} + ${esc(c.name)} ${G(v)}. game-i gives the cloud app one figure a month, so this banner's part is <b>this site's estimate</b>: each month split like the main app's. ${cloudSwitch(true)}</p>`; }
+    return `<p class="bm-note bm-both"><b>Cloud app included:</b> main app ${G(b.rev-v)} + ${esc(c.name)} ${cvc(v, G)} = <b>${G(b.rev)}</b>. game-i gives the cloud app one figure a month, so this banner's part is <b>this site's estimate</b>: each month split like the main app's. ${cloudSwitch(true)}</p>`; }
   return `<p class="bm-note bm-both"><b>Main app only.</b> ${esc(gameName())} also has a cloud app in Japan (${esc(c.name)}), which game-i counts apart. ${cloudSwitch(false)}</p>`;
 }
 function bannerQimaiView(b){
@@ -5539,15 +5595,15 @@ function bannerQimaiView(b){
   const schedWarn = sc ? `<p class="bm-note bm-warn">⚠ <b>${esc(gameName())}'s China edition ran its own banner order until ${esc(per(sc.sync))}</b>, then matched the global calendar. Before that, a banner's China revenue and rank are taken from <b>when that character's banner ran in China</b>, not its game-i (global) dates${win&&!win.none?` — here <b>${esc(per(win.start))} – ${esc(per(win.end))}</b>`:win&&win.none?` — <b>this banner never ran in China then</b>, so it has no China figures`:""}. China opened with ${esc(cnScheduleOrder())} (from its official China notices).</p>` : "";
   const offWarn = schedWarn || lead ? schedWarn + (lead ? `<p class="bm-note bm-warn">⚠ <b>${esc(gameName())}'s China server runs ${lead} days ahead of the global/JP schedule.</b> game-i tracks the global banner dates, so everything below is re-aligned onto this banner's <b>actual China run</b> (~${lead} days earlier): the dates on the chart and table are the China ones and won't match the game-i banner window, and the China total is this banner's real China performance — not whatever was selling globally on the same calendar days.</p>` : "") : "";
   const tiles=[
-    [`Est. revenue${b.ongoing?" so far":""}`, qm.hasData?fmtUSD(qm.total):na],
+    [`Est. revenue${b.ongoing?" so far":""}`, qm.hasData?fmtUSD(qm.total):na, cvSub(qm.total, qmCloud(b), fmtUSD)],
     ["All-time rank ($)", r?`#${r.rank} / ${r.of}`:na],
     [`${b.year} rank ($)`, r?`#${r.yrank} / ${r.yof}`:na],
     ["Run length", b.ongoing?`Day ${Math.min(scheduled,qm.daily.length||1)} of ${scheduled}`:`${scheduled} days`],
-  ].map(([l,v])=>tileHTML(l,v)).join("");
+  ].map(([l,v,s])=>tileHTML(l,v,s)).join("");
   const head=`<h3>Qimai — estimated China iPhone revenue</h3>
     <p class="bm-note">Qimai's <b>daily</b> China App&nbsp;Store <b>gross</b> estimate (USD), summed over this run. On days this banner shared with another, that day's China total is split between them the way game-i splits it (a launch in the middle of another banner's run keeps its launch spending — see <b>Shared run</b> where it applies). <b>China iOS only</b> — a small slice, not comparable to game-i (Japan), Sensor&nbsp;Tower (worldwide) or CN (all platforms). See <b>How these numbers work → Qimai</b> for why it reads low.</p>
     <div class="bm-headline">
-      <span><span class="l">Est. revenue${b.ongoing?" so far":""}</span><div class="v">${qm.hasData?fmtUSD(qm.total):na}</div></span>
+      <span><span class="l">Est. revenue${b.ongoing?" so far":""}</span><div class="v">${qm.hasData?cvEq(qm.total, qmCloud(b), fmtUSD):na}</div></span>
       <span class="sub">China · iPhone${cloudIn()?" · main + cloud app":""} · gross · Qimai's own estimate</span></div>
     ${qm.hasData ? placementLine(b, placeVal.qimai, false, "China iPhone revenue") : ""}
     ${cloudLine(b)}
@@ -5566,7 +5622,7 @@ function bannerQimaiView(b){
     // not game-i's yen (_bmCtx) — same split the CN rank graph uses (_cnCtx/data-cnday).
     _qbuCtx={start:qm.start||b.start, scheduled, days:qbd.days};
     build=`<h3>Estimated revenue build-up${b.ongoing?" so far":""}</h3>
-      <p class="bm-note">Qimai estimates China-iPhone revenue <b>day by day</b>, so unlike the other tabs this build-up isn't spread from a monthly total — each bar is this banner's split of that day's China total and the line is the running total, up to <b>${fmtUSD(qm.total)}</b>. Still a Qimai model estimate, just at daily resolution.</p>
+      <p class="bm-note">Qimai estimates China-iPhone revenue <b>day by day</b>, so unlike the other tabs this build-up isn't spread from a monthly total — each bar is this banner's split of that day's China total and the line is the running total, up to <b>${qmPar(b)}</b>. Still a Qimai model estimate, just at daily resolution.</p>
       ${qimaiBurnBlock(b)}
       ${buildupSVG(qbd,b,fmtUSD,"qbu")}
       ${dailyTable(qbd,fmtUSD,"China&nbsp;rank")}
@@ -5603,9 +5659,9 @@ function openBanner(b, keepStack){
         <div class="bm-htext"><h2 id="bmTitle">${esc(b.name)}</h2>
           <div class="bm-sub">${mo}</div></div></div>
       <div class="bm-stats">
-        <div class="bm-stat"><span class="l">Unlisted revenue</span><span class="v">${G(b.rev)}</span></div>
+        <div class="bm-stat"><span class="l">Unlisted revenue</span><span class="v">${G(b.rev)}</span>${cvSub(b.rev, jpCloudPart(b), G)}</div>
         <div class="bm-stat"><span class="l">Month</span><span class="v" style="font-size:13px">${mo}</span></div></div>
-      <p class="bm-note">This is <b>not a game-i banner</b>. game-i's monthly total for ${mo} is <b>${G(b.rev)}</b> higher than the banners it has listed — most likely a rate-up/event game-i hasn't logged yet (its banner list lags), or off-banner sales. We show it so the game's timeline and totals aren't left looking idle. The figure comes straight from game-i's monthly table (月次売上予測); there's no per-day rank detail because it isn't tied to a listed banner.</p>`;
+      <p class="bm-note">This is <b>not a game-i banner</b>. game-i's monthly total for ${mo} is <b>${giPar(b)}</b> higher than the banners it has listed — most likely a rate-up/event game-i hasn't logged yet (its banner list lags), or off-banner sales. We show it so the game's timeline and totals aren't left looking idle. The figure comes straight from game-i's monthly table (月次売上予測); there's no per-day rank detail because it isn't tied to a listed banner.</p>`;
     bannerModal.querySelector(".modal-card").scrollTop=0; tip.hidden=true; bannerModal.hidden=false; return;
   }
   if(b.pending){
@@ -5631,11 +5687,11 @@ function openBanner(b, keepStack){
   const scheduled=Math.round((Date.parse(b.end)-Date.parse(b.start))/864e5)+1;
   const elapsed=b.rank_series?b.rank_series.length:Math.min(scheduled,Math.round((Date.now()-Date.parse(b.start))/864e5)+1);
   const stats=[
-    [`Est. revenue${b.ongoing?" so far":""}`, state.data.awaiting_gamei && !(b.rev>0) ? "Waiting for game-i" : G(b.rev)],
+    [`Est. revenue${b.ongoing?" so far":""}`, state.data.awaiting_gamei && !(b.rev>0) ? "Waiting for game-i" : G(b.rev), cvSub(b.rev, jpCloudPart(b), G)],
     ["All-time rank", `#${b.cum} / ${b.cumtot}`],
     [`${b.year} rank`, `#${b.yrank} / ${b.ytot}`],
     ["Run length", b.ongoing?`Day ${elapsed} of ${scheduled}`:`${scheduled} days`],
-  ].map(([l,v])=>tileHTML(l,v)).join("");
+  ].map(([l,v,s])=>tileHTML(l,v,s)).join("");
 
   // header: full-width hero art when we have banner art, else icon-left compact row
   const title=`<h2 id="bmTitle">${esc(bLabel(b))} ${rr}${live}</h2>
@@ -5672,9 +5728,9 @@ function openBanner(b, keepStack){
     shareBlock=`<h3>Shared with concurrent banners</h3>
       <p class="bm-note">game-i splits each day's revenue among every banner running that day (equally, first day +80%, last day −80%). This one overlapped <b>${sh.with.length}</b> other banner${sh.with.length>1?"s":""} on <b>${sh.days}</b> of its ${sh.totalDays} days — up to a <b>${sh.maxN}-way</b> split. The hatched part of its bar (and the hatched days below) mark that portion.</p>
       <div class="bm-stats bm-share3">
-        <div class="bm-stat"><span class="l">On its own</span><span class="v">${G(sh.soloRev)}</span></div>
-        <div class="bm-stat"><span class="l">While shared</span><span class="v">${G(sh.sharedRev)}</span></div>
-        <div class="bm-stat sum"><span class="l">Total</span><span class="v">${G(b.rev)}</span></div>
+        <div class="bm-stat"><span class="l">On its own</span><span class="v">${G(sh.soloRev)}</span>${cvSub(sh.soloRev, sh.soloC, G)}</div>
+        <div class="bm-stat"><span class="l">While shared</span><span class="v">${G(sh.sharedRev)}</span>${cvSub(sh.sharedRev, sh.sharedC, G)}</div>
+        <div class="bm-stat sum"><span class="l">Total</span><span class="v">${G(b.rev)}</span>${cvSub(b.rev, jpCloudPart(b), G)}</div>
       </div>
       ${alongsideChips(sh)}`;
   }
@@ -5685,7 +5741,7 @@ function openBanner(b, keepStack){
   let build="";
   if(bd){
     build=`<h3>Estimated revenue build-up${b.ongoing?" so far":""}</h3>
-      <p class="bm-note bm-recon">game-i publishes only one total per banner. This splits that ${G(b.rev)} across the run by each day's rank and, on days it shared, its share of the day (bars = that day's share, line = running total), using game-i's published rank→revenue curve. It's an illustration of how the total accumulated — not a separately reported daily figure.</p>
+      <p class="bm-note bm-recon">game-i publishes only one total per banner. This splits that ${giPar(b)} across the run by each day's rank and, on days it shared, its share of the day (bars = that day's share, line = running total), using game-i's published rank→revenue curve. It's an illustration of how the total accumulated — not a separately reported daily figure.</p>
       ${burnBlock(b)}
       ${buildupSVG(bd,b)}
       ${dailyTable(bd)}`;
@@ -5696,8 +5752,8 @@ function openBanner(b, keepStack){
       ? `${RECON_WARN}<p class="bm-note bm-recon">game-i tracks ${esc(gameName())}'s Japan revenue every day but has no banner page for it, so this figure is <b>rebuilt the way game-i builds its own</b>: the banner dates come from the game's <a href="${esc(state.data.source)}" target="_blank" rel="noopener">official notices</a>${b.source_url?` (<a href="${esc(b.source_url)}" target="_blank" rel="noopener">this banner</a>)`:""}, and each day's share of game-i's monthly total (月次売上予測), weighted by that day's rank, goes to the banners running that day — split equally, first day +80%, last day −80%, as game-i does — and, as on game-i, only days in the iOS top 200 count, so a run spent below the chart earns nothing here. In game-i's "G" unit (1億G ≈ ¥100 million).</p>`
       : `<p class="bm-note bm-recon">game-i publishes one figure per banner: its estimate of what the banner earned from mobile gacha <b>in Japan</b>, in its own "G" unit (1億G ≈ ¥100 million). It is the only per-banner revenue anyone publishes, which is why the other tabs lean on its shape.</p>`}
     <div class="bm-headline">
-      <span><span class="l">Est. revenue${b.ongoing?" so far":""}</span><div class="v">${state.data.awaiting_gamei && !(b.rev>0) ? "Waiting for game-i" : G(b.rev)}</div></span>
-      <span class="sub">Japan · mobile only · ${b.simulated?"simulated until game-i publishes its figure":extraNote(b)?"game-i's estimate, split with the rerun it includes":"game-i's own estimate"}${usdOn()?` · yen at ${esc(fxLine())}`:""}</span></div>
+      <span><span class="l">Est. revenue${b.ongoing?" so far":""}</span><div class="v">${state.data.awaiting_gamei && !(b.rev>0) ? "Waiting for game-i" : cvEq(b.rev, jpCloudPart(b), G)}</div></span>
+      <span class="sub">Japan · mobile only · ${b.simulated?"simulated until game-i publishes its figure":extraNote(b)?"game-i's estimate, split with the rerun it includes":jpCloudPart(b)>0?"game-i's estimate for the banner + this site's split of its cloud app month":"game-i's own estimate"}${usdOn()?` · yen at ${esc(fxLine())}`:""}</span></div>
     ${b.simulated?`<p class="bm-note bm-warn"><b>Simulated.</b> ${esc(SIM_TIP)}</p>`:""}
     ${extraNote(b)?`<p class="bm-note bm-warn"><b>${b.extra?"Rerun not listed by game-i.":"Split with a rerun."}</b> ${esc(extraNote(b))}</p>`:""}
     ${webStoreNote(b)}
@@ -5764,13 +5820,13 @@ function showBmTip(dayIdx,e){
     : day.paused&&day.other ? mu(`${day.gameRank!=null?`#${day.gameRank} · `:""}paused — ${esc(day.other)} ran alone`)
     : day.other ? mu(`${day.gameRank!=null?`#${day.gameRank} · `:""}lifted by ${esc(day.other)}'s launch`)
     : mu("below top 200");
-  const add  = day.add>=0.005 ? "+"+G(day.add) : (day.rank==null ? "¥0" : "≈¥0");
+  const add  = day.add>=0.005 ? "+"+cvPar(day.add, day.c||0, G) : (day.rank==null ? "¥0" : "≈¥0");
   bmTip.innerHTML=`<div class="body">
     <h4>${dateStr}</h4>
     <div style="color:var(--muted);font-size:11.5px">Day ${day.i+1} of ${_bmCtx.scheduled}</div>
     <dl><dt>iOS rank</dt><dd>${rank}</dd>
     <dt>Est. that day</dt><dd>${add}</dd>
-    <dt>Cumulative</dt><dd><b>${G(day.cum)}</b></dd></dl></div>`;
+    <dt>Cumulative</dt><dd><b>${cvEq(day.cum, day.cumC||0, G)}</b></dd></dl></div>`;
   bmTip.hidden=false;
   const pad=14,w=bmTip.offsetWidth,h=bmTip.offsetHeight;
   let x=e.clientX+pad,y=e.clientY+pad;
@@ -5784,13 +5840,13 @@ function showQbuTip(i,e){
   const d=new Date(_qbuCtx.start+"T00:00:00"); d.setDate(d.getDate()+day.i);
   const dateStr=d.toLocaleDateString("en",{month:"short",day:"numeric",year:"numeric"});
   const rank = day.rank==null ? `<span style="color:var(--muted)">below top 200</span>` : `#${day.rank}`;
-  const add  = day.add>=1 ? "+"+fmtUSD(day.add) : "≈$0";
+  const add  = day.add>=1 ? "+"+cvPar(day.add, day.c||0, fmtUSD) : "≈$0";
   bmTip.innerHTML=`<div class="body">
     <h4>${dateStr}</h4>
     <div style="color:var(--muted);font-size:11.5px">Day ${day.i+1} of ${_qbuCtx.scheduled} · China iPhone</div>
     <dl><dt>China rank</dt><dd>${rank}</dd>
     <dt>Est. that day</dt><dd>${add}</dd>
-    <dt>Cumulative</dt><dd><b>${fmtUSD(day.cum)}</b></dd></dl></div>`;
+    <dt>Cumulative</dt><dd><b>${cvEq(day.cum, day.cumC||0, fmtUSD)}</b></dd></dl></div>`;
   bmTip.hidden=false;
   const pad=14,w=bmTip.offsetWidth,h=bmTip.offsetHeight;
   let x=e.clientX+pad,y=e.clientY+pad;
@@ -6129,11 +6185,13 @@ function cmpSeries(b){
     cnKnown:cnRun?cnRun.map(x=>x.depth!=null):null,
     cnBest:cnRun?cnRun.map(x=>x.best):null,                       // best rank reached each day (none on a lifted day)
     gi:bd?onRunDays(b, bd.days).map(d=>({add:d.add, cum:(c+=d.add)})):[],
+    giC:bd?onRunDays(b, bd.days).map(d=>d.c||0):[],                  // the cloud app's part of each day
+    qmC:(d=>onRunDays(b, (qm.daily||[]).map((_,i)=>d[i]||0)))((cloudIn() && ((cloudGame().banners||{})[b._i]||{}).daily)||[]), revC:jpCloudPart(b),
     qmDaily:onRunDays(b, (qm.daily||[]).slice()), hasQm:!!qm.hasData };
 }
 function bannerSnapshot(ctx,i){
   const b=ctx.data.banners[i]; if(!b) return null;
-  const {jp, jpBoost, jpLifted, cn, cnBoost, cnLifted, cnKnown, cnBest, gi, qmDaily, hasQm}=cmpSeries(b);
+  const {jp, jpBoost, jpLifted, cn, cnBoost, cnLifted, cnKnown, cnBest, gi, qmDaily, hasQm, giC, qmC, revC}=cmpSeries(b);
   const qm={hasData:hasQm};
   const st=bannerST(b); const cnv=bannerCN(b);
   return {
@@ -6142,7 +6200,7 @@ function bannerSnapshot(ctx,i){
     game:ctx.name, art:b.banner_img||"", icon:(b.icons&&b.icons[0])||"", accent:barColor(b), face:cmpFace(ctx.tag, b.name, b.banner_img),
     start:b.start, end:b.end, ongoing:!!b.ongoing, rerun:!!b.rerun,
     scheduled:runLength(b),
-    rev:b.rev||0, jp, jpBoost, jpLifted, cn, cnBoost, cnLifted, cnKnown, cnBest, gi, qmDaily, hasQm:!!qm.hasData,
+    rev:b.rev||0, jp, jpBoost, jpLifted, cn, cnBoost, cnLifted, cnKnown, cnBest, gi, qmDaily, giC, qmC, revC, hasQm:!!qm.hasData,
     stTotal: st.hasData?st.total:null,
     cnLo: cnv.hasData?cnv.lo:null, cnHi: cnv.hasData?(cnv.hi==null?cnv.lo:cnv.hi):null,
     runDays: Math.max(jp.length, cn?cn.length:0, qmDaily.length, gi.length),
@@ -6186,20 +6244,21 @@ function periodSnapshot(ctx, kind, key){
   const idxOf=dt=>Math.round((dt-startD)/864e5);
   const n=idxOf(endD)+1;
   if(n<=0) return null;
-  const giAdd=new Array(n).fill(0), jp=new Array(n).fill(null), qm=new Array(n).fill(0);
+  const giAdd=new Array(n).fill(0), giC=new Array(n).fill(0), qmC=new Array(n).fill(0), jp=new Array(n).fill(null), qm=new Array(n).fill(0);
   let anyQm=false;
   const bans=ctx.data.banners.filter(b=>!b._synthetic&&!b.pending);
   for(const b of bans){
     const bd=dailyBreakdown(b);
     if(bd){ const s0=Date.parse(b.start);
       bd.days.forEach(d=>{ const idx=idxOf(new Date(s0+d.i*864e5));
-        if(idx>=0&&idx<n){ giAdd[idx]+=d.add; if(d.rank!=null && (jp[idx]==null||d.rank<jp[idx])) jp[idx]=d.rank; } }); }
+        if(idx>=0&&idx<n){ giAdd[idx]+=d.add; giC[idx]+=d.c||0; if(d.rank!=null && (jp[idx]==null||d.rank<jp[idx])) jp[idx]=d.rank; } }); }
     else if(b.rank_series){ const s0=Date.parse(b.start);
       b.rank_series.forEach((r,i)=>{ if(r==null) return; const idx=idxOf(new Date(s0+i*864e5));
         if(idx>=0&&idx<n && (jp[idx]==null||r<jp[idx])) jp[idx]=r; }); }
     const q=bannerQimai(b);
     if(q.hasData && q.daily && q.daily.length){ const qs=Date.parse(q.start||b.start);
-      q.daily.forEach((val,i)=>{ const idx=idxOf(new Date(qs+i*864e5)); if(idx>=0&&idx<n && val){ qm[idx]+=val; anyQm=true; } }); }
+      const cd=(cloudIn() && ((cloudGame().banners||{})[b._i]||{}).daily)||[];
+      q.daily.forEach((val,i)=>{ const idx=idxOf(new Date(qs+i*864e5)); if(idx>=0&&idx<n && val){ qm[idx]+=val; qmC[idx]+=cd[i]||0; anyQm=true; } }); }
   }
   const cn=new Array(n).fill(null), cnKnown=new Array(n).fill(false), cnBest=new Array(n).fill(null);
   const cr=state.cnrank&&state.cnrank.games&&state.cnrank.games[ctx.tag];
@@ -6220,7 +6279,7 @@ function periodSnapshot(ctx, kind, key){
     gtag:ctx.tag, kind, key, label:lbl.label, name:`${lbl.label} · ${ctx.name}`, sub:lbl.sub, game:ctx.name,
     art:"", icon:"", accent:GAME_ACCENT[ctx.tag]||"#8a8a8a", banners:running,
     start:R.start, end:R.end, ongoing, rerun:false, scheduled:n,
-    rev:gi.length?gi[gi.length-1].cum:0, jp, cn, cnKnown, cnBest, gi, qmDaily:qm, hasQm:anyQm,
+    rev:gi.length?gi[gi.length-1].cum:0, jp, cn, cnKnown, cnBest, gi, qmDaily:qm, hasQm:anyQm, giC, qmC, revC:giC.reduce((a,v)=>a+v,0),
     stTotal: st?st.rev:null, cnLo: cnv?cnv.lo:null, cnHi: cnv?cnv.hi:null,
     runDays:n,
   };
@@ -6336,20 +6395,20 @@ function buildComparison(E){
   // doubling time (dbl = ln2 / slope), just the right way round.
   const dec=v=>v==null?"—":v<=0?"held":"+"+Math.round((Math.exp(v)-1)*100)+"%/day";
   const push=(o)=>rows.push(Object.assign({note:"",full:false},o));
-  const cellsFrom=(fn,dispFn)=>E.map((e,i)=>({v:fn(e,i), disp:dispFn?dispFn(e,i):null}));
+  const cellsFrom=(fn,dispFn,cFn)=>E.map((e,i)=>({v:fn(e,i), disp:dispFn?dispFn(e,i):null, c:cFn?cFn(e,i)||0:0}));   // c = the cloud app's part of v
 
   if(en.gamei && kGI>0){ const w=Math.min(7,kGI);
-    push({group:"Revenue",src:"gamei",metric:"gamei_total",label:"Total",k:kGI,better:"high",fmt:G,cells:cellsFrom(e=>cmpCum(e.gi,kGI))});
-    push({group:"Revenue",src:"gamei",metric:"gamei_peak",label:"Peak-rank day",better:"high",fmt:G,note:"revenue on its best JP-rank day",cells:cellsFrom((e,i)=>{const pd=sJP[i].none?null:sJP[i].peakDay; return (pd!=null&&pd<e.gi.length)?e.gi[pd].add:null;})});
-    push({group:"Revenue",src:"gamei",metric:"gamei_week",label:"First week",k:w,better:"high",fmt:G,cells:cellsFrom(e=>cmpCum(e.gi,w))});
-    push({group:"Revenue",src:"gamei",metric:"gamei_perday",label:"Per day",k:kGI,better:"high",fmt:G,note:"revenue ÷ days compared — same days for every side, so it always follows Total; not scored",unscored:true,cells:cellsFrom(e=>{const c=cmpCum(e.gi,kGI);return c==null?null:c/kGI;})});
+    push({group:"Revenue",src:"gamei",metric:"gamei_total",label:"Total",k:kGI,better:"high",fmt:G,cells:cellsFrom(e=>cmpCum(e.gi,kGI),null,e=>cmpSum(e.giC,kGI))});
+    push({group:"Revenue",src:"gamei",metric:"gamei_peak",label:"Peak-rank day",better:"high",fmt:G,note:"revenue on its best JP-rank day",cells:cellsFrom((e,i)=>{const pd=sJP[i].none?null:sJP[i].peakDay; return (pd!=null&&pd<e.gi.length)?e.gi[pd].add:null;},null,(e,i)=>sJP[i].none?0:(e.giC||[])[sJP[i].peakDay])});
+    push({group:"Revenue",src:"gamei",metric:"gamei_week",label:"First week",k:w,better:"high",fmt:G,cells:cellsFrom(e=>cmpCum(e.gi,w),null,e=>cmpSum(e.giC,w))});
+    push({group:"Revenue",src:"gamei",metric:"gamei_perday",label:"Per day",k:kGI,better:"high",fmt:G,note:"revenue ÷ days compared — same days for every side, so it always follows Total; not scored",unscored:true,cells:cellsFrom(e=>{const c=cmpCum(e.gi,kGI);return c==null?null:c/kGI;},null,e=>(cmpSum(e.giC,kGI)||0)/kGI)});
   }
   if(en.qimai && kQM>0){ const w=Math.min(7,kQM);
-    push({group:"Revenue",src:"qimai",metric:"qimai_total",label:"Total",k:kQM,better:"high",fmt:fmtUSD,cells:cellsFrom(e=>cmpSum(e.qmDaily,kQM))});
+    push({group:"Revenue",src:"qimai",metric:"qimai_total",label:"Total",k:kQM,better:"high",fmt:fmtUSD,cells:cellsFrom(e=>cmpSum(e.qmDaily,kQM),null,e=>cmpSum(e.qmC,kQM))});
     // Qimai dates revenue about a day behind the chart, so the money of the best-rank day is the NEXT entry
-    push({group:"Revenue",src:"qimai",metric:"qimai_peak",label:"Peak-rank day",better:"high",fmt:fmtUSD,note:"revenue of its best CN-rank day — Qimai dates it one day later",cells:cellsFrom((e,i)=>{const pd=sCN[i].none?null:sCN[i].peakDay; if(pd==null) return null; return pd+1<e.qmDaily.length ? e.qmDaily[pd+1] : (pd<e.qmDaily.length ? e.qmDaily[pd] : null);})});
-    push({group:"Revenue",src:"qimai",metric:"qimai_week",label:"First week",k:w,better:"high",fmt:fmtUSD,cells:cellsFrom(e=>cmpSum(e.qmDaily,w))});
-    push({group:"Revenue",src:"qimai",metric:"qimai_perday",label:"Per day",k:kQM,better:"high",fmt:fmtUSD,note:"revenue ÷ days compared — same days for every side, so it always follows Total; not scored",unscored:true,cells:cellsFrom(e=>{const c=cmpSum(e.qmDaily,kQM);return c==null?null:c/kQM;})});
+    push({group:"Revenue",src:"qimai",metric:"qimai_peak",label:"Peak-rank day",better:"high",fmt:fmtUSD,note:"revenue of its best CN-rank day — Qimai dates it one day later",cells:cellsFrom((e,i)=>{const pd=sCN[i].none?null:sCN[i].peakDay; if(pd==null) return null; return pd+1<e.qmDaily.length ? e.qmDaily[pd+1] : (pd<e.qmDaily.length ? e.qmDaily[pd] : null);},null,(e,i)=>{const pd=sCN[i].none?null:sCN[i].peakDay; return pd==null?0:(e.qmC||[])[pd+1<e.qmDaily.length?pd+1:pd];})});
+    push({group:"Revenue",src:"qimai",metric:"qimai_week",label:"First week",k:w,better:"high",fmt:fmtUSD,cells:cellsFrom(e=>cmpSum(e.qmDaily,w),null,e=>cmpSum(e.qmC,w))});
+    push({group:"Revenue",src:"qimai",metric:"qimai_perday",label:"Per day",k:kQM,better:"high",fmt:fmtUSD,note:"revenue ÷ days compared — same days for every side, so it always follows Total; not scored",unscored:true,cells:cellsFrom(e=>{const c=cmpSum(e.qmDaily,kQM);return c==null?null:c/kQM;},null,e=>(cmpSum(e.qmC,kQM)||0)/kQM)});
   }
   if(en.st && E.every(e=>e.stTotal!=null)){
     push({group:"Revenue",src:"st",metric:"st_total",label:"Total",better:"high",fmt:fmtUSD,full:true,note:"whole run — monthly source",cells:cellsFrom(e=>e.stTotal)});
@@ -6402,7 +6461,7 @@ function buildComparison(E){
   const top=Math.max(...points), leaders=points.filter(p=>p===top).length;
   const overall = (top>0 && leaders===1) ? points.indexOf(top) : "even";
   const ctxRows=[
-    {label:"game-i total (full run)", cells:E.map(e=>({disp:e.rev>0?G(e.rev):"—"}))},
+    {label:"game-i total (full run)", cells:E.map(e=>({disp:e.rev>0?G(e.rev)+cvSub(e.rev, e.revC||0, G):"—"}))},
     {label:"Full run length", cells:E.map(e=>({disp:`${e.scheduled}d${e.ongoing?" (ongoing)":""}`}))},
   ];
   return {N,M,kGI,kQM,kJP,kCN,rows,ctxRows,points,decided,W,margin,overall,
@@ -6820,15 +6879,15 @@ function cmpChartSVG(E,R){
   const kind=state.compare.chart, rankMode=(kind==="jp"||kind==="cn");
   const k = kind==="jp"?R.kJP : kind==="cn"?R.kCN : kind==="gamei"?R.kGI : R.kQM;
   if(!k) return "";
-  const series=E.map(e=>{ let pts;
+  const series=E.map(e=>{ let pts, ptsC=null;
     if(kind==="jp") pts=(e.jp||[]).slice(0,k);
     else if(kind==="cn") pts=(e.cn||[]).slice(0,k);
-    else if(kind==="gamei") pts=(e.gi||[]).slice(0,k).map(d=>d.cum);
-    else { let cum=0; pts=(e.qmDaily||[]).slice(0,k).map(v=>(cum+=(v||0))); }
+    else if(kind==="gamei") { pts=(e.gi||[]).slice(0,k).map(d=>d.cum); let c=0; ptsC=(e.giC||[]).slice(0,k).map(v=>(c+=v)); }
+    else { let cum=0; pts=(e.qmDaily||[]).slice(0,k).map(v=>(cum+=(v||0))); let c=0; ptsC=(e.qmC||[]).slice(0,k).map(v=>(c+=v)); }
     // a rank lifted by another banner's launch is drawn hollow: on the line, but not its own
     const boost = kind==="jp" ? (e.jpBoost||[]).slice(0,k) : kind==="cn" ? (e.cnBoost||[]).slice(0,k) : [];
     const lifted = kind==="jp" ? (e.jpLifted||[]) : kind==="cn" ? (e.cnLifted||[]) : [];
-    return {name:e.name||e.label, accent:e.dispAccent||e.accent, pts, boost, lifted};
+    return {name:e.name||e.label, accent:e.dispAccent||e.accent, pts, ptsC, boost, lifted};
   });
   const W=isPhone()?340:720,H=250,ML=52,MR=14,MT=14,MB=26,pW=W-ML-MR,pH=H-MT-MB, n=k;
   const xOf=i=> n>1?ML+(i/(n-1))*pW:ML+pW/2;
@@ -6874,8 +6933,8 @@ function cmpChartTip(i,e){
   const hi=svg.querySelector("#cmpHi");
   if(hi) hi.innerHTML=c.series.map(s=>{ const v=s.pts[i]; if(v==null) return "";
     return `<circle cx="${x.toFixed(1)}" cy="${c.yOf(v).toFixed(1)}" r="4.5" fill="${s.accent}" stroke="var(--surface)" stroke-width="1.6"/>`;}).join("");
-  const val=v=> v==null ? '<span style="color:var(--muted)">below #200</span>' : (c.rankMode?("#"+v):c.fmt(v));
-  const rows=c.series.map(s=>`<div class="cmp-tiprow"><span class="cmp-tipdot" style="background:${s.accent}"></span><span class="cmp-tipnm">${esc(s.name)}</span><span class="cmp-tipval">${val(s.pts[i])}</span></div>`).join("");
+  const val=(v,cl)=> v==null ? '<span style="color:var(--muted)">below #200</span>' : (c.rankMode?("#"+v):cvPar(v, cl||0, c.fmt));
+  const rows=c.series.map(s=>`<div class="cmp-tiprow"><span class="cmp-tipdot" style="background:${s.accent}"></span><span class="cmp-tipnm">${esc(s.name)}</span><span class="cmp-tipval">${val(s.pts[i], s.ptsC&&s.ptsC[i])}</span></div>`).join("");
   bmTip.innerHTML=`<div class="body"><div class="cmp-tiphd">Day ${i+1}</div>${rows}</div>`;
   bmTip.hidden=false;
   const pad=14,w=bmTip.offsetWidth,h=bmTip.offsetHeight;
@@ -6998,11 +7057,11 @@ function renderCompareResult(){
   // ---- metric table ----
   const comments=cmpComments(R,E);
   const cell=(r,i)=>{ const c=r.cells[i], v=c.v, win=r.winner===i;
-    const txt = v==null?'<span class="cmp-na">—</span>':(c.disp!=null?esc(c.disp):(r.fmt?r.fmt(v):String(v)));
+    const txt = v==null?'<span class="cmp-na">—</span>':(c.disp!=null?esc(c.disp):(r.fmt?r.fmt(v)+cvSub(v, c.c||0, r.fmt):String(v)));
     return `<div class="cmp-cell${win?" w":""}" style="--acc:${E[i].dispAccent||E[i].accent}">${txt}${win?'<span class="cmp-tick">✓</span>':""}</div>`; };
   const mhead=`<div class="cmp-mrow cmp-mhead"><div class="cmp-lab"></div>${E.map(e=>
     `<div class="cmp-mh" style="--acc:${e.dispAccent||e.accent}"><span class="cmp-mh-av">${cmpMiniAv(e)}</span><span class="cmp-mh-nm">${esc(e.name||e.label)}</span></div>`).join("")}</div>`;
-  const SRC_SUB={ gamei:"game-i — Japan mobile (¥)", qimai:`Qimai — China iPhone${cloudOn()?" + cloud apps":""} ($)`,
+  const SRC_SUB={ gamei:`game-i — Japan mobile${cloudOn()?" + cloud apps":""} (¥)`, qimai:`Qimai — China iPhone${cloudOn()?" + cloud apps":""} ($)`,
     st:"Sensor Tower — worldwide mobile ($)", cn:"CN — all-platform, incl. PC/console (CN¥)" };
   let rowsHTML="", lastGroup="", lastSrc="";
   const flush=g=>{ if(comments[g]) rowsHTML+=`<div class="cmp-comment">${comments[g]}</div>`; };
@@ -7185,7 +7244,7 @@ function cloudNote(show){
   const s=state.dataSource, c=(s==="qimai"||s==="both") && cloudIn() ? cloudGame() : null, j=(s==="gamei"||s==="both") && jpIn() ? state.data.cloud_app : null;
   el.hidden=!(show && (c || j)); if(el.hidden) return;
   const jt=j ? Object.values(j.monthly).reduce((a,v)=>a+v,0) : 0;
-  el.innerHTML = `<b>Cloud app included <span class="cloudkey" aria-hidden="true"></span></b> — the light end of a bar. `
+  el.innerHTML = `<b>Cloud app included <span class="cloudkey" aria-hidden="true"></span></b> — the light part of a bar, and every figure reads <b>main app + cloud = total</b>. `
     + (j ? `<b>Japan:</b> ${esc(j.name)}, out since ${esc(per(j.released))}, <b>${G(jt)}</b> so far. game-i gives it one figure a month, so each banner's part is <b>this site's estimate</b>, split like the main app's month. ` : "")
     + (c ? `<b>China:</b> ${esc(c.name)}, out since ${esc(per(c.released))}, <b>${fmtUSD(cloudSum(()=>true))}</b> so far, from Qimai's daily figures. ` : "")
     + `Banners from before then have none, so they compare a little lower than newer ones. More in <b>How these numbers work → Qimai</b>.`;
@@ -7194,7 +7253,7 @@ function cloudNote(show){
 function bothLine(b){
   if(!hasQimai(state.tag) || !fxRate("JPY") || b._synthetic) return "";
   const x=bannerBoth(b);
-  return `<p class="bm-note bm-both"><b>Japan + China iPhone: ${fmtUSD(x.total)}</b> — game-i ${fmtUSD(x.jp)}${jpCloudPart(b)>0?" (cloud app included)":""} + ${x.hasCN?`Qimai ${fmtUSD(x.cn)}${cloudIn()?" (cloud app included)":""}`:"no Qimai figure for this banner"}, with the yen at ${esc(fxLine())}.</p>`;
+  return `<p class="bm-note bm-both"><b>Japan + China iPhone: ${fmtUSD(x.total)}</b> — game-i ${cvPar(x.jp, jpUSD(jpCloudPart(b)), fmtUSD)} + ${x.hasCN?`Qimai ${cvPar(x.cn, qmCloud(b), fmtUSD)}`:"no Qimai figure for this banner"}, with the yen at ${esc(fxLine())}.</p>`;
 }
 function showInfoTab(which){
   $("#infoToggle").querySelectorAll("[data-info]").forEach(b=>b.classList.toggle("on",b.dataset.info===which));
