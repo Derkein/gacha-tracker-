@@ -5698,6 +5698,15 @@
    "det": true,
    "name": "塗山小玉",
    "v": 2
+  },
+  "icons/banner_art/azurp-minamoto-chiyo.webp": {
+   "x": 61.1,
+   "y": 46.0,
+   "w": 710,
+   "h": 399,
+   "det": true,
+   "name": "源千代",
+   "v": 2
   }
  },
  "silverpalace": {
