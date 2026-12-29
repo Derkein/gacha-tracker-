@@ -292,6 +292,7 @@ a{color:inherit}
 @media (prefers-color-scheme:dark){ .barfill,.pd-fill{--cl:color-mix(in srgb, var(--bar-d,var(--bar-l)) 42%, #fff)} }
 :root[data-theme=light] :is(.barfill,.pd-fill){--cl:color-mix(in srgb, var(--bar-l) 48%, #fff)}
 :root[data-theme=dark] :is(.barfill,.pd-fill){--cl:color-mix(in srgb, var(--bar-d,var(--bar-l)) 42%, #fff)}
+.barfill,.pd-fill{overflow:hidden}      /* the last part follows the bar's rounded end */
 .cloudseg{position:absolute; top:0; bottom:0; z-index:2; background:var(--cl); box-shadow:inset 1px 0 0 rgba(255,255,255,.65)}
 .cloudseg.shr{background:repeating-linear-gradient(-45deg, rgba(0,0,0,.30) 0 2px, transparent 2px 6px), var(--cl)}
 /* "main app + cloud app = total" (app.js cvEq / cvSub / cvPar) */
