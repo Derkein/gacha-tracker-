@@ -286,14 +286,16 @@ a{color:inherit}
 .barfill .shared{position:absolute; right:0; top:0; bottom:0; z-index:1;
   box-shadow:inset 1px 0 0 rgba(255,255,255,.65);
   background-image:repeating-linear-gradient(-45deg, rgba(0,0,0,.30) 0 2px, rgba(255,255,255,.16) 2px 6px)}
-/* cloud-app revenue: a flat, clearly lighter shade of the bar's own colour, same hairline divider as a
-   shared part. Shared days' cloud is that shade with the shared stripes */
+/* cloud-app revenue: a flat, clearly lighter shade of the bar's own colour. Its parts are split by a
+   deep line of that colour (--dv): a white one vanished against the light shade. Shared days' cloud is that shade with the shared stripes */
 .barfill,.pd-fill{--cl:color-mix(in srgb, var(--bar-l) 48%, #fff)}
-@media (prefers-color-scheme:dark){ .barfill,.pd-fill{--cl:color-mix(in srgb, var(--bar-d,var(--bar-l)) 42%, #fff)} }
+@media (prefers-color-scheme:dark){ .barfill,.pd-fill{--cl:color-mix(in srgb, var(--bar-d,var(--bar-l)) 50%, #fff)} }
 :root[data-theme=light] :is(.barfill,.pd-fill){--cl:color-mix(in srgb, var(--bar-l) 48%, #fff)}
-:root[data-theme=dark] :is(.barfill,.pd-fill){--cl:color-mix(in srgb, var(--bar-d,var(--bar-l)) 42%, #fff)}
+:root[data-theme=dark] :is(.barfill,.pd-fill){--cl:color-mix(in srgb, var(--bar-d,var(--bar-l)) 50%, #fff)}
 .barfill,.pd-fill{overflow:hidden}      /* the last part follows the bar's rounded end */
-.cloudseg{position:absolute; top:0; bottom:0; z-index:2; background:var(--cl); box-shadow:inset 1px 0 0 rgba(255,255,255,.65)}
+.cloudseg{position:absolute; top:0; bottom:0; z-index:2; background:var(--cl); box-shadow:inset 2px 0 0 var(--dv)}
+.barfill,.pd-fill{--dv:color-mix(in srgb, var(--bar-l) 38%, #000)}
+.cloudseg + .shared,.cloudseg + .pd-shared{box-shadow:inset 2px 0 0 var(--dv)}
 .cloudseg.shr{background:repeating-linear-gradient(-45deg, rgba(0,0,0,.30) 0 2px, transparent 2px 6px), var(--cl)}
 /* "main app + cloud app = total" (app.js cvEq / cvSub / cvPar) */
 .cvc{white-space:nowrap}
@@ -311,7 +313,7 @@ a{color:inherit}
 .rcsvg .bu-cloud{fill:color-mix(in srgb, var(--acc) 45%, #fff); opacity:.6}
 .bu-key{font-size:12.5px; color:var(--muted); margin:2px 0 8px}
 .cloudkey{display:inline-block; width:34px; height:11px; border-radius:0 4px 4px 0; vertical-align:-1px;
-  background:linear-gradient(90deg, #7f7fd8 0 50%, #fff 50% calc(50% + 1px), #cfcff3 calc(50% + 1px))}
+  background:linear-gradient(90deg, #7f7fd8 0 50%, #30305c 50% calc(50% + 2px), #c3c3ec calc(50% + 2px))}
 .cloudkey.plain{background:#c3c3ec; width:16px; border-radius:2px; height:10px; vertical-align:-1px}
 .cloudbtn{display:inline-flex; align-items:center; gap:7px; font:inherit; font-size:14.5px; font-weight:650; color:var(--ink2);
   background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:8px 14px; cursor:pointer}
@@ -805,6 +807,7 @@ html.scrolling .gscroll, .gscroll:hover{scrollbar-color:var(--base) transparent}
   .row .barfill .shared{background-image:none; background-color:color-mix(in srgb, var(--track) 55%, transparent); box-shadow:inset 1.5px 0 0 var(--surface)}
   /* with cloud parts on screen, pale means cloud: shared days get fine stripes instead */
   #chart:has(.cloudseg) .row .barfill .shared{background-color:transparent; background-image:repeating-linear-gradient(-45deg, rgba(0,0,0,.42) 0 1.5px, transparent 1.5px 4px)}
+  #chart .row .barfill .cloudseg + .shared{box-shadow:inset 2px 0 0 var(--dv)}
   .row .cloudseg.shr{background:repeating-linear-gradient(-45deg, rgba(0,0,0,.36) 0 1.5px, transparent 1.5px 4px), var(--cl)}
   /* the total on the name's line, "main + cloud" under it */
   .row .val .cvw,.pd-val .cvw{display:inline-grid; justify-items:end}
