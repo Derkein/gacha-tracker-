@@ -699,7 +699,13 @@ html.scrolling .gscroll, .gscroll:hover{scrollbar-color:var(--base) transparent}
    neighbour's dates */
 .bm-rtcols.cols2 .bm-table td,.bm-rtcols.cols2 .bm-table th{padding:5px 7px}
 .bm-rtcol{min-width:0; overflow-x:auto}
+/* with the cloud parts on, each value has a "main + cloud" line under it: slimmer, so both halves fit */
+.bm-rtcols.cols2:has(.cvsub) .bm-table td,.bm-rtcols.cols2:has(.cvsub) .bm-table th{padding:5px 3px}
+.bm-rtcols.cols2 .cvsub{font-size:11px}
+.bm-rtcols.cols2 .cvsub .cvc::before{margin-right:1px}
+@media (max-width:920px){ .bm-rtcols.cols2 .cvsub{white-space:normal} }      /* narrow window: the cloud part drops a line */
 .bm-rtcols .bm-table td.rk{white-space:nowrap}
+.bm-rtcols.cols2 .bm-table td.rk .muted{white-space:normal}      /* "#95 → Mortenax Blade" may wrap */
 /* the daily tables' rank cells share the leaderboard's .rk class (muted, extra-bold) — read them like
    every other cell instead, so a rank isn't greyed out like the '200+' days */
 .bm-table td.rk{color:inherit; font-weight:inherit; font-size:inherit}
