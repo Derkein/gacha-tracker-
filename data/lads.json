@@ -4464,8 +4464,10 @@
    "year": 2026,
    "related": "",
    "banner_img": "https://prcdn.freetls.fastly.net/release_image/131862/121/131862-121-0f9ae80e098a9bc8f4e76c30579778e3-3840x2160.jpg",
-   "agents": [],
-   "en": "",
+   "agents": [
+    "To Silvered Years"
+   ],
+   "en": "To Silvered Years",
    "title_en": null,
    "leads": [
     "Xavier",
