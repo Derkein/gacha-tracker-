@@ -5944,15 +5944,17 @@ async function afterMoneyToggle(){
     bannerModal.querySelector(".modal-card").scrollTop=y; }
   if($("#compareModal") && !$("#compareModal").hidden && typeof renderCompareResult==="function") renderCompareResult();
 }
-// the "Cloud app" toggle, beside the data sources: there only when the source on screen has a cloud
+// the "Cloud app" toggle, right of the years: there only when the source on screen has a cloud
 // app to add for this game (Qimai's China one, game-i's Japan one)
 function applyCloudBtn(){
   const btn=$("#cloudBtn"); if(!btn) return;
   const on=cloudOn(), s=state.dataSource, every=state.table || state.mode==="agree" || rankByScored();
   const cn=!!cloudGame() && (every || s==="qimai" || s==="both"), jp=!!(state.data && state.data.cloud_app) && (every || s==="gamei" || s==="both");
+  // it sits right of the years: the filter's, or the period views' own year picker
+  const at=$("#gfilter").hidden ? $("#bYearsWrap") : $("#gyears"); if(btn.previousElementSibling!==at) at.after(btn);
   btn.hidden=!(cn || jp); btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", String(on));
   const what=[jp?"Japan (game-i, an estimate per banner)":"", cn?"China (Qimai)":""].filter(Boolean).join(" and ");
-  btn.title = on ? `Counting the separate cloud app in ${what}: the lighter end of each bar. Click for the main app only.`
+  btn.title = on ? `Counting the separate cloud app in ${what}: the lighter part of each bar. Click for the main app only.`
     : `Add the game's separate cloud app in ${what}. Off: main app only.`;
 }
 async function toggleCloud(){
