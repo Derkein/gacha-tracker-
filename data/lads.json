@@ -5,13 +5,13 @@
  "unit": "億G",
  "source": "https://prtimes.jp/main/html/searchrlp/company_id/131862",
  "banners_from": "official",
- "updated": "2026-12-29T00:47:40Z",
- "count": 85,
+ "updated": "2026-12-29T17:20:26Z",
+ "count": 86,
  "now": {
-  "ios": null,
+  "ios": 45,
   "android": null,
-  "month": 223,
-  "next_add": 5418784,
+  "month": 205,
+  "next_add": 31006283,
   "ym": "2026/12",
   "ranks": {
    "prev": [
@@ -77,13 +77,13 @@
     null,
     null,
     null,
-    null,
+    45,
     null
    ]
   }
  },
  "monthly": {
-  "2026-12": 1.78,
+  "2026-12": 2.08,
   "2026-11": 2.4,
   "2026-10": 2.3,
   "2026-09": 2.84,
@@ -127,7 +127,7 @@
   "monthly": {
    "2026-10": 0.0324,
    "2026-11": 0.1826,
-   "2026-12": 0.0922
+   "2026-12": 0.1235
   }
  },
  "banners": [
@@ -169,7 +169,7 @@
     "2024-01": 1.1357
    },
    "cum": 32,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 15,
    "ytot": 25,
    "icons": [
@@ -217,7 +217,7 @@
     "2024-02": 0.4952
    },
    "cum": 30,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 13,
    "ytot": 25,
    "icons": [
@@ -271,7 +271,7 @@
     "2024-02": 2.7864
    },
    "cum": 10,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 3,
    "ytot": 25,
    "icons": [
@@ -317,7 +317,7 @@
     "2024-02": 1.3662
    },
    "cum": 29,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 12,
    "ytot": 25,
    "icons": [
@@ -362,7 +362,7 @@
     "2024-03": 1.0822
    },
    "cum": 34,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 16,
    "ytot": 25,
    "icons": [
@@ -414,7 +414,7 @@
     "2024-03": 2.4675
    },
    "cum": 15,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 6,
    "ytot": 25,
    "icons": [
@@ -466,7 +466,7 @@
     "2024-04": 1.9532
    },
    "cum": 21,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 9,
    "ytot": 25,
    "icons": [
@@ -514,7 +514,7 @@
     "2024-04": 0.828
    },
    "cum": 50,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 18,
    "ytot": 25,
    "icons": [
@@ -564,7 +564,7 @@
     "2024-05": 0.7049
    },
    "cum": 62,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 22,
    "ytot": 25,
    "icons": [
@@ -616,7 +616,7 @@
     "2024-05": 2.1557
    },
    "cum": 19,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 8,
    "ytot": 25,
    "icons": [
@@ -666,7 +666,7 @@
     "2024-06": 0.2476
    },
    "cum": 74,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 24,
    "ytot": 25,
    "icons": [
@@ -718,7 +718,7 @@
     "2024-06": 1.2004
    },
    "cum": 31,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 14,
    "ytot": 25,
    "icons": [
@@ -775,7 +775,7 @@
     "2024-07": 0.9575
    },
    "cum": 22,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 10,
    "ytot": 25,
    "icons": [
@@ -832,7 +832,7 @@
     "2024-08": 0.1073
    },
    "cum": 14,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 5,
    "ytot": 25,
    "icons": [
@@ -893,7 +893,7 @@
     "2024-08": 4.8353
    },
    "cum": 1,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 1,
    "ytot": 25,
    "icons": [
@@ -940,7 +940,7 @@
     "2024-09": 0.5821
    },
    "cum": 60,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 21,
    "ytot": 25,
    "icons": [
@@ -988,7 +988,7 @@
     "2024-09": 0.8641
    },
    "cum": 45,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 17,
    "ytot": 25,
    "icons": [
@@ -1047,7 +1047,7 @@
     "2024-10": 0.7358
    },
    "cum": 16,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 7,
    "ytot": 25,
    "icons": [
@@ -1092,7 +1092,7 @@
     "2024-10": 0.7603
    },
    "cum": 54,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 19,
    "ytot": 25,
    "icons": [
@@ -1140,7 +1140,7 @@
     "2024-10": 0.9182
    },
    "cum": 55,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 20,
    "ytot": 25,
    "icons": [
@@ -1190,7 +1190,7 @@
     "2024-11": 0.6588
    },
    "cum": 70,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 23,
    "ytot": 25,
    "icons": [
@@ -1249,7 +1249,7 @@
     "2024-11": 2.6645
    },
    "cum": 12,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 4,
    "ytot": 25,
    "icons": [
@@ -1301,7 +1301,7 @@
     "2024-12": 1.7858
    },
    "cum": 23,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 11,
    "ytot": 25,
    "icons": [
@@ -1349,7 +1349,7 @@
     "2024-12": 0.6741
    },
    "cum": 80,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 25,
    "ytot": 25,
    "icons": [
@@ -1412,7 +1412,7 @@
     "2025-01": 3.262
    },
    "cum": 4,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 2,
    "ytot": 25,
    "icons": [
@@ -1469,7 +1469,7 @@
     "2025-02": 0.7504
    },
    "cum": 7,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 3,
    "ytot": 30,
    "icons": [
@@ -1528,7 +1528,7 @@
     "2025-02": 3.9422
    },
    "cum": 3,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 2,
    "ytot": 30,
    "icons": [
@@ -1574,7 +1574,7 @@
     "2025-03": 0.8804
    },
    "cum": 41,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 16,
    "ytot": 30,
    "icons": [
@@ -1621,7 +1621,7 @@
     "2025-03": 1.0601
    },
    "cum": 35,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 13,
    "ytot": 30,
    "icons": [
@@ -1667,7 +1667,7 @@
     "2025-03": 1.1128
    },
    "cum": 36,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 14,
    "ytot": 30,
    "icons": [
@@ -1721,7 +1721,7 @@
     "2025-04": 0.9567
    },
    "cum": 18,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 8,
    "ytot": 30,
    "icons": [
@@ -1766,7 +1766,7 @@
     "2025-04": 0.7197
    },
    "cum": 57,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 21,
    "ytot": 30,
    "icons": [
@@ -1812,7 +1812,7 @@
     "2025-04": 1.0463
    },
    "cum": 37,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 15,
    "ytot": 30,
    "icons": [
@@ -1874,7 +1874,7 @@
     "2025-05": 2.7054
    },
    "cum": 11,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 6,
    "ytot": 30,
    "icons": [
@@ -1920,7 +1920,7 @@
     "2025-05": 0.8748
    },
    "cum": 42,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 17,
    "ytot": 30,
    "icons": [
@@ -1969,7 +1969,7 @@
     "2025-06": 0.3717
    },
    "cum": 71,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 27,
    "ytot": 30,
    "icons": [
@@ -2014,7 +2014,7 @@
     "2025-06": 0.7719
    },
    "cum": 52,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 20,
    "ytot": 30,
    "icons": [
@@ -2068,7 +2068,7 @@
     "2025-07": 0.0876
    },
    "cum": 27,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 11,
    "ytot": 30,
    "icons": [
@@ -2129,7 +2129,7 @@
     "2025-07": 2.9019
    },
    "cum": 8,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 4,
    "ytot": 30,
    "icons": [
@@ -2183,7 +2183,7 @@
     "2025-08": 0.6513
    },
    "cum": 25,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 10,
    "ytot": 30,
    "icons": [
@@ -2244,7 +2244,7 @@
     "2025-08": 2.8404
    },
    "cum": 9,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 5,
    "ytot": 30,
    "icons": [
@@ -2292,7 +2292,7 @@
     "2025-09": 0.6524
    },
    "cum": 49,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 19,
    "ytot": 30,
    "icons": [
@@ -2339,7 +2339,7 @@
     "2025-09": 0.7676
    },
    "cum": 61,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 24,
    "ytot": 30,
    "icons": [
@@ -2387,7 +2387,7 @@
     "2025-09": 0.6408
    },
    "cum": 58,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 22,
    "ytot": 30,
    "icons": [
@@ -2441,7 +2441,7 @@
     "2025-10": 0.6897
    },
    "cum": 24,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 9,
    "ytot": 30,
    "icons": [
@@ -2487,7 +2487,7 @@
     "2025-10": 0.6395
    },
    "cum": 59,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 23,
    "ytot": 30,
    "icons": [
@@ -2533,7 +2533,7 @@
     "2025-10": 0.8681
    },
    "cum": 43,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 18,
    "ytot": 30,
    "icons": [
@@ -2597,7 +2597,7 @@
     "2025-11": 1.512
    },
    "cum": 17,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 7,
    "ytot": 30,
    "icons": [
@@ -2643,7 +2643,7 @@
     "2025-11": 0.4812
    },
    "cum": 66,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 26,
    "ytot": 30,
    "icons": [
@@ -2690,7 +2690,7 @@
     "2025-11": 0.6367
    },
    "cum": 81,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 30,
    "ytot": 30,
    "icons": [
@@ -2742,7 +2742,7 @@
     "2025-12": 1.4285
    },
    "cum": 28,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 12,
    "ytot": 30,
    "icons": [
@@ -2788,7 +2788,7 @@
     "2025-12": 0.3519
    },
    "cum": 77,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 29,
    "ytot": 30,
    "icons": [
@@ -2835,7 +2835,7 @@
     "2025-12": 0.5968
    },
    "cum": 65,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 25,
    "ytot": 30,
    "icons": [
@@ -2881,7 +2881,7 @@
     "2025-12": 0.4221
    },
    "cum": 72,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 28,
    "ytot": 30,
    "icons": [
@@ -2946,7 +2946,7 @@
     "2026-01": 4.7368
    },
    "cum": 2,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 1,
    "ytot": 30,
    "icons": [
@@ -2995,9 +2995,9 @@
     "2026-02": 0.0868
    },
    "cum": 40,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 9,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/cast-zayne.webp"
    ],
@@ -3041,9 +3041,9 @@
     "2026-02": 0.8866
    },
    "cum": 46,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 11,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-02-02-cc552c.webp"
    ],
@@ -3100,9 +3100,9 @@
     "2026-02": 3.3062
    },
    "cum": 6,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 2,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-02-10-cee83c.webp"
    ],
@@ -3146,9 +3146,9 @@
     "2026-03": 0.7792
    },
    "cum": 56,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 16,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-03-01-11f9f4.webp"
    ],
@@ -3193,9 +3193,9 @@
     "2026-03": 0.9543
    },
    "cum": 73,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 22,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/cast-xavier.webp"
    ],
@@ -3242,9 +3242,9 @@
     "2026-03": 1.0274
    },
    "cum": 39,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 8,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-03-19-f8d2ec.webp"
    ],
@@ -3297,9 +3297,9 @@
     "2026-04": 0.8569
    },
    "cum": 20,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 4,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-03-28-677b34.webp"
    ],
@@ -3343,9 +3343,9 @@
     "2026-04": 0.487
    },
    "cum": 67,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 19,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-04-06-a96f21.webp"
    ],
@@ -3389,9 +3389,9 @@
     "2026-04": 0.8261
    },
    "cum": 47,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 12,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-04-13-c170eb.webp"
    ],
@@ -3435,9 +3435,9 @@
     "2026-04": 0.7933
    },
    "cum": 69,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 21,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-04-21-4e9fc1.webp"
    ],
@@ -3494,9 +3494,9 @@
     "2026-05": 3.2664
    },
    "cum": 5,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 1,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-04-30-2fea78.webp"
    ],
@@ -3540,9 +3540,9 @@
     "2026-05": 1.1031
    },
    "cum": 33,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 6,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-05-15-62c9bd.webp"
    ],
@@ -3587,9 +3587,9 @@
     "2026-05": 1.1205
    },
    "cum": 48,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 13,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/cast-sylus.webp"
    ],
@@ -3638,9 +3638,9 @@
     "2026-06": 0.6865
    },
    "cum": 75,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 23,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-05-31-e08815.webp"
    ],
@@ -3684,9 +3684,9 @@
     "2026-06": 0.7195
    },
    "cum": 53,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 15,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-06-08-2b4208.webp"
    ],
@@ -3743,9 +3743,9 @@
     "2026-07": 0.1222
    },
    "cum": 13,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 3,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-06-17-c5a469.webp"
    ],
@@ -3789,9 +3789,9 @@
     "2026-07": 0.7236
    },
    "cum": 68,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 20,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-07-02-0900c0.webp"
    ],
@@ -3839,9 +3839,9 @@
     "2026-07": 0.8959
    },
    "cum": 51,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 14,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-07-09-c87429.webp"
    ],
@@ -3885,10 +3885,10 @@
    "rev_month_ym": {
     "2026-08": 0.532
    },
-   "cum": 84,
-   "cumtot": 85,
-   "yrank": 29,
-   "ytot": 30,
+   "cum": 85,
+   "cumtot": 86,
+   "yrank": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/cast-caleb.webp"
    ],
@@ -3938,9 +3938,9 @@
     "2026-08": 1.4374
    },
    "cum": 38,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 7,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-08-17-cd90c9.webp"
    ],
@@ -3986,9 +3986,9 @@
     "2026-09": 0.539
    },
    "cum": 78,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 25,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-08-31-b5a8cd.webp"
    ],
@@ -4032,9 +4032,9 @@
     "2026-09": 0.6168
    },
    "cum": 82,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 27,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-09-08-48d99d.webp"
    ],
@@ -4094,9 +4094,9 @@
     "2026-10": 0.6224
    },
    "cum": 26,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 5,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-09-22-7e8bc0.webp"
    ],
@@ -4140,9 +4140,9 @@
     "2026-10": 0.6082
    },
    "cum": 79,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 26,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-10-11-03393e.webp"
    ],
@@ -4189,10 +4189,10 @@
    "rev_month_ym": {
     "2026-10": 0.7122
    },
-   "cum": 63,
-   "cumtot": 85,
-   "yrank": 17,
-   "ytot": 30,
+   "cum": 64,
+   "cumtot": 86,
+   "yrank": 18,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-10-19-bf1164.webp"
    ],
@@ -4239,9 +4239,9 @@
     "2026-11": 0.2044
    },
    "cum": 83,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 28,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/cast-rafayel.webp"
    ],
@@ -4299,9 +4299,9 @@
     "2026-11": 1.6159
    },
    "cum": 44,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 10,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-11-06-0a039c.webp"
    ],
@@ -4341,19 +4341,19 @@
     null
    ],
    "rev": 0.3502,
-   "rev_month": 0.712,
+   "rev_month": 0.719,
    "rev_ym": {
     "2026-11": 0.3502,
     "2026-12": 0.0
    },
    "rev_month_ym": {
     "2026-11": 0.5797,
-    "2026-12": 0.1323
+    "2026-12": 0.1393
    },
    "cum": 76,
-   "cumtot": 85,
+   "cumtot": 86,
    "yrank": 24,
-   "ytot": 30,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-11-25-ec5810.webp"
    ],
@@ -4394,18 +4394,18 @@
     null,
     null
    ],
-   "rev": 0.4871,
-   "rev_month": 1.0395,
+   "rev": 0.5127,
+   "rev_month": 1.094,
    "rev_ym": {
-    "2026-12": 0.4871
+    "2026-12": 0.5127
    },
    "rev_month_ym": {
-    "2026-12": 1.0395
+    "2026-12": 1.094
    },
-   "cum": 64,
-   "cumtot": 85,
-   "yrank": 18,
-   "ytot": 30,
+   "cum": 63,
+   "cumtot": 86,
+   "yrank": 17,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-12-03-f3183e.webp"
    ],
@@ -4440,22 +4440,63 @@
     null,
     null
    ],
-   "rev": 0.0821,
-   "rev_month": 0.3954,
+   "rev": 0.0864,
+   "rev_month": 0.4161,
    "rev_ym": {
-    "2026-12": 0.0821
+    "2026-12": 0.0864
    },
    "rev_month_ym": {
-    "2026-12": 0.3954
+    "2026-12": 0.4161
    },
-   "cum": 85,
-   "cumtot": 85,
-   "yrank": 30,
-   "ytot": 30,
+   "cum": 86,
+   "cumtot": 86,
+   "yrank": 31,
+   "ytot": 31,
    "icons": [
     "icons/faces/lads/2026-12-18-677b34.webp"
    ],
    "bar": "#3a869c"
+  },
+  {
+   "name": "終生添い遂ぐ道",
+   "start": "2026-12-29",
+   "end": "2027-01-21",
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://prcdn.freetls.fastly.net/release_image/131862/121/131862-121-0f9ae80e098a9bc8f4e76c30579778e3-3840x2160.jpg",
+   "agents": [],
+   "en": "",
+   "title_en": null,
+   "leads": [
+    "Xavier",
+    "Zayne",
+    "Rafayel",
+    "Sylus",
+    "Caleb"
+   ],
+   "source_url": "https://prtimes.jp/main/html/rd/p/000000121.000131862.html",
+   "rerun": false,
+   "ongoing": true,
+   "rank_series": [
+    null,
+    45
+   ],
+   "rev": 0.2067,
+   "rev_month": 0.2621,
+   "rev_ym": {
+    "2026-12": 0.2067
+   },
+   "rev_month_ym": {
+    "2026-12": 0.2621
+   },
+   "cum": 84,
+   "cumtot": 86,
+   "yrank": 29,
+   "ytot": 31,
+   "icons": [
+    "icons/faces/lads/2026-12-29-a9c8ca.webp"
+   ],
+   "bar": "#b52a21"
   }
  ]
 }

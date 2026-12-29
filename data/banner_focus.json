@@ -5678,6 +5678,15 @@
    "det": true,
    "name": "不朽者の眠り歌",
    "v": 2
+  },
+  "https://prcdn.freetls.fastly.net/release_image/131862/121/131862-121-0f9ae80e098a9bc8f4e76c30579778e3-3840x2160.jpg": {
+   "x": 49.5,
+   "y": 34.0,
+   "w": 3840,
+   "h": 2160,
+   "det": true,
+   "name": "終生添い遂ぐ道",
+   "v": 2
   }
  },
  "azurp": {
