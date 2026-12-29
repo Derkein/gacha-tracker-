@@ -344,11 +344,12 @@ function cpiAdjustQimai(){
 // ---- "Cloud app": add the game's separate cloud app to every Qimai figure ----
 // Some games sell through a second app on China's App Store, the cloud version (云·原神 …), which
 // Qimai counts on its own. build_qimai.py splits its revenue among the banners exactly like the
-// main app's and keeps it apart (qimai.json games[tag].cloud). Off by default, so the figures are
-// the main app's; on, state.qimai.games holds main + cloud and every view, rank, chart and Compare
-// follows with no other change. The viewer's choice (localStorage "cloud"). The Sensor Tower /
+// main app's and keeps it apart (qimai.json games[tag].cloud). On by default (since 2026-12-29);
+// off, the figures are the main app's. On, state.qimai.games holds main + cloud and every view, rank, chart and Compare
+// follows with no other change. The viewer's choice (localStorage "cloud"); build_journal.py
+// and the X post images set it off. The Sensor Tower /
 // Global per-banner SHARES stay on the main app (qimaiShare), so those layers never move.
-let _cloud = (()=>{ try{ return localStorage.getItem("cloud")==="on"; }catch(e){ return false; } })();
+let _cloud = (()=>{ try{ return localStorage.getItem("cloud")!=="off"; }catch(e){ return true; } })();
 const qimaiMain = tag => { const q=state.qimai; return (q && ((q._main||q.games)||{})[tag||state.tag]) || null; };
 const cloudGame = tag => { const g=qimaiMain(tag); return (g && g.cloud) || null; };
 const anyCloud = () => { const q=state.qimai, gs=q && (q._main||q.games); return !!gs && Object.values(gs).some(g=>g.cloud); };

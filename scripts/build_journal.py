@@ -185,7 +185,8 @@ def open_site():
     srv = serve(); pw = sync_playwright().start(); br = pw.chromium.launch(); pg = br.new_page()
     # the site in its NATIVE currency: with the dollars on it rescales the yen to historical rates,
     # and the issues must hold game-i's own yen
-    pg.add_init_script("try{ localStorage.setItem('ccy','native'); }catch(e){}")
+    # and the main app only: the issues' China figures don't count the separate cloud apps
+    pg.add_init_script("try{ localStorage.setItem('ccy','native'); localStorage.setItem('cloud','off'); }catch(e){}")
     pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/index.html", wait_until="networkidle")
     pg.wait_for_function("typeof state!=='undefined' && state.data && state.data.banners && state.qimai!==undefined")
     SITE.update(srv=srv, pw=pw, br=br, pg=pg)
