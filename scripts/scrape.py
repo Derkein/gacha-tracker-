@@ -187,14 +187,14 @@ def parse_banners(hpage, year):
 # Event-named games (Arknights, FGO, Uma) are handled by plain "復刻 in name".
 CHRONO_GAMES = {"zzz", "hsr", "wuwa", "genshin", "nte", "endfield", "bluearchive", "silverpalace"}
 _HEAD_SPLIT = re.compile(r"[&＆、,]")        # NB: not / — it would split "Fate/Grand Order"
-_HEAD_STRIP = re.compile(r"復刻|[（）()「」『』［］\[\]・･\s　]")
+_HEAD_STRIP = re.compile(r"復刻|[（）()「」『』［］\[\]・･．·\s　]")
 # Genshin lists its two concurrent 5-stars joined by と ("and"), and tags each with
 # ピックアップ / 初回 / 復刻 / a rerun number / a ※note. The headliner is the FIRST one,
 # so we must split on と and strip those tags to key it. と is a Genshin-only convention
 # here — Blue Archive / Arknights use と as a normal particle inside titles, so this
 # split must NOT be applied to them (hence the per-game switch in mark_reruns).
 _HEAD_SPLIT_G = re.compile(r"[&＆、,と]")
-_HEAD_STRIP_G = re.compile(r"復刻|ピックアップ|初回|※.*|\d+|[（）()「」『』［］\[\]・･\s　]")
+_HEAD_STRIP_G = re.compile(r"復刻|ピックアップ|初回|※.*|\d+|[（）()「」『』［］\[\]・･．·\s　]")
 
 
 def mark_reruns(banners, chrono, tag=None):
