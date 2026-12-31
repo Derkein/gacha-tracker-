@@ -5,7 +5,7 @@
  "unit": "億G",
  "source": "https://stellasora.jp/news/",
  "banners_from": "official",
- "updated": "2026-12-31T18:39:19Z",
+ "updated": "2026-12-31T18:49:22Z",
  "count": 26,
  "now": {
   "ios": null,
@@ -85,10 +85,10 @@
    "cumtot": 26,
    "yrank": 1,
    "ytot": 5,
-   "bar": "#cd98a8",
    "icons": [
     "icons/faces/stellasora/2025-10-20-a4ab61.webp"
-   ]
+   ],
+   "bar": "#cd98a8"
   },
   {
    "name": "シア",
@@ -142,10 +142,10 @@
    "cumtot": 26,
    "yrank": 2,
    "ytot": 5,
-   "bar": "#9d94d1",
    "icons": [
     "icons/faces/stellasora/2025-10-28-fd5566.webp"
-   ]
+   ],
+   "bar": "#9d94d1"
   },
   {
    "name": "フユカ",
@@ -199,10 +199,10 @@
    "cumtot": 26,
    "yrank": 3,
    "ytot": 5,
-   "bar": "#f3cb72",
    "icons": [
     "icons/faces/stellasora/2025-11-18-915982.webp"
-   ]
+   ],
+   "bar": "#f3cb72"
   },
   {
    "name": "ナツカ",
@@ -254,10 +254,10 @@
    "cumtot": 26,
    "yrank": 4,
    "ytot": 5,
-   "bar": "#fcb669",
    "icons": [
     "icons/faces/stellasora/2025-12-09-1df636.webp"
-   ]
+   ],
+   "bar": "#fcb669"
   },
   {
    "name": "ラール（聖夜）",
@@ -311,10 +311,10 @@
    "cumtot": 26,
    "yrank": 5,
    "ytot": 5,
-   "bar": "#a33344",
    "icons": [
     "icons/faces/stellasora/2025-12-23-c828a5.webp"
-   ]
+   ],
+   "bar": "#a33344"
   },
   {
    "name": "フィレン",
@@ -368,10 +368,10 @@
    "cumtot": 26,
    "yrank": 1,
    "ytot": 21,
-   "bar": "#cbce97",
    "icons": [
     "icons/faces/stellasora/2026-01-13-6f4568.webp"
-   ]
+   ],
+   "bar": "#cbce97"
   },
   {
    "name": "クルニス（華服）",
@@ -423,10 +423,10 @@
    "cumtot": 26,
    "yrank": 4,
    "ytot": 21,
-   "bar": "#20a4b6",
    "icons": [
     "icons/faces/overrides/92b0eaa8.webp"
-   ]
+   ],
+   "bar": "#20a4b6"
   },
   {
    "name": "レイス",
@@ -480,11 +480,11 @@
    "cumtot": 26,
    "yrank": 3,
    "ytot": 21,
-   "bar": "#3d4299",
    "icons": [
     "icons/faces/overrides/72aa7e39.webp"
    ],
-   "accent": "#938cb6"
+   "accent": "#938cb6",
+   "bar": "#3d4299"
   },
   {
    "name": "トーナ",
@@ -514,10 +514,10 @@
    "cumtot": 26,
    "yrank": 6,
    "ytot": 21,
-   "bar": "#a56054",
    "icons": [
     "icons/faces/stellasora/2026-03-17-7bf00e.webp"
-   ]
+   ],
+   "bar": "#a56054"
   },
   {
    "name": "ナズナ",
@@ -547,10 +547,10 @@
    "cumtot": 26,
    "yrank": 7,
    "ytot": 21,
-   "bar": "#ddbd5a",
    "icons": [
     "icons/faces/stellasora/2026-03-31-b40fd4.webp"
-   ]
+   ],
+   "bar": "#ddbd5a"
   },
   {
    "name": "オトハ",
@@ -580,10 +580,10 @@
    "cumtot": 26,
    "yrank": 8,
    "ytot": 21,
-   "bar": "#909dd5",
    "icons": [
     "icons/faces/stellasora/2026-04-16-717999.webp"
-   ]
+   ],
+   "bar": "#909dd5"
   },
   {
    "name": "チトセ",
@@ -613,10 +613,10 @@
    "cumtot": 26,
    "yrank": 9,
    "ytot": 21,
-   "bar": "#cd98a7",
    "icons": [
     "icons/faces/stellasora/2026-04-30-ac1cb1.webp"
-   ]
+   ],
+   "bar": "#cd98a7"
   },
   {
    "name": "ホタル",
@@ -646,10 +646,10 @@
    "cumtot": 26,
    "yrank": 10,
    "ytot": 21,
-   "bar": "#9ba8ca",
    "icons": [
     "icons/faces/stellasora/2026-05-14-d77878.webp"
-   ]
+   ],
+   "bar": "#9ba8ca"
   },
   {
    "name": "スパクル",
@@ -677,11 +677,11 @@
    "cumtot": 26,
    "yrank": 11,
    "ytot": 21,
-   "bar": "#d7cb8e",
    "icons": [
     "icons/faces/overrides/739ddd77.webp"
    ],
-   "accent": "#7d5da2"
+   "accent": "#7d5da2",
+   "bar": "#d7cb8e"
   },
   {
    "name": "ナノハ",
@@ -711,11 +711,11 @@
    "cumtot": 26,
    "yrank": 12,
    "ytot": 21,
-   "bar": "#9c3a52",
    "icons": [
     "icons/faces/overrides/111bb961.webp"
    ],
-   "accent": "#4e67b1"
+   "accent": "#4e67b1",
+   "bar": "#9c3a52"
   },
   {
    "name": "シャトン",
@@ -745,10 +745,10 @@
    "cumtot": 26,
    "yrank": 13,
    "ytot": 21,
-   "bar": "#f7ce6e",
    "icons": [
     "icons/faces/stellasora/2026-06-30-4c477d.webp"
-   ]
+   ],
+   "bar": "#f7ce6e"
   },
   {
    "name": "ウィロー（水着）",
@@ -778,10 +778,10 @@
    "cumtot": 26,
    "yrank": 14,
    "ytot": 21,
-   "bar": "#21a3e6",
    "icons": [
     "icons/faces/stellasora/2026-07-21-2fd563.webp"
-   ]
+   ],
+   "bar": "#21a3e6"
   },
   {
    "name": "ナツカ",
@@ -809,10 +809,10 @@
    "cumtot": 26,
    "yrank": 15,
    "ytot": 21,
-   "bar": "#fcb669",
    "icons": [
     "icons/faces/stellasora/2026-08-04-c99aef.webp"
-   ]
+   ],
+   "bar": "#fcb669"
   },
   {
    "name": "カリン",
@@ -842,10 +842,10 @@
    "cumtot": 26,
    "yrank": 16,
    "ytot": 21,
-   "bar": "#ba2457",
    "icons": [
     "icons/faces/stellasora/2026-08-18-9fd7b0.webp"
-   ]
+   ],
+   "bar": "#ba2457"
   },
   {
    "name": "エレノア",
@@ -873,10 +873,10 @@
    "cumtot": 26,
    "yrank": 17,
    "ytot": 21,
-   "bar": "#1fa4b7",
    "icons": [
     "icons/faces/stellasora/2026-09-08-8bccd5.webp"
-   ]
+   ],
+   "bar": "#1fa4b7"
   },
   {
    "name": "エリー",
@@ -906,10 +906,10 @@
    "cumtot": 26,
    "yrank": 18,
    "ytot": 21,
-   "bar": "#e28399",
    "icons": [
     "icons/faces/stellasora/2026-09-29-0eb0cd.webp"
-   ]
+   ],
+   "bar": "#e28399"
   },
   {
    "name": "セイナ（原点）",
@@ -963,10 +963,10 @@
    "cumtot": 26,
    "yrank": 2,
    "ytot": 21,
-   "bar": "#d8918d",
    "icons": [
     "icons/faces/overrides/d7108083.webp"
-   ]
+   ],
+   "bar": "#d8918d"
   },
   {
    "name": "ホタル",
@@ -1020,10 +1020,10 @@
    "cumtot": 26,
    "yrank": 5,
    "ytot": 21,
-   "bar": "#9ba8ca",
    "icons": [
     "icons/faces/stellasora/2026-10-27-270209.webp"
-   ]
+   ],
+   "bar": "#9ba8ca"
   },
   {
    "name": "スグハ",
@@ -1053,10 +1053,10 @@
    "cumtot": 26,
    "yrank": 19,
    "ytot": 21,
-   "bar": "#2b8bab",
    "icons": [
     "icons/faces/stellasora/2026-11-13-ba20c5.webp"
-   ]
+   ],
+   "bar": "#2b8bab"
   },
   {
    "name": "カエデ",
@@ -1084,10 +1084,10 @@
    "cumtot": 26,
    "yrank": 20,
    "ytot": 21,
-   "bar": "#9a3c3e",
    "icons": [
     "icons/faces/stellasora/2026-12-04-37a679.webp"
-   ]
+   ],
+   "bar": "#9a3c3e"
   },
   {
    "name": "ナズナ（聖夜）・ラール（聖夜）",
@@ -1118,10 +1118,10 @@
    "cumtot": 26,
    "yrank": 21,
    "ytot": 21,
-   "bar": "#964440",
    "icons": [
     "icons/faces/stellasora/2026-12-22-6dce4e.webp"
-   ]
+   ],
+   "bar": "#964440"
   }
  ]
 }

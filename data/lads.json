@@ -5,11 +5,11 @@
  "unit": "億G",
  "source": "https://prtimes.jp/main/html/searchrlp/company_id/131862",
  "banners_from": "official",
- "updated": "2026-12-31T18:40:19Z",
+ "updated": "2026-12-31T18:52:20Z",
  "count": 86,
  "now": {
   "ios": 128,
-  "android": 138,
+  "android": 134,
   "month": 118,
   "next_add": 65095572,
   "ym": "2027/01",
@@ -174,10 +174,10 @@
    "cumtot": 86,
    "yrank": 15,
    "ytot": 25,
-   "bar": "#8e5548",
    "icons": [
     "icons/faces/lads/cast-xavier.webp"
-   ]
+   ],
+   "bar": "#8e5548"
   },
   {
    "name": "夜空のさざ波",
@@ -222,10 +222,10 @@
    "cumtot": 86,
    "yrank": 13,
    "ytot": 25,
-   "bar": "#d8978d",
    "icons": [
     "icons/faces/lads/2024-01-27-79559a.webp"
-   ]
+   ],
+   "bar": "#d8978d"
   },
   {
    "name": "神だけが知る時",
@@ -276,10 +276,10 @@
    "cumtot": 86,
    "yrank": 3,
    "ytot": 25,
-   "bar": "#9f3744",
    "icons": [
     "icons/faces/lads/2024-02-05-b7c608.webp"
-   ]
+   ],
+   "bar": "#9f3744"
   },
   {
    "name": "夜明け前の光",
@@ -322,10 +322,10 @@
    "cumtot": 86,
    "yrank": 12,
    "ytot": 25,
-   "bar": "#47658f",
    "icons": [
     "icons/faces/lads/2024-02-21-fa8887.webp"
-   ]
+   ],
+   "bar": "#47658f"
   },
   {
    "name": "独占する抱擁",
@@ -367,10 +367,10 @@
    "cumtot": 86,
    "yrank": 16,
    "ytot": 25,
-   "bar": "#bf172c",
    "icons": [
     "icons/faces/lads/2024-03-01-173bb1.webp"
-   ]
+   ],
+   "bar": "#bf172c"
   },
   {
    "name": "まなざしの先に",
@@ -419,10 +419,10 @@
    "cumtot": 86,
    "yrank": 6,
    "ytot": 25,
-   "bar": "#dedd87",
    "icons": [
     "icons/faces/lads/2024-03-11-f8d2ec.webp"
-   ]
+   ],
+   "bar": "#dedd87"
   },
   {
    "name": "潮汐の響く時",
@@ -471,10 +471,10 @@
    "cumtot": 86,
    "yrank": 9,
    "ytot": 25,
-   "bar": "#3590a1",
    "icons": [
     "icons/faces/lads/2024-04-03-a4772e.webp"
-   ]
+   ],
+   "bar": "#3590a1"
   },
   {
    "name": "燃えるように熱く",
@@ -519,10 +519,10 @@
    "cumtot": 86,
    "yrank": 18,
    "ytot": 25,
-   "bar": "#daa28b",
    "icons": [
     "icons/faces/lads/2024-04-19-a96f21.webp"
-   ]
+   ],
+   "bar": "#daa28b"
   },
   {
    "name": "ダブルキス",
@@ -569,10 +569,10 @@
    "cumtot": 86,
    "yrank": 22,
    "ytot": 25,
-   "bar": "#9b3c44",
    "icons": [
     "icons/faces/lads/2024-04-30-db4d71.webp"
-   ]
+   ],
+   "bar": "#9b3c44"
   },
   {
    "name": "銀月の輝く夜",
@@ -621,10 +621,10 @@
    "cumtot": 86,
    "yrank": 8,
    "ytot": 25,
-   "bar": "#4a508d",
    "icons": [
     "icons/faces/lads/2024-05-13-08194b.webp"
-   ]
+   ],
+   "bar": "#4a508d"
   },
   {
    "name": "朝日を浴びて",
@@ -671,10 +671,10 @@
    "cumtot": 86,
    "yrank": 24,
    "ytot": 25,
-   "bar": "#d3d88d",
    "icons": [
     "icons/faces/lads/2024-05-28-64dbe0.webp"
-   ]
+   ],
+   "bar": "#d3d88d"
   },
   {
    "name": "山に隠る霊跡",
@@ -723,10 +723,10 @@
    "cumtot": 86,
    "yrank": 14,
    "ytot": 25,
-   "bar": "#415f95",
    "icons": [
     "icons/faces/lads/2024-06-07-0b1c52.webp"
-   ]
+   ],
+   "bar": "#415f95"
   },
   {
    "name": "双影の重なる時",
@@ -780,10 +780,10 @@
    "cumtot": 86,
    "yrank": 10,
    "ytot": 25,
-   "bar": "#976a5d",
    "icons": [
     "icons/faces/lads/2024-06-25-e08815.webp"
-   ]
+   ],
+   "bar": "#976a5d"
   },
   {
    "name": "無防備な禁区",
@@ -837,10 +837,10 @@
    "cumtot": 86,
    "yrank": 5,
    "ytot": 25,
-   "bar": "#97423f",
    "icons": [
     "icons/faces/lads/2024-07-15-36db78.webp"
-   ]
+   ],
+   "bar": "#97423f"
   },
   {
    "name": "半透明な占有",
@@ -898,10 +898,10 @@
    "cumtot": 86,
    "yrank": 1,
    "ytot": 25,
-   "bar": "#944c42",
    "icons": [
     "icons/faces/lads/2024-08-07-bf1164.webp"
-   ]
+   ],
+   "bar": "#944c42"
   },
   {
    "name": "昔の願いが叶う時",
@@ -945,10 +945,10 @@
    "cumtot": 86,
    "yrank": 21,
    "ytot": 25,
-   "bar": "#f0ce75",
    "icons": [
     "icons/faces/lads/2024-08-31-f35e34.webp"
-   ]
+   ],
+   "bar": "#f0ce75"
   },
   {
    "name": "思い込めた絵",
@@ -993,10 +993,10 @@
    "cumtot": 86,
    "yrank": 17,
    "ytot": 25,
-   "bar": "#8eaad7",
    "icons": [
     "icons/faces/lads/2024-09-10-30842c.webp"
-   ]
+   ],
+   "bar": "#8eaad7"
   },
   {
    "name": "絶景をこの目に",
@@ -1052,10 +1052,10 @@
    "cumtot": 86,
    "yrank": 7,
    "ytot": 25,
-   "bar": "#9c473a",
    "icons": [
     "icons/faces/lads/2024-09-23-c87429.webp"
-   ]
+   ],
+   "bar": "#9c473a"
   },
   {
    "name": "揺らめく銀河",
@@ -1097,10 +1097,10 @@
    "cumtot": 86,
    "yrank": 19,
    "ytot": 25,
-   "bar": "#5d4591",
    "icons": [
     "icons/faces/lads/2024-10-11-49d773.webp"
-   ]
+   ],
+   "bar": "#5d4591"
   },
   {
    "name": "灼熱の祝福",
@@ -1145,10 +1145,10 @@
    "cumtot": 86,
    "yrank": 20,
    "ytot": 25,
-   "bar": "#a0363d",
    "icons": [
     "icons/faces/lads/2024-10-20-84810f.webp"
-   ]
+   ],
+   "bar": "#a0363d"
   },
   {
    "name": "流れる音色",
@@ -1195,10 +1195,10 @@
    "cumtot": 86,
    "yrank": 23,
    "ytot": 25,
-   "bar": "#ac312b",
    "icons": [
     "icons/faces/lads/2024-10-31-93c779.webp"
-   ]
+   ],
+   "bar": "#ac312b"
   },
   {
    "name": "畏まりました、飼育員",
@@ -1254,10 +1254,10 @@
    "cumtot": 86,
    "yrank": 4,
    "ytot": 25,
-   "bar": "#905346",
    "icons": [
     "icons/faces/lads/2024-11-12-ec5810.webp"
-   ]
+   ],
+   "bar": "#905346"
   },
   {
    "name": "竜影の墜つる地",
@@ -1306,10 +1306,10 @@
    "cumtot": 86,
    "yrank": 11,
    "ytot": 25,
-   "bar": "#a04936",
    "icons": [
     "icons/faces/lads/2024-12-02-229c94.webp"
-   ]
+   ],
+   "bar": "#a04936"
   },
   {
    "name": "降り敷く銀河の調べ",
@@ -1354,10 +1354,10 @@
    "cumtot": 86,
    "yrank": 25,
    "ytot": 25,
-   "bar": "#8b9bda",
    "icons": [
     "icons/faces/lads/2024-12-18-a23ba9.webp"
-   ]
+   ],
+   "bar": "#8b9bda"
   },
   {
    "name": "高ぶる昨夜の果て",
@@ -1417,10 +1417,10 @@
    "cumtot": 86,
    "yrank": 2,
    "ytot": 25,
-   "bar": "#8f5647",
    "icons": [
     "icons/faces/lads/2024-12-31-03984f.webp"
-   ]
+   ],
+   "bar": "#8f5647"
   },
   {
    "name": "痛みのシグナル",
@@ -1474,10 +1474,10 @@
    "cumtot": 86,
    "yrank": 3,
    "ytot": 30,
-   "bar": "#d79d8e",
    "icons": [
     "icons/faces/lads/2025-01-22-8a9eb2.webp"
-   ]
+   ],
+   "bar": "#d79d8e"
   },
   {
    "name": "逃げ場なき明日",
@@ -1533,10 +1533,10 @@
    "cumtot": 86,
    "yrank": 2,
    "ytot": 30,
-   "bar": "#d4022a",
    "icons": [
     "icons/faces/lads/2025-02-10-df6bb7.webp"
-   ]
+   ],
+   "bar": "#d4022a"
   },
   {
    "name": "果てしなき海に沈む&独占する抱擁",
@@ -1579,10 +1579,10 @@
    "cumtot": 86,
    "yrank": 16,
    "ytot": 30,
-   "bar": "#4b4096",
    "icons": [
     "icons/faces/lads/2025-03-01-25095d.webp"
-   ]
+   ],
+   "bar": "#4b4096"
   },
   {
    "name": "長き縁への願い",
@@ -1626,10 +1626,10 @@
    "cumtot": 86,
    "yrank": 13,
    "ytot": 30,
-   "bar": "#8f4851",
    "icons": [
     "icons/faces/lads/2025-03-09-03c0ec.webp"
-   ]
+   ],
+   "bar": "#8f4851"
   },
   {
    "name": "潮汐の響く時",
@@ -1672,10 +1672,10 @@
    "cumtot": 86,
    "yrank": 14,
    "ytot": 30,
-   "bar": "#3590a1",
    "icons": [
     "icons/faces/lads/2025-03-20-a4772e.webp"
-   ]
+   ],
+   "bar": "#3590a1"
   },
   {
    "name": "宇宙が陥落する時",
@@ -1726,10 +1726,10 @@
    "cumtot": 86,
    "yrank": 8,
    "ytot": 30,
-   "bar": "#a292d3",
    "icons": [
     "icons/faces/lads/2025-03-28-cc552c.webp"
-   ]
+   ],
+   "bar": "#a292d3"
   },
   {
    "name": "心寄せる住処へ",
@@ -1771,10 +1771,10 @@
    "cumtot": 86,
    "yrank": 21,
    "ytot": 30,
-   "bar": "#cacd98",
    "icons": [
     "icons/faces/lads/2025-04-13-4def25.webp"
-   ]
+   ],
+   "bar": "#cacd98"
   },
   {
    "name": "銀月の輝く夜",
@@ -1817,10 +1817,10 @@
    "cumtot": 86,
    "yrank": 15,
    "ytot": 30,
-   "bar": "#4a508d",
    "icons": [
     "icons/faces/lads/2025-04-21-08194b.webp"
-   ]
+   ],
+   "bar": "#4a508d"
   },
   {
    "name": "春から花へ捧ぐ",
@@ -1879,10 +1879,10 @@
    "cumtot": 86,
    "yrank": 6,
    "ytot": 30,
-   "bar": "#d3a092",
    "icons": [
     "icons/faces/lads/2025-04-30-b77e1f.webp"
-   ]
+   ],
+   "bar": "#d3a092"
   },
   {
    "name": "山に隠る霊跡",
@@ -1925,10 +1925,10 @@
    "cumtot": 86,
    "yrank": 17,
    "ytot": 30,
-   "bar": "#415f95",
    "icons": [
     "icons/faces/lads/2025-05-19-0b1c52.webp"
-   ]
+   ],
+   "bar": "#415f95"
   },
   {
    "name": "押し寄せる熱",
@@ -1974,10 +1974,10 @@
    "cumtot": 86,
    "yrank": 27,
    "ytot": 30,
-   "bar": "#993d3d",
    "icons": [
     "icons/faces/lads/2025-05-29-e5f63f.webp"
-   ]
+   ],
+   "bar": "#993d3d"
   },
   {
    "name": "帰らぬ夜",
@@ -2019,10 +2019,10 @@
    "cumtot": 86,
    "yrank": 20,
    "ytot": 30,
-   "bar": "#a25034",
    "icons": [
     "icons/faces/lads/2025-06-08-ef18fb.webp"
-   ]
+   ],
+   "bar": "#a25034"
   },
   {
    "name": "海が海に沈む時",
@@ -2073,10 +2073,10 @@
    "cumtot": 86,
    "yrank": 11,
    "ytot": 30,
-   "bar": "#79c0ec",
    "icons": [
     "icons/faces/lads/2025-06-17-4e9fc1.webp"
-   ]
+   ],
+   "bar": "#79c0ec"
   },
   {
    "name": "深空の見届けの下に",
@@ -2134,10 +2134,10 @@
    "cumtot": 86,
    "yrank": 4,
    "ytot": 30,
-   "bar": "#524f87",
    "icons": [
     "icons/faces/lads/2025-07-03-430aad.webp"
-   ]
+   ],
+   "bar": "#524f87"
   },
   {
    "name": "堕ちた王冠",
@@ -2188,10 +2188,10 @@
    "cumtot": 86,
    "yrank": 10,
    "ytot": 30,
-   "bar": "#47598f",
    "icons": [
     "icons/faces/lads/2025-07-25-62c9bd.webp"
-   ]
+   ],
+   "bar": "#47598f"
   },
   {
    "name": "真夏とあなたと海風",
@@ -2249,10 +2249,10 @@
    "cumtot": 86,
    "yrank": 5,
    "ytot": 30,
-   "bar": "#72c2f3",
    "icons": [
     "icons/faces/lads/2025-08-12-0a4da5.webp"
-   ]
+   ],
+   "bar": "#72c2f3"
   },
   {
    "name": "黎明に私を&昔の願いが叶う時",
@@ -2297,10 +2297,10 @@
    "cumtot": 86,
    "yrank": 19,
    "ytot": 30,
-   "bar": "#cea197",
    "icons": [
     "icons/faces/lads/2025-08-31-2127f0.webp"
-   ]
+   ],
+   "bar": "#cea197"
   },
   {
    "name": "熱意の忖度",
@@ -2344,10 +2344,10 @@
    "cumtot": 86,
    "yrank": 24,
    "ytot": 30,
-   "bar": "#8d494e",
    "icons": [
     "icons/faces/lads/cast-sylus.webp"
-   ]
+   ],
+   "bar": "#8d494e"
   },
   {
    "name": "神だけが知る時",
@@ -2392,10 +2392,10 @@
    "cumtot": 86,
    "yrank": 22,
    "ytot": 30,
-   "bar": "#9f3744",
    "icons": [
     "icons/faces/lads/2025-09-19-b7c608.webp"
-   ]
+   ],
+   "bar": "#9f3744"
   },
   {
    "name": "時と世界の境界",
@@ -2446,10 +2446,10 @@
    "cumtot": 86,
    "yrank": 9,
    "ytot": 30,
-   "bar": "#4a7b8c",
    "icons": [
     "icons/faces/lads/2025-09-25-0900c0.webp"
-   ]
+   ],
+   "bar": "#4a7b8c"
   },
   {
    "name": "星の軌跡から&揺らめく銀河",
@@ -2492,10 +2492,10 @@
    "cumtot": 86,
    "yrank": 23,
    "ytot": 30,
-   "bar": "#494294",
    "icons": [
     "icons/faces/lads/2025-10-11-ff0ae0.webp"
-   ]
+   ],
+   "bar": "#494294"
   },
   {
    "name": "竜影の墜つる地",
@@ -2538,10 +2538,10 @@
    "cumtot": 86,
    "yrank": 18,
    "ytot": 30,
-   "bar": "#a04936",
    "icons": [
     "icons/faces/lads/2025-10-20-229c94.webp"
-   ]
+   ],
+   "bar": "#a04936"
   },
   {
    "name": "鼓動が沸くまで",
@@ -2602,10 +2602,10 @@
    "cumtot": 86,
    "yrank": 7,
    "ytot": 30,
-   "bar": "#4a4591",
    "icons": [
     "icons/faces/lads/2025-10-29-b75386.webp"
-   ]
+   ],
+   "bar": "#4a4591"
   },
   {
    "name": "延々たる夢",
@@ -2648,10 +2648,10 @@
    "cumtot": 86,
    "yrank": 26,
    "ytot": 30,
-   "bar": "#8b564b",
    "icons": [
     "icons/faces/lads/cast-xavier.webp"
-   ]
+   ],
+   "bar": "#8b564b"
   },
   {
    "name": "甘い疾走",
@@ -2695,10 +2695,10 @@
    "cumtot": 86,
    "yrank": 30,
    "ytot": 30,
-   "bar": "#da8ba0",
    "icons": [
     "icons/faces/lads/cast-rafayel.webp"
-   ]
+   ],
+   "bar": "#da8ba0"
   },
   {
    "name": "銀翼の鎮魂地",
@@ -2747,10 +2747,10 @@
    "cumtot": 86,
    "yrank": 12,
    "ytot": 30,
-   "bar": "#d88d9f",
    "icons": [
     "icons/faces/lads/2025-12-02-48d99d.webp"
-   ]
+   ],
+   "bar": "#d88d9f"
   },
   {
    "name": "夜空のさざ波",
@@ -2793,10 +2793,10 @@
    "cumtot": 86,
    "yrank": 29,
    "ytot": 30,
-   "bar": "#d8978d",
    "icons": [
     "icons/faces/lads/2025-12-11-79559a.webp"
-   ]
+   ],
+   "bar": "#d8978d"
   },
   {
    "name": "のどかな共謀",
@@ -2840,10 +2840,10 @@
    "cumtot": 86,
    "yrank": 25,
    "ytot": 30,
-   "bar": "#deb387",
    "icons": [
     "icons/faces/lads/cast-caleb.webp"
-   ]
+   ],
+   "bar": "#deb387"
   },
   {
    "name": "夜明け前の光",
@@ -2886,10 +2886,10 @@
    "cumtot": 86,
    "yrank": 28,
    "ytot": 30,
-   "bar": "#47658f",
    "icons": [
     "icons/faces/lads/2025-12-24-fa8887.webp"
-   ]
+   ],
+   "bar": "#47658f"
   },
   {
    "name": "愛、宇宙、詩の王座",
@@ -2951,10 +2951,10 @@
    "cumtot": 86,
    "yrank": 1,
    "ytot": 30,
-   "bar": "#d49591",
    "icons": [
     "icons/faces/lads/2025-12-31-f5025a.webp"
-   ]
+   ],
+   "bar": "#d49591"
   },
   {
    "name": "密やかなキス",
@@ -3000,10 +3000,10 @@
    "cumtot": 86,
    "yrank": 10,
    "ytot": 31,
-   "bar": "#d8b38d",
    "icons": [
     "icons/faces/lads/cast-zayne.webp"
-   ]
+   ],
+   "bar": "#d8b38d"
   },
   {
    "name": "宇宙が陥落する時",
@@ -3046,10 +3046,10 @@
    "cumtot": 86,
    "yrank": 11,
    "ytot": 31,
-   "bar": "#a292d3",
    "icons": [
     "icons/faces/lads/2026-02-02-cc552c.webp"
-   ]
+   ],
+   "bar": "#a292d3"
   },
   {
    "name": "人の世の情縁",
@@ -3105,10 +3105,10 @@
    "cumtot": 86,
    "yrank": 2,
    "ytot": 31,
-   "bar": "#954641",
    "icons": [
     "icons/faces/lads/2026-02-10-cee83c.webp"
-   ]
+   ],
+   "bar": "#954641"
   },
   {
    "name": "夕晴れに向かって&心のままに願いへ",
@@ -3151,10 +3151,10 @@
    "cumtot": 86,
    "yrank": 16,
    "ytot": 31,
-   "bar": "#ffb466",
    "icons": [
     "icons/faces/lads/2026-03-01-11f9f4.webp"
-   ]
+   ],
+   "bar": "#ffb466"
   },
   {
    "name": "日常の来処",
@@ -3198,10 +3198,10 @@
    "cumtot": 86,
    "yrank": 24,
    "ytot": 31,
-   "bar": "#a06848",
    "icons": [
     "icons/faces/lads/cast-xavier.webp"
-   ]
+   ],
+   "bar": "#a06848"
   },
   {
    "name": "まなざしの先に",
@@ -3247,10 +3247,10 @@
    "cumtot": 86,
    "yrank": 9,
    "ytot": 31,
-   "bar": "#dedd87",
    "icons": [
     "icons/faces/lads/2026-03-19-f8d2ec.webp"
-   ]
+   ],
+   "bar": "#dedd87"
   },
   {
    "name": "万鬼、跡絶ゆ",
@@ -3302,10 +3302,10 @@
    "cumtot": 86,
    "yrank": 4,
    "ytot": 31,
-   "bar": "#3a869c",
    "icons": [
     "icons/faces/lads/2026-03-28-677b34.webp"
-   ]
+   ],
+   "bar": "#3a869c"
   },
   {
    "name": "燃えるように熱く",
@@ -3348,10 +3348,10 @@
    "cumtot": 86,
    "yrank": 20,
    "ytot": 31,
-   "bar": "#daa28b",
    "icons": [
     "icons/faces/lads/2026-04-06-a96f21.webp"
-   ]
+   ],
+   "bar": "#daa28b"
   },
   {
    "name": "夜照らす長雨&心寄せる住処へ",
@@ -3394,10 +3394,10 @@
    "cumtot": 86,
    "yrank": 12,
    "ytot": 31,
-   "bar": "#734492",
    "icons": [
     "icons/faces/lads/2026-04-13-c170eb.webp"
-   ]
+   ],
+   "bar": "#734492"
   },
   {
    "name": "海が海に沈む時",
@@ -3440,10 +3440,10 @@
    "cumtot": 86,
    "yrank": 22,
    "ytot": 31,
-   "bar": "#79c0ec",
    "icons": [
     "icons/faces/lads/2026-04-21-4e9fc1.webp"
-   ]
+   ],
+   "bar": "#79c0ec"
   },
   {
    "name": "浮き沈む渇望",
@@ -3499,10 +3499,10 @@
    "cumtot": 86,
    "yrank": 1,
    "ytot": 31,
-   "bar": "#e98d64",
    "icons": [
     "icons/faces/lads/2026-04-30-2fea78.webp"
-   ]
+   ],
+   "bar": "#e98d64"
   },
   {
    "name": "堕ちた王冠",
@@ -3545,10 +3545,10 @@
    "cumtot": 86,
    "yrank": 6,
    "ytot": 31,
-   "bar": "#47598f",
    "icons": [
     "icons/faces/lads/2026-05-15-62c9bd.webp"
-   ]
+   ],
+   "bar": "#47598f"
   },
   {
    "name": "猫にくびったけ",
@@ -3592,10 +3592,10 @@
    "cumtot": 86,
    "yrank": 13,
    "ytot": 31,
-   "bar": "#e5bb80",
    "icons": [
     "icons/faces/lads/cast-sylus.webp"
-   ]
+   ],
+   "bar": "#e5bb80"
   },
   {
    "name": "双影の重なる時",
@@ -3643,10 +3643,10 @@
    "cumtot": 86,
    "yrank": 25,
    "ytot": 31,
-   "bar": "#976a5d",
    "icons": [
     "icons/faces/lads/2026-05-31-e08815.webp"
-   ]
+   ],
+   "bar": "#976a5d"
   },
   {
    "name": "この空の全てを&帰らぬ夜",
@@ -3689,10 +3689,10 @@
    "cumtot": 86,
    "yrank": 15,
    "ytot": 31,
-   "bar": "#f79b4c",
    "icons": [
     "icons/faces/lads/2026-06-08-2b4208.webp"
-   ]
+   ],
+   "bar": "#f79b4c"
   },
   {
    "name": "一幕一会",
@@ -3748,10 +3748,10 @@
    "cumtot": 86,
    "yrank": 3,
    "ytot": 31,
-   "bar": "#9e4538",
    "icons": [
     "icons/faces/lads/2026-06-17-c5a469.webp"
-   ]
+   ],
+   "bar": "#9e4538"
   },
   {
    "name": "時と世界の境界",
@@ -3794,10 +3794,10 @@
    "cumtot": 86,
    "yrank": 21,
    "ytot": 31,
-   "bar": "#4a7b8c",
    "icons": [
     "icons/faces/lads/2026-07-02-0900c0.webp"
-   ]
+   ],
+   "bar": "#4a7b8c"
   },
   {
    "name": "絶景をこの目に",
@@ -3844,10 +3844,10 @@
    "cumtot": 86,
    "yrank": 14,
    "ytot": 31,
-   "bar": "#9c473a",
    "icons": [
     "icons/faces/lads/2026-07-09-c87429.webp"
-   ]
+   ],
+   "bar": "#9c473a"
   },
   {
    "name": "湧き来る夏",
@@ -3891,10 +3891,10 @@
    "cumtot": 86,
    "yrank": 30,
    "ytot": 31,
-   "bar": "#ecbf79",
    "icons": [
     "icons/faces/lads/cast-caleb.webp"
-   ]
+   ],
+   "bar": "#ecbf79"
   },
   {
    "name": "破陣子",
@@ -3943,10 +3943,10 @@
    "cumtot": 86,
    "yrank": 7,
    "ytot": 31,
-   "bar": "#9f4237",
    "icons": [
     "icons/faces/lads/2026-08-17-cd90c9.webp"
-   ]
+   ],
+   "bar": "#9f4237"
   },
   {
    "name": "戦塵が舞う中&逢える日を胸に",
@@ -3991,10 +3991,10 @@
    "cumtot": 86,
    "yrank": 26,
    "ytot": 31,
-   "bar": "#e1a484",
    "icons": [
     "icons/faces/lads/2026-08-31-b5a8cd.webp"
-   ]
+   ],
+   "bar": "#e1a484"
   },
   {
    "name": "銀翼の鎮魂地",
@@ -4037,10 +4037,10 @@
    "cumtot": 86,
    "yrank": 28,
    "ytot": 31,
-   "bar": "#d88d9f",
    "icons": [
     "icons/faces/lads/2026-09-08-48d99d.webp"
-   ]
+   ],
+   "bar": "#d88d9f"
   },
   {
    "name": "今宵、眠れぬなら",
@@ -4099,10 +4099,10 @@
    "cumtot": 86,
    "yrank": 5,
    "ytot": 31,
-   "bar": "#9b413b",
    "icons": [
     "icons/faces/lads/2026-09-22-7e8bc0.webp"
-   ]
+   ],
+   "bar": "#9b413b"
   },
   {
    "name": "この一瞬に願いを&幾年も光と",
@@ -4145,10 +4145,10 @@
    "cumtot": 86,
    "yrank": 27,
    "ytot": 31,
-   "bar": "#404996",
    "icons": [
     "icons/faces/lads/2026-10-11-03393e.webp"
-   ]
+   ],
+   "bar": "#404996"
   },
   {
    "name": "半透明な占有",
@@ -4195,10 +4195,10 @@
    "cumtot": 86,
    "yrank": 19,
    "ytot": 31,
-   "bar": "#944c42",
    "icons": [
     "icons/faces/lads/2026-10-19-bf1164.webp"
-   ]
+   ],
+   "bar": "#944c42"
   },
   {
    "name": "香りに揺れる夜",
@@ -4244,10 +4244,10 @@
    "cumtot": 86,
    "yrank": 29,
    "ytot": 31,
-   "bar": "#423c9b",
    "icons": [
     "icons/faces/lads/cast-rafayel.webp"
-   ]
+   ],
+   "bar": "#423c9b"
   },
   {
    "name": "異常夢の再起動",
@@ -4304,10 +4304,10 @@
    "cumtot": 86,
    "yrank": 8,
    "ytot": 31,
-   "bar": "#37579f",
    "icons": [
     "icons/faces/lads/2026-11-06-0a039c.webp"
-   ]
+   ],
+   "bar": "#37579f"
   },
   {
    "name": "畏まりました、飼育員",
@@ -4356,10 +4356,10 @@
    "cumtot": 86,
    "yrank": 23,
    "ytot": 31,
-   "bar": "#905346",
    "icons": [
     "icons/faces/lads/2026-11-25-ec5810.webp"
-   ]
+   ],
+   "bar": "#905346"
   },
   {
    "name": "不朽者の眠り歌",
@@ -4408,10 +4408,10 @@
    "cumtot": 86,
    "yrank": 18,
    "ytot": 31,
-   "bar": "#3e7898",
    "icons": [
     "icons/faces/lads/2026-12-03-f3183e.webp"
-   ]
+   ],
+   "bar": "#3e7898"
   },
   {
    "name": "万鬼、跡絶ゆ",
@@ -4454,10 +4454,10 @@
    "cumtot": 86,
    "yrank": 31,
    "ytot": 31,
-   "bar": "#3a869c",
    "icons": [
     "icons/faces/lads/2026-12-18-677b34.webp"
-   ]
+   ],
+   "bar": "#3a869c"
   },
   {
    "name": "終生添い遂ぐ道",
@@ -4501,10 +4501,10 @@
    "cumtot": 86,
    "yrank": 17,
    "ytot": 31,
-   "bar": "#b52a21",
    "icons": [
     "icons/faces/lads/2026-12-29-a9c8ca.webp"
-   ]
+   ],
+   "bar": "#b52a21"
   }
  ]
 }

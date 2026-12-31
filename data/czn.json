@@ -5,7 +5,7 @@
  "unit": "億G",
  "source": "https://page.onstove.com/chaoszeronightmare/jp",
  "banners_from": "official",
- "updated": "2026-12-31T18:41:44Z",
+ "updated": "2026-12-31T18:50:31Z",
  "count": 21,
  "now": {
   "ios": null,
@@ -153,10 +153,10 @@
    "cumtot": 21,
    "yrank": 3,
    "ytot": 4,
-   "bar": "#bd1927",
    "icons": [
     "icons/faces/czn/2025-10-22-6f6fb4.webp"
-   ]
+   ],
+   "bar": "#bd1927"
   },
   {
    "name": "ユキ",
@@ -210,10 +210,10 @@
    "cumtot": 21,
    "yrank": 2,
    "ytot": 4,
-   "bar": "#1749bf",
    "icons": [
     "icons/faces/czn/2025-11-12-c68980.webp"
-   ]
+   ],
+   "bar": "#1749bf"
   },
   {
    "name": "チズル",
@@ -265,10 +265,10 @@
    "cumtot": 21,
    "yrank": 4,
    "ytot": 4,
-   "bar": "#aa2d42",
    "icons": [
     "icons/faces/czn/2025-12-03-fbd43f.webp"
-   ]
+   ],
+   "bar": "#aa2d42"
   },
   {
    "name": "セレニエル",
@@ -322,10 +322,10 @@
    "cumtot": 21,
    "yrank": 1,
    "ytot": 4,
-   "bar": "#5ea5e6",
    "icons": [
     "icons/faces/czn/2025-12-24-ff2662.webp"
-   ]
+   ],
+   "bar": "#5ea5e6"
   },
   {
    "name": "ナージャ",
@@ -379,10 +379,10 @@
    "cumtot": 21,
    "yrank": 3,
    "ytot": 17,
-   "bar": "#607eef",
    "icons": [
     "icons/faces/czn/2026-01-14-81dc12.webp"
-   ]
+   ],
+   "bar": "#607eef"
   },
   {
    "name": "ナイン",
@@ -434,11 +434,11 @@
    "cumtot": 21,
    "yrank": 6,
    "ytot": 17,
-   "bar": "#635f77",
    "icons": [
     "icons/faces/overrides/0e8b8b6c.webp"
    ],
-   "accent": "#cd8853"
+   "accent": "#cd8853",
+   "bar": "#635f77"
   },
   {
    "name": "ティペラ",
@@ -492,10 +492,10 @@
    "cumtot": 21,
    "yrank": 8,
    "ytot": 17,
-   "bar": "#f3cb72",
    "icons": [
     "icons/faces/czn/2026-02-25-079483.webp"
-   ]
+   ],
+   "bar": "#f3cb72"
   },
   {
    "name": "リタ",
@@ -549,10 +549,10 @@
    "cumtot": 21,
    "yrank": 11,
    "ytot": 17,
-   "bar": "#d96d82",
    "icons": [
     "icons/faces/czn/2026-03-18-938e39.webp"
-   ]
+   ],
+   "bar": "#d96d82"
   },
   {
    "name": "ディアナ",
@@ -613,10 +613,10 @@
    "cumtot": 21,
    "yrank": 4,
    "ytot": 17,
-   "bar": "#a17194",
    "icons": [
     "icons/faces/czn/2026-04-08-35278a.webp"
-   ]
+   ],
+   "bar": "#a17194"
   },
   {
    "name": "ハイデマリ",
@@ -677,10 +677,10 @@
    "cumtot": 21,
    "yrank": 2,
    "ytot": 17,
-   "bar": "#de3960",
    "icons": [
     "icons/faces/czn/2026-04-29-24ce8e.webp"
-   ]
+   ],
+   "bar": "#de3960"
   },
   {
    "name": "アーデルハイト",
@@ -734,10 +734,10 @@
    "cumtot": 21,
    "yrank": 7,
    "ytot": 17,
-   "bar": "#7494ad",
    "icons": [
     "icons/faces/czn/2026-05-27-4ab984.webp"
-   ]
+   ],
+   "bar": "#7494ad"
   },
   {
    "name": "テネブレア&ハル",
@@ -792,10 +792,10 @@
    "cumtot": 21,
    "yrank": 15,
    "ytot": 17,
-   "bar": "#b04e6c",
    "icons": [
     "icons/faces/czn/2026-06-17-3d4feb.webp"
-   ]
+   ],
+   "bar": "#b04e6c"
   },
   {
    "name": "フェイ",
@@ -847,10 +847,10 @@
    "cumtot": 21,
    "yrank": 16,
    "ytot": 17,
-   "bar": "#bb2723",
    "icons": [
     "icons/faces/czn/2026-07-08-7b8b3b.webp"
-   ]
+   ],
+   "bar": "#bb2723"
   },
   {
    "name": "ヒルデ",
@@ -904,10 +904,10 @@
    "cumtot": 21,
    "yrank": 14,
    "ytot": 17,
-   "bar": "#695c95",
    "icons": [
     "icons/faces/czn/2026-07-29-0d6eb3.webp"
-   ]
+   ],
+   "bar": "#695c95"
   },
   {
    "name": "アラベラ",
@@ -961,10 +961,10 @@
    "cumtot": 21,
    "yrank": 5,
    "ytot": 17,
-   "bar": "#c41217",
    "icons": [
     "icons/faces/czn/2026-08-19-5b4880.webp"
-   ]
+   ],
+   "bar": "#c41217"
   },
   {
    "name": "オルガ",
@@ -1016,10 +1016,10 @@
    "cumtot": 21,
    "yrank": 12,
    "ytot": 17,
-   "bar": "#2aad98",
    "icons": [
     "icons/faces/czn/2026-09-09-b1e440.webp"
-   ]
+   ],
+   "bar": "#2aad98"
   },
   {
    "name": "セレニエル",
@@ -1049,10 +1049,10 @@
    "cumtot": 21,
    "yrank": 17,
    "ytot": 17,
-   "bar": "#5ea5e6",
    "icons": [
     "icons/faces/czn/2026-09-30-ff2662.webp"
-   ]
+   ],
+   "bar": "#5ea5e6"
   },
   {
    "name": "ロスヴァイセ",
@@ -1129,10 +1129,10 @@
    "cumtot": 21,
    "yrank": 1,
    "ytot": 17,
-   "bar": "#d60065",
    "icons": [
     "icons/faces/czn/2026-10-21-ee0e09.webp"
-   ]
+   ],
+   "bar": "#d60065"
   },
   {
    "name": "ブレイズベル",
@@ -1186,10 +1186,10 @@
    "cumtot": 21,
    "yrank": 9,
    "ytot": 17,
-   "bar": "#795d76",
    "icons": [
     "icons/faces/czn/2026-11-11-653612.webp"
-   ]
+   ],
+   "bar": "#795d76"
   },
   {
    "name": "ダリア",
@@ -1241,10 +1241,10 @@
    "cumtot": 21,
    "yrank": 10,
    "ytot": 17,
-   "bar": "#6a6d9a",
    "icons": [
     "icons/faces/czn/2026-12-02-15fd60.webp"
-   ]
+   ],
+   "bar": "#6a6d9a"
   },
   {
    "name": "エーテア",
@@ -1286,10 +1286,10 @@
    "cumtot": 21,
    "yrank": 13,
    "ytot": 17,
-   "bar": "#2e4fa8",
    "icons": [
     "icons/faces/czn/2026-12-23-3da941.webp"
-   ]
+   ],
+   "bar": "#2e4fa8"
   }
  ]
 }

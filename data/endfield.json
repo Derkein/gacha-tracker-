@@ -5,11 +5,11 @@
  "unit": "億G",
  "source": "https://game-i.daa.jp/?%E3%82%AC%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90/%E3%82%A2%E3%83%BC%E3%82%AF%E3%83%8A%E3%82%A4%E3%83%84%EF%BC%9A%E3%82%A8%E3%83%B3%E3%83%89%E3%83%95%E3%82%A3%E3%83%BC%E3%83%AB%E3%83%89",
  "banners_from": "game-i",
- "updated": "2026-12-31T18:36:37Z",
+ "updated": "2026-12-31T18:47:23Z",
  "count": 18,
  "now": {
   "ios": null,
-  "android": 175,
+  "android": 174,
   "month": 303,
   "next_add": 13991092,
   "ym": "2027/01",
@@ -135,10 +135,10 @@
     "Laevatain"
    ],
    "en": "Laevatain",
-   "bar": "#e3002f",
    "icons": [
     "icons/faces/endfield/2026-01-22-216151.webp"
-   ]
+   ],
+   "bar": "#e3002f"
   },
   {
    "name": "ギルベルタ",
@@ -178,10 +178,10 @@
     "Gilberta"
    ],
    "en": "Gilberta",
-   "bar": "#d92800",
    "icons": [
     "icons/faces/endfield/2026-02-07-d9f264.webp"
-   ]
+   ],
+   "bar": "#d92800"
   },
   {
    "name": "イヴォンヌ",
@@ -219,10 +219,10 @@
     "Yvonne"
    ],
    "en": "Yvonne",
-   "bar": "#ff5b87",
    "icons": [
     "icons/faces/endfield/2026-02-24-c0eeb3.webp"
-   ]
+   ],
+   "bar": "#ff5b87"
   },
   {
    "name": "タンタン",
@@ -262,10 +262,10 @@
     "Tangtang"
    ],
    "en": "Tangtang",
-   "bar": "#0071d6",
    "icons": [
     "icons/faces/endfield/2026-03-12-9a1839.webp"
-   ]
+   ],
+   "bar": "#0071d6"
   },
   {
    "name": "ロッシ",
@@ -306,10 +306,10 @@
     "Rossi"
    ],
    "en": "Rossi",
-   "bar": "#d60015",
    "icons": [
     "icons/faces/endfield/2026-03-29-7c2a05.webp"
-   ]
+   ],
+   "bar": "#d60015"
   },
   {
    "name": "ゾアン・ファンイ",
@@ -367,10 +367,10 @@
     "Zhuang Fangyi"
    ],
    "en": "Zhuang Fangyi",
-   "bar": "#78a82e",
    "icons": [
     "icons/faces/endfield/2026-04-17-98e829.webp"
-   ]
+   ],
+   "bar": "#78a82e"
   },
   {
    "name": "輝きの祝典",
@@ -414,10 +414,10 @@
     "Fest of Brilliance"
    ],
    "en": "Fest of Brilliance",
-   "bar": "#994a3d",
    "icons": [
     "icons/faces/endfield/2026-05-14-a4d3df.webp"
-   ]
+   ],
+   "bar": "#994a3d"
   },
   {
    "name": "ミ・フ",
@@ -461,10 +461,10 @@
     "Mi Fu"
    ],
    "en": "Mi Fu",
-   "bar": "#f75986",
    "icons": [
     "icons/faces/endfield/2026-06-05-4407d0.webp"
-   ]
+   ],
+   "bar": "#f75986"
   },
   {
    "name": "カミーユ",
@@ -506,10 +506,10 @@
     "Camille"
    ],
    "en": "Camille",
-   "bar": "#d6002e",
    "icons": [
     "icons/faces/endfield/2026-06-26-4d7753.webp"
-   ]
+   ],
+   "bar": "#d6002e"
   },
   {
    "name": "オクギ",
@@ -556,10 +556,10 @@
     "Arcane"
    ],
    "en": "Arcane",
-   "bar": "#475b8f",
    "icons": [
     "icons/faces/endfield/2026-07-16-992be0.webp"
-   ]
+   ],
+   "bar": "#475b8f"
   },
   {
    "name": "リーノ",
@@ -606,10 +606,10 @@
     "Liino"
    ],
    "en": "Liino",
-   "bar": "#66b2ff",
    "icons": [
     "icons/faces/endfield/2026-08-09-51715d.webp"
-   ]
+   ],
+   "bar": "#66b2ff"
   },
   {
    "name": "ティフォロス",
@@ -660,10 +660,10 @@
     "Typhoeus"
    ],
    "en": "Typhoeus",
-   "bar": "#8491e1",
    "icons": [
     "icons/faces/endfield/2026-09-02-479df0.webp"
-   ]
+   ],
+   "bar": "#8491e1"
   },
   {
    "name": "再現スカウト「#1」イヴォンヌ",
@@ -707,10 +707,10 @@
     "Yvonne"
    ],
    "en": "Yvonne",
-   "bar": "#ff5d89",
    "icons": [
     "icons/faces/endfield/2026-09-24-98a47e.webp"
-   ]
+   ],
+   "bar": "#ff5d89"
   },
   {
    "name": "スー",
@@ -754,10 +754,10 @@
     "Si"
    ],
    "en": "Si",
-   "bar": "#47f5b7",
    "icons": [
     "icons/faces/endfield/2026-10-15-894197.webp"
-   ]
+   ],
+   "bar": "#47f5b7"
   },
   {
    "name": "再現スカウト「#1」タンタン",
@@ -801,10 +801,10 @@
     "Tangtang"
    ],
    "en": "Tangtang",
-   "bar": "#0077d6",
    "icons": [
     "icons/faces/endfield/2026-10-29-db8e1f.webp"
-   ]
+   ],
+   "bar": "#0077d6"
   },
   {
    "name": "ミンホ",
@@ -847,10 +847,10 @@
     "Argent Flow"
    ],
    "en": "Argent Flow",
-   "bar": "#dcc989",
    "icons": [
     "icons/faces/endfield/2026-11-05-64f0a8.webp"
-   ]
+   ],
+   "bar": "#dcc989"
   },
   {
    "name": "ケーちゃん",
@@ -902,10 +902,10 @@
     "Kay"
    ],
    "en": "Kay",
-   "bar": "#f0b045",
    "icons": [
     "icons/faces/endfield/2026-11-25-c50023.webp"
-   ]
+   ],
+   "bar": "#f0b045"
   },
   {
    "name": "再現スカウト「#1」ロッシ",
@@ -947,11 +947,11 @@
     "Rossi"
    ],
    "en": "Rossi",
-   "bar": "#d60014",
    "icons": [
     "icons/faces/overrides/7af6d9e7.webp"
    ],
-   "accent": "#fc0306"
+   "accent": "#fc0306",
+   "bar": "#d60014"
   }
  ]
 }

@@ -5,11 +5,11 @@
  "unit": "億G",
  "source": "https://game-i.daa.jp/?%E3%82%AC%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90/NTE%EF%BC%9A%20Neverness%20to%20Everness",
  "banners_from": "game-i",
- "updated": "2026-12-31T18:36:26Z",
+ "updated": "2026-12-31T18:47:32Z",
  "count": 13,
  "now": {
   "ios": null,
-  "android": 96,
+  "android": 97,
   "month": 252,
   "next_add": 15345523,
   "ym": "2027/01",
@@ -124,14 +124,14 @@
     61,
     62
    ],
-   "bar": "#84c3e1",
-   "icons": [
-    "icons/faces/nte/portrait-nanally.webp"
-   ],
    "agents": [
     "Nanally"
    ],
-   "en": "Nanally"
+   "en": "Nanally",
+   "icons": [
+    "icons/faces/nte/portrait-nanally.webp"
+   ],
+   "bar": "#84c3e1"
   },
   {
    "name": "潯",
@@ -170,14 +170,14 @@
     118,
     78
    ],
-   "bar": "#be2645",
-   "icons": [
-    "icons/faces/nte/portrait-hotori.webp"
-   ],
    "agents": [
     "Hotori"
    ],
-   "en": "Hotori"
+   "en": "Hotori",
+   "icons": [
+    "icons/faces/nte/portrait-hotori.webp"
+   ],
+   "bar": "#be2645"
   },
   {
    "name": "レクイエム",
@@ -216,14 +216,14 @@
     110,
     113
    ],
-   "bar": "#ae283c",
-   "icons": [
-    "icons/faces/nte/portrait-lacrimosa.webp"
-   ],
    "agents": [
     "Lacrimosa"
    ],
-   "en": "Lacrimosa"
+   "en": "Lacrimosa",
+   "icons": [
+    "icons/faces/nte/portrait-lacrimosa.webp"
+   ],
+   "bar": "#ae283c"
   },
   {
    "name": "カオス",
@@ -255,14 +255,14 @@
     161,
     144
    ],
-   "bar": "#3348a3",
-   "icons": [
-    "icons/faces/nte/portrait-chaos.webp"
-   ],
    "agents": [
     "Chaos"
    ],
-   "en": "Chaos"
+   "en": "Chaos",
+   "icons": [
+    "icons/faces/nte/portrait-chaos.webp"
+   ],
+   "bar": "#3348a3"
   },
   {
    "name": "真紅",
@@ -302,14 +302,14 @@
     184,
     179
    ],
-   "bar": "#906ba8",
-   "icons": [
-    "icons/faces/nte/portrait-shinku.webp"
-   ],
    "agents": [
     "Shinku"
    ],
-   "en": "Shinku"
+   "en": "Shinku",
+   "icons": [
+    "icons/faces/nte/portrait-shinku.webp"
+   ],
+   "bar": "#906ba8"
   },
   {
    "name": "イロヒ",
@@ -348,14 +348,14 @@
     null,
     null
    ],
-   "bar": "#99ada9",
-   "icons": [
-    "icons/faces/nte/portrait-iroi.webp"
-   ],
    "agents": [
     "Iroi"
    ],
-   "en": "Iroi"
+   "en": "Iroi",
+   "icons": [
+    "icons/faces/nte/portrait-iroi.webp"
+   ],
+   "bar": "#99ada9"
   },
   {
    "name": "残虹",
@@ -394,14 +394,14 @@
     147,
     132
    ],
-   "bar": "#a393cf",
-   "icons": [
-    "icons/faces/nte/portrait-zankou.webp"
-   ],
    "agents": [
     "Zankou"
    ],
-   "en": "Zankou"
+   "en": "Zankou",
+   "icons": [
+    "icons/faces/nte/portrait-zankou.webp"
+   ],
+   "bar": "#a393cf"
   },
   {
    "name": "リンコ",
@@ -441,14 +441,14 @@
     null,
     null
    ],
-   "bar": "#00eee3",
-   "icons": [
-    "icons/faces/nte/portrait-linko.webp"
-   ],
    "agents": [
     "Linko"
    ],
-   "en": "Linko"
+   "en": "Linko",
+   "icons": [
+    "icons/faces/nte/portrait-linko.webp"
+   ],
+   "bar": "#00eee3"
   },
   {
    "name": "クロバネ",
@@ -487,14 +487,14 @@
     null,
     null
    ],
-   "bar": "#546982",
-   "icons": [
-    "icons/faces/nte/portrait-blackbird.webp"
-   ],
    "agents": [
     "Blackbird"
    ],
-   "en": "Blackbird"
+   "en": "Blackbird",
+   "icons": [
+    "icons/faces/nte/portrait-blackbird.webp"
+   ],
+   "bar": "#546982"
   },
   {
    "name": "明音凛",
@@ -533,14 +533,14 @@
     null,
     null
    ],
-   "bar": "#5a66a1",
-   "icons": [
-    "icons/faces/nte/portrait-akane-rin.webp"
-   ],
    "agents": [
     "Akane Rin"
    ],
-   "en": "Akane Rin"
+   "en": "Akane Rin",
+   "icons": [
+    "icons/faces/nte/portrait-akane-rin.webp"
+   ],
+   "bar": "#5a66a1"
   },
   {
    "name": "イェルム",
@@ -580,14 +580,14 @@
     null,
     null
    ],
-   "bar": "#2d40a9",
-   "icons": [
-    "icons/faces/nte/portrait-elyms.webp"
-   ],
    "agents": [
     "Elyms"
    ],
-   "en": "Elyms"
+   "en": "Elyms",
+   "icons": [
+    "icons/faces/nte/portrait-elyms.webp"
+   ],
+   "bar": "#2d40a9"
   },
   {
    "name": "Exe（闇）",
@@ -626,14 +626,14 @@
     null,
     null
    ],
-   "bar": "#1f47b7",
    "icons": [
     "icons/faces/nte/2026-12-02-b98181.webp"
    ],
    "agents": [
     "Exe"
    ],
-   "en": "Exe"
+   "en": "Exe",
+   "bar": "#1f47b7"
   },
   {
    "name": "ニーシャ",
@@ -661,15 +661,15 @@
     null,
     null
    ],
-   "bar": "#354aa1",
-   "icons": [
-    "icons/faces/overrides/846f1a09.webp"
-   ],
    "agents": [
     "Nitsa"
    ],
    "en": "Nitsa",
-   "accent": "#2831d7"
+   "icons": [
+    "icons/faces/overrides/846f1a09.webp"
+   ],
+   "accent": "#2831d7",
+   "bar": "#354aa1"
   }
  ]
 }
