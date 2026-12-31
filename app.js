@@ -3702,7 +3702,7 @@ function openPeriod(kind, key){
     giHead=`<div class="pd-hd pd-hd-gi">
       <div class="pd-hd-main">
         <h3 class="pd-h pd-h-gi">game-i — Japan revenue (this month)</h3>
-        <div class="pd-subtitle">${items.length} banner${items.length!==1?"s":""} — ${esc(state.data.name)}'s estimated <b>Japan</b> revenue for ${MONTHS[Mo-1]} ${Y}, split among the banners that ran by each day's top-grossing rank${gi!=null?` (reconstructed from ranks: ${G(o)})`:""}.${jpCloud(key)>0?` Its separate <b>cloud app</b> (${esc(state.data.cloud_app.name)}) ${jpIn()?`made about <b>${G(jpCloud(key))}</b> of this. game-i gives it one figure a month, split here like the main app's`:`made about <b>${G(jpCloud(key))}</b> more, not counted here: switch on <b>Cloud app</b> beside the data sources to add it`}.`:""}</div>
+        <div class="pd-subtitle">${items.length} banner${items.length!==1?"s":""} — ${esc(state.data.name)}'s estimated <b>Japan</b> revenue for ${MONTHS[Mo-1]} ${Y}, split among the banners that ran by each day's top-grossing rank${gi!=null?` (reconstructed from ranks: ${G(o)})`:""}.${jpCloud(key)>0?` Its separate <b>cloud app</b> (${esc(state.data.cloud_app.name)}) ${jpIn()?`made about <b>${G(jpCloud(key))}</b> of this total. A banner below counts its own game-i cloud figure, where there is one`:`made about <b>${G(jpCloud(key))}</b> more, not counted here: switch on <b>Cloud app</b> right of the years to add it`}.`:""}</div>
       </div>
       <div class="pd-tot pd-tot-gi"><span class="pd-tot-v">${gi!=null?G(gi):G(o)}</span>${gi!=null?cvSub(gi, giMonthC(key), G):cvSub(o, oursCloud(key), G)}<span class="pd-tot-l">${gi!=null?"月次売上予測 · monthly total":"reconstructed total"}</span></div>
     </div>`;
@@ -3800,7 +3800,7 @@ function openPeriod(kind, key){
       qmSection=`<div class="pd-hd pd-hd-qm">
         <div class="pd-hd-main">
           <h3 class="pd-h pd-h-qm">Qimai — China iPhone (this month)</h3>
-          <div class="pd-subtitle">${esc(state.data.name)}'s China iPhone App&nbsp;Store <b>gross</b> for ${MONTHS[Mo-1]} ${Y}, summed per banner from Qimai's daily figures — a real per-banner number, not a share of the month.${cloudMonth(key)>0 ? cloudIn() ? ` Includes <b>${fmtUSD(cloudMonth(key))}</b> from its cloud app (${esc(cloudGame().name)}).` : ` Its cloud app (${esc(cloudGame().name)}) made another <b>${fmtUSD(cloudMonth(key))}</b>, not counted here: switch on <b>Cloud app</b> beside the data sources to add it.` : ""}</div>
+          <div class="pd-subtitle">${esc(state.data.name)}'s China iPhone App&nbsp;Store <b>gross</b> for ${MONTHS[Mo-1]} ${Y}, summed per banner from Qimai's daily figures — a real per-banner number, not a share of the month.${cloudMonth(key)>0 ? cloudIn() ? ` Includes <b>${fmtUSD(cloudMonth(key))}</b> from its cloud app (${esc(cloudGame().name)}).` : ` Its cloud app (${esc(cloudGame().name)}) made another <b>${fmtUSD(cloudMonth(key))}</b>, not counted here: switch on <b>Cloud app</b> right of the years to add it.` : ""}</div>
         </div>
         <div class="pd-tot pd-tot-qm"><span class="pd-tot-v">${fmtUSD(qtot)}</span>${cvSub(qtot, cloudIn()?cloudMonth(key):0, fmtUSD)}<span class="pd-tot-l">China iOS total</span></div>
       </div>
