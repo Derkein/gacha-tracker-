@@ -727,17 +727,17 @@ def attach_rank_series(apid, banners, tag=None):
 def scrape_game(tag, meta):
     meta["page"] = resolve_page(meta)
     meta.setdefault("jp", meta["page"].split("/", 1)[1] if "/" in meta["page"] else meta["page"])
-    h0 = fetch(page_url(meta["page"]))
     # game-i only *links* the last couple of years on the default page, but every
     # older year back to the game's launch is reachable at ?yyyy=YYYY. Walk back
     # from this year until a year has no banners (past the game's first year);
     # game-i's data itself starts in 2018, so that's the floor.
-    newest = datetime.now().year
+    # The year is JAPAN's, and every year is asked for by name: at midnight JST on 1 January the
+    # default page switches to the new, still empty year (it cost all of 2026 on 2026-12-31 UTC).
+    newest = _jst_now().year
     banners, y = [], newest
     while y >= 2018:
-        hp = h0 if y == newest else fetch(page_url(meta["page"], y))
-        rows = parse_banners(hp, y)
-        if not rows and y < newest:
+        rows = parse_banners(fetch(page_url(meta["page"], y)), y)
+        if not rows and banners:
             break                       # gone past the game's first tracked year
         banners += rows
         y -= 1
@@ -787,6 +787,22 @@ def fold_launch_reruns(banners, tag=None):
     return out
 
 
+def lost_banners(tag, banners):
+    """Why this fresh banner list must not replace the stored one, or "" when it may. A list only
+    ever grows (a merge or a fold can take one or two away), so a big drop means the page was read
+    wrong, and saving it would wipe those banners off the site."""
+    p = DATA / f"{tag}.json"
+    if not p.exists():
+        return ""
+    try:
+        had = len(json.loads(p.read_text(encoding="utf-8"))["banners"])
+    except Exception:
+        return ""                         # unreadable file: anything fresh is better
+    if not banners and had:
+        return f"no banners read, {had} stored"
+    return f"only {len(banners)} banners read, {had} stored" if had - len(banners) > max(2, had * 0.05) else ""
+
+
 def main():
     # --index-only: rebuild data/index.json from the data files already on disk, scraping
     # nothing — used to settle a merge where the daily refresh and a local run both wrote it
@@ -800,6 +816,10 @@ def main():
             banners = scrape_official(tag, meta) if meta.get("official") else scrape_game(tag, meta)
         except Exception as e:
             print(f"[{tag}] FAILED: {e}", file=sys.stderr)
+            continue
+        lost = lost_banners(tag, banners)
+        if lost:
+            print(f"[{tag}] FAILED: {lost} — keeping the previous data", file=sys.stderr)
             continue
         now = None
         try:

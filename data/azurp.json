@@ -5,11 +5,11 @@
  "unit": "億G",
  "source": "https://azurpromilia.jp/news",
  "banners_from": "official",
- "updated": "2026-12-31T18:00:37Z",
+ "updated": "2026-12-31T18:42:01Z",
  "count": 2,
  "now": {
   "ios": null,
-  "android": 95,
+  "android": 94,
   "month": 224,
   "next_add": 17263972,
   "ym": "2027/01",
@@ -136,10 +136,10 @@
    "cumtot": 2,
    "yrank": 2,
    "ytot": 2,
+   "bar": "#cb9ac2",
    "icons": [
     "icons/faces/azurp/2026-11-26-ef47e6.webp"
-   ],
-   "bar": "#cb9ac2"
+   ]
   },
   {
    "name": "源千代",
@@ -187,11 +187,11 @@
    "cumtot": 2,
    "yrank": 1,
    "ytot": 2,
+   "bar": "#c43a52",
    "icons": [
     "icons/faces/overrides/564d3ace.webp"
    ],
-   "accent": "#e31c4c",
-   "bar": "#c43a52"
+   "accent": "#e31c4c"
   }
  ]
 }

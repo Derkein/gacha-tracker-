@@ -233,6 +233,150 @@
    "det": true,
    "name": "葉瞬光 & 照",
    "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/01/16/dea0e549c052e574dbc0ba5fb5dc7aca_8573109417544585764.png": {
+   "x": 16.1,
+   "y": 26.1,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "アリス復刻&0号・アンビー復刻&アストラ復刻",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/02/03/da3e2efdf715eb1115d516dcf765077f_8633114800754574367.png": {
+   "x": 27.3,
+   "y": 27.6,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "千夏",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/03/01/397fc1681e36ee4ca233345526281987_5136538002278189903.png": {
+   "x": 20.5,
+   "y": 26.0,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "アリア",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/03/21/3c38c029fadef707a9e7663b10a63caa_6053805145055247498.jpg": {
+   "x": 30.9,
+   "y": 26.9,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "南宮羽",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/04/11/bb59147df6a6321c0ca7214ff8a8f26c_8902418724023440394.jpg": {
+   "x": 25.6,
+   "y": 30.6,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "シーシィア",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/05/03/b1a7defea969529edd54296c094aa78e_5855656063880158867.jpg": {
+   "x": 21.0,
+   "y": 23.9,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "プロメイア",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/05/23/72725b7058ee60e259cb149688595ce1_4007954319504263447.jpg": {
+   "x": 30.0,
+   "y": 32.0,
+   "w": 1200,
+   "h": 675,
+   "det": false,
+   "name": "スターライト・ビリー",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/06/13/207ae69f45dcf56daacd5c7285d7e24b_4241302439310508979.png": {
+   "x": 28.9,
+   "y": 27.9,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "ヴェリナ",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/07/05/a0b3ee434966d7763569266e524cfe91_2432634877569909579.jpg": {
+   "x": 24.2,
+   "y": 34.4,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "ノルムー",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/07/26/d0c9ef750515b09470a0e1628cc8c5d8_3043520861090809467.jpg": {
+   "x": 25.8,
+   "y": 26.6,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "レミエール",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/08/15/e0eef032750a865c632006dd6dcbc7ad_3931431059532579849.jpg": {
+   "x": 24.5,
+   "y": 30.9,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "シグリッド",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/09/06/e4d40ab9511d3f981c161a2ac0b1faa1_1790127964738960830.jpg": {
+   "x": 25.8,
+   "y": 26.1,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "クラレッタ",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/09/25/581bdbea726e9a3a39d3724c2bf80897_4079540966167110041.jpg": {
+   "x": 24.9,
+   "y": 29.9,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "ロクシー",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/10/18/9659add7d811b06d707308cdcdcce493_5855896606787464047.png": {
+   "x": 26.1,
+   "y": 27.2,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "フィオニー",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/11/06/7772cecc130e4b6f653300451717e439_968137562773954068.png": {
+   "x": 24.6,
+   "y": 26.1,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "セヴェリアン",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/11/28/4f53a4206777969916340b74608edbed_6071314840859724296.png": {
+   "x": 42.5,
+   "y": 35.8,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "サンブリンガー",
+   "v": 2
   }
  },
  "hsr": {
@@ -667,6 +811,168 @@
    "det": true,
    "name": "ダリア",
    "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2025/12/30/33165cbd4b76d893d3f0cac9ddbbe49a_7984448432167134208.png": {
+   "x": 57.1,
+   "y": 41.1,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "帰忘の流離人復刻&霊砂復刻",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/01/23/f3c0689fd791da5203b223de2adf9b1d_1677596865044055558.png": {
+   "x": 81.4,
+   "y": 39.3,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "アグライア復刻&サンデー復刻",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/02/11/a96f510875df918979756d9ffc132abc_45980191276080135.png": {
+   "x": 21.4,
+   "y": 29.1,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "爻光",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/03/02/e27b9833ce320d3f7c470e5807f0aa42_2757735735473312822.png": {
+   "x": 28.3,
+   "y": 56.5,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "火花",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/03/24/3308c7790670e98434b5fe4d9485fbcf_5541550260578855048.png": {
+   "x": 27.0,
+   "y": 35.5,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "不死途",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/04/03/7f82f6076f49c67097613c6076021c58_7781893289418800900.png": {
+   "x": 30.2,
+   "y": 30.5,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "ブートヒル復刻",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/04/21/8c07b0f887f8bde4ac76b1298471193e_6821004034996987174.png": {
+   "x": 27.6,
+   "y": 31.4,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "銀狼LV.999",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/05/06/e2a7174ff666b28fc67a51ffb10af7a2_528218712884697264.png": {
+   "x": 28.6,
+   "y": 38.8,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "緋英",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/05/28/8c6a586a70cbfda33e3c292437767e27_4773141744358845314.png": {
+   "x": 24.6,
+   "y": 29.8,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "千冶・刃",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/06/17/0dc1726cfa65100ffc85c196531bed18_4792943494357490669.png": {
+   "x": 44.2,
+   "y": 41.1,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "キュレネ復刻&ファイノン復刻",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/07/13/dac99c7f389ebbe7e6daa4236ab67122_2577942517555224803.png": {
+   "x": 31.5,
+   "y": 27.4,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "姫子・旅立ち",
+   "v": 2
+  },
+  "icons/banner_art/hsr-rin-tohsaka.webp": {
+   "x": 57.5,
+   "y": 31.9,
+   "w": 850,
+   "h": 1098,
+   "det": true,
+   "name": "遠坂凛&ギルガメッシュ",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/community/2026/08/25/8e66e6e1dfa735fc70fdd4a6c2eb8c6f_7362219746973488405.png": {
+   "x": 77.8,
+   "y": 29.4,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "ロビン・夏空の歌",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/community/2026/09/10/f91926920b2123d9146adefd2b0fe1d4_6249783087489241155.png": {
+   "x": 22.0,
+   "y": 30.0,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "アベンチュリン・波と戯れる夏",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/community/2026/09/24/19928dfb7377e84345549522d58698e6_1998860226783311983.png": {
+   "x": 81.2,
+   "y": 31.5,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "パール",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/community/2026/10/16/32cd4e97621bfa99bbc0cd7be204d0ee_9110500451774768496.png": {
+   "x": 24.6,
+   "y": 29.8,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "千冶・刃",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/community/2026/11/09/39bcb0d81ec878677ae17bd5a3c4175c_1839383371156467265.png": {
+   "x": 25.1,
+   "y": 40.3,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "星神★アッハ",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/community/2026/12/18/9d9cf58d2d4a857a2dd924c72a6095e9_493265555982072962.png": {
+   "x": 45.3,
+   "y": 40.6,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "エレン&アストラ・ヤオ",
+   "v": 2
   }
  },
  "wuwa": {
@@ -929,6 +1235,150 @@
    "h": 720,
    "det": true,
    "name": "リンネー&カルテジア&シャコンヌ",
+   "v": 2
+  },
+  "https://i.mopix.cc/XlW1yn.jpg": {
+   "x": 76.4,
+   "y": 25.4,
+   "w": 1280,
+   "h": 720,
+   "det": true,
+   "name": "モーニエ",
+   "v": 2
+  },
+  "https://i.mopix.cc/YaWroI.jpg": {
+   "x": 69.9,
+   "y": 38.6,
+   "w": 1280,
+   "h": 720,
+   "det": true,
+   "name": "エイメス",
+   "v": 2
+  },
+  "https://i.mopix.cc/LYaAaB.jpg": {
+   "x": 67.0,
+   "y": 15.9,
+   "w": 1280,
+   "h": 720,
+   "det": true,
+   "name": "リューク・ヘルセン",
+   "v": 2
+  },
+  "https://i.mopix.cc/kRp8lQ.jpg": {
+   "x": 62.4,
+   "y": 26.9,
+   "w": 1280,
+   "h": 720,
+   "det": true,
+   "name": "シグリカ",
+   "v": 2
+  },
+  "https://i.mopix.cc/C2UOMU.jpg": {
+   "x": 68.6,
+   "y": 4.2,
+   "w": 1280,
+   "h": 720,
+   "det": true,
+   "name": "緋雪",
+   "v": 2
+  },
+  "https://i.mopix.cc/Hk7KNj.jpg": {
+   "x": 64.4,
+   "y": 38.1,
+   "w": 1200,
+   "h": 674,
+   "det": true,
+   "name": "ダーニャ",
+   "v": 2
+  },
+  "https://i.mopix.cc/OforYt.jpg": {
+   "x": 67.4,
+   "y": 42.6,
+   "w": 854,
+   "h": 1280,
+   "det": true,
+   "name": "ルーシー&レベッカ&ルシラー",
+   "v": 2
+  },
+  "https://i.mopix.cc/pI0ghq.jpg": {
+   "x": 71.4,
+   "y": 28.7,
+   "w": 1280,
+   "h": 720,
+   "det": true,
+   "name": "秧秧．玄翎",
+   "v": 2
+  },
+  "https://i.mopix.cc/B5K8b8.jpg": {
+   "x": 62.4,
+   "y": 31.7,
+   "w": 1280,
+   "h": 720,
+   "det": true,
+   "name": "穗穗",
+   "v": 2
+  },
+  "https://i.mopix.cc/weNdVz.jpg": {
+   "x": 90.0,
+   "y": 20.5,
+   "w": 680,
+   "h": 382,
+   "det": true,
+   "name": "清宵",
+   "v": 2
+  },
+  "https://i.mopix.cc/fgN03v.jpg": {
+   "x": 62.5,
+   "y": 29.4,
+   "w": 1280,
+   "h": 720,
+   "det": true,
+   "name": "景燃",
+   "v": 2
+  },
+  "https://i.mopix.cc/SVwg3P.jpg": {
+   "x": 63.2,
+   "y": 24.9,
+   "w": 1280,
+   "h": 719,
+   "det": true,
+   "name": "心",
+   "v": 2
+  },
+  "https://i.mopix.cc/s5hPam.jpg": {
+   "x": 62.5,
+   "y": 34.1,
+   "w": 1280,
+   "h": 719,
+   "det": true,
+   "name": "鎖暝",
+   "v": 2
+  },
+  "https://i.mopix.cc/PH8ghr.jpg": {
+   "x": 91.1,
+   "y": 21.8,
+   "w": 1280,
+   "h": 719,
+   "det": true,
+   "name": "リリー",
+   "v": 2
+  },
+  "https://i.ibb.co/60QDHHPB/HYcto-OCas-AAUmmy-resized-1.png": {
+   "x": 74.7,
+   "y": 29.7,
+   "w": 960,
+   "h": 1620,
+   "det": true,
+   "name": "秧秧・玄翎&穗穗&緋雪復刻",
+   "v": 2
+  },
+  "https://i.mopix.cc/RHBCjC.jpg": {
+   "x": 79.3,
+   "y": 22.5,
+   "w": 1280,
+   "h": 719,
+   "det": true,
+   "name": "アンナ",
    "v": 2
   }
  },
@@ -1769,9 +2219,315 @@
    "det": true,
    "name": "ヴァレサ復刻&シロネン復刻",
    "v": 2
+  },
+  "https://pbs.twimg.com/media/G-blMLpXMAAPNmR.jpg": {
+   "x": 48.5,
+   "y": 23.1,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "コロンビーナ",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/01/22/e5f370029d6e45ecc4e51427f7c164b5_2047444970886058009.jpg": {
+   "x": 79.2,
+   "y": 57.6,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "兹白",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/02/13/0a462af54a91f6a5fcb6a1d884cad245_1998948553019150990.jpg": {
+   "x": 57.4,
+   "y": 15.8,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "ファルカ",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/03/11/93a7419d864f13f2270f89924c0b8e4a_7397518726044578515.jpg": {
+   "x": 49.9,
+   "y": 21.9,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "スカーク復刻&エスコフィエ復刻",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/04/06/daa7021a27e0b565c48577edf05a1ece_2551284884487609917.jpg": {
+   "x": 55.9,
+   "y": 24.1,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "リンネア",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/04/22/0/964100e3fe6295fd0483e735b463a329_4365338839486256120.webp": {
+   "x": 42.8,
+   "y": 22.8,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "ラウマ復刻&ネフェル復刻",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/05/15/8c2fe2e9cbf65169b54d499ec2bb42fd_7520440180828628783.jpg": {
+   "x": 53.2,
+   "y": 23.0,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "ニコ",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/06/02/0/9ac9e23478b7656719b6795b0a8cd71b_3425170184116618980.jpeg": {
+   "x": 51.0,
+   "y": 24.7,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "ローエン",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/06/29/0/781da55472dc1186e3e8d2d93140cf70_7777178998231754007.jpeg": {
+   "x": 54.7,
+   "y": 30.8,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "サンドローネ",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/07/16/0/7ffc11a507b64fe3e2985ab283a571a9_5317296703043248121.jpeg": {
+   "x": 50.9,
+   "y": 23.6,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "コロンビーナ復刻&雷電将軍復刻",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/08/10/0/2886697955c25a097992a760d242f0b4_5998042542646910621.jpeg": {
+   "x": 44.8,
+   "y": 25.1,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "オデット",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/08/26/12e8ec8f8799a3f2daab6f8ab802918f_3020365450284400704.jpg": {
+   "x": 38.5,
+   "y": 20.1,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "フリンズ復刻&イネファ復刻",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/09/20/d893fa546294fbd561acdf3d1bcd3d67_4660126670995464673.png": {
+   "x": 52.7,
+   "y": 22.0,
+   "w": 1080,
+   "h": 533,
+   "det": true,
+   "name": "ヴェスナ&ヴォジャニーツァ",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/10/08/68758aadd6021891543c4b8259e0b999_1160471361709252361.jpg": {
+   "x": 49.9,
+   "y": 21.9,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "スカーク",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/10/30/7f2bd1fc0e725de26a2a146a7ef70bb2_715388470165993024.jpg": {
+   "x": 49.4,
+   "y": 20.8,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "ミティヤ",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/11/17/0/41f61be2ad9b89218cc21d3fd7ae1a4c_5769342423973818746.jpeg": {
+   "x": 79.3,
+   "y": 57.6,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "兹白復刻&リンネア復刻",
+   "v": 2
+  },
+  "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/9ca435e9a097c5f7726222b88f8e5ccd_1091326230492386308.jpg": {
+   "x": 47.2,
+   "y": 25.6,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "アナスターシャ&ダニカ",
+   "v": 2
   }
  },
  "endfield": {
+  "https://arknights-endfield.wikiru.jp/attach2/696D67_3236303132322E706E67.png": {
+   "x": 33.9,
+   "y": 35.8,
+   "w": 800,
+   "h": 450,
+   "det": true,
+   "name": "レーヴァテイン",
+   "v": 2
+  },
+  "https://arknights-endfield.wikiru.jp/attach2/696D67_3236303230372E706E67.png": {
+   "x": 28.7,
+   "y": 36.6,
+   "w": 800,
+   "h": 450,
+   "det": true,
+   "name": "ギルベルタ",
+   "v": 2
+  },
+  "https://arknights-endfield.wikiru.jp/attach2/696D67_3236303232342E6A7067.jpg": {
+   "x": 30.5,
+   "y": 40.9,
+   "w": 1600,
+   "h": 900,
+   "det": true,
+   "name": "イヴォンヌ",
+   "v": 2
+  },
+  "https://arknights-endfield.wikiru.jp/attach2/696D67_E6B0B4E381AEE794B3E38197E5AD902E6A7067.jpg": {
+   "x": 26.1,
+   "y": 38.8,
+   "w": 1600,
+   "h": 900,
+   "det": true,
+   "name": "タンタン",
+   "v": 2
+  },
+  "https://arknights-endfield.wikiru.jp/attach2/696D67_E382A6E383ABE38395E38391E383BCE383AB2E6A7067.jpg": {
+   "x": 30.8,
+   "y": 39.2,
+   "w": 1600,
+   "h": 900,
+   "det": true,
+   "name": "ロッシ",
+   "v": 2
+  },
+  "https://arknights-endfield.wikiru.jp/attach2/696D67_E698A5E99BB7E99FBFE3818DE38081E4B887E789A9E88ABDE590B9E3818F2E6A7067.jpg": {
+   "x": 28.2,
+   "y": 36.6,
+   "w": 1600,
+   "h": 900,
+   "det": true,
+   "name": "ゾアン・ファンイ",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/04/222404_kbeni.webp": {
+   "x": 38.1,
+   "y": 34.7,
+   "w": 1000,
+   "h": 563,
+   "det": true,
+   "name": "輝きの祝典",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/05/221355_dbpju.webp": {
+   "x": 25.9,
+   "y": 43.9,
+   "w": 1000,
+   "h": 562,
+   "det": true,
+   "name": "ミ・フ",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/05/221355_4n7kw.webp": {
+   "x": 30.9,
+   "y": 39.1,
+   "w": 1000,
+   "h": 560,
+   "det": true,
+   "name": "カミーユ",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/07/205629_2i6pf.webp": {
+   "x": 67.0,
+   "y": 27.1,
+   "w": 1000,
+   "h": 563,
+   "det": true,
+   "name": "オクギ",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/07/205634_wjyam.webp": {
+   "x": 79.8,
+   "y": 25.1,
+   "w": 1000,
+   "h": 563,
+   "det": true,
+   "name": "リーノ",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/03/135754_sbthe.webp": {
+   "x": 24.6,
+   "y": 41.7,
+   "w": 1000,
+   "h": 563,
+   "det": true,
+   "name": "ティフォロス",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/03/140048_p56ke.webp": {
+   "x": 29.3,
+   "y": 36.9,
+   "w": 1000,
+   "h": 563,
+   "det": true,
+   "name": "再現スカウト「超爆盛れカラフル」#1",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/07/140255_kdlzg.webp": {
+   "x": 26.5,
+   "y": 33.1,
+   "w": 1000,
+   "h": 563,
+   "det": true,
+   "name": "スー",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/01/234730_vgr9a.webp": {
+   "x": 28.1,
+   "y": 39.1,
+   "w": 1000,
+   "h": 563,
+   "det": true,
+   "name": "再現スカウト「#1」タンタン",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HWRdc-1bYAAoz5G.jpg": {
+   "x": 29.7,
+   "y": 31.3,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "ミンホ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HX27yyBbcAABpon.jpg": {
+   "x": 23.2,
+   "y": 41.0,
+   "w": 1200,
+   "h": 675,
+   "det": true,
+   "name": "ケーちゃん",
+   "v": 2
+  },
   "icons/banner_art/endfield-rossi-rerun.webp": {
    "x": 29.0,
    "y": 48.0,
@@ -1782,7 +2538,125 @@
    "v": 2
   }
  },
- "nte": {},
+ "nte": {
+  "https://appmedia.jp/wp-content/uploads/2026/04/163020_3xopn.webp": {
+   "x": 47.9,
+   "y": 41.1,
+   "w": 1000,
+   "h": 418,
+   "det": true,
+   "name": "ナナリ",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/04/100812_yx1l6.webp": {
+   "x": 66.0,
+   "y": 27.3,
+   "w": 1000,
+   "h": 563,
+   "det": true,
+   "name": "潯",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/05/221003_x6ys7.webp": {
+   "x": 24.1,
+   "y": 16.2,
+   "w": 1000,
+   "h": 553,
+   "det": true,
+   "name": "レクイエム",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/05/221403_qtlvo.webp": {
+   "x": 21.2,
+   "y": 18.0,
+   "w": 1000,
+   "h": 543,
+   "det": true,
+   "name": "カオス",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/07/101921_q8b4w.webp": {
+   "x": 65.7,
+   "y": 32.1,
+   "w": 1000,
+   "h": 505,
+   "det": true,
+   "name": "真紅",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/05/030207_5plcs.webp": {
+   "x": 71.9,
+   "y": 31.4,
+   "w": 1000,
+   "h": 505,
+   "det": true,
+   "name": "イロヒ",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/05/204720_tfbq2.webp": {
+   "x": 67.5,
+   "y": 31.0,
+   "w": 1000,
+   "h": 504,
+   "det": true,
+   "name": "残虹",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/09/102606_xs8po.webp": {
+   "x": 58.5,
+   "y": 53.2,
+   "w": 1000,
+   "h": 563,
+   "det": true,
+   "name": "リンコ",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/04/101315_42qt5.webp": {
+   "x": 63.4,
+   "y": 20.1,
+   "w": 1000,
+   "h": 563,
+   "det": true,
+   "name": "クロバネ",
+   "v": 2
+  },
+  "https://appmedia.jp/wp-content/uploads/2026/10/103735_jet49.webp": {
+   "x": 61.7,
+   "y": 26.4,
+   "w": 1000,
+   "h": 563,
+   "det": true,
+   "name": "明音凛",
+   "v": 2
+  },
+  "icons/banner_art/nte-elyms.webp": {
+   "x": 48.9,
+   "y": 23.2,
+   "w": 710,
+   "h": 399,
+   "det": true,
+   "name": "イェルム",
+   "v": 2
+  },
+  "https://files.catbox.moe/kgpgnq.webp": {
+   "x": 60.5,
+   "y": 24.4,
+   "w": 1920,
+   "h": 1080,
+   "det": true,
+   "name": "Exe（闇）",
+   "v": 2
+  },
+  "icons/banner_art/nte-nitsa.webp": {
+   "x": 76.2,
+   "y": 27.0,
+   "w": 1216,
+   "h": 684,
+   "det": true,
+   "name": "ニーシャ",
+   "v": 2
+  }
+ },
  "uma": {
   "https://pbs.twimg.com/media/EvcWGpeUcAIp83F.jpg": {
    "x": 13.8,
@@ -3467,13 +4341,328 @@
    "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
    "v": 2
   },
-  "https://pbs.twimg.com/media/Ha4EfQSbsAANJeV.jpg": {
-   "x": 53.9,
-   "y": 44.3,
+  "https://pbs.twimg.com/media/G9EGhLaaAAAZbDc.jpg": {
+   "x": 24.6,
+   "y": 50.3,
    "w": 1024,
    "h": 576,
    "det": true,
-   "name": "モーリス登場! プレミアム プリティーダービーガチャ",
+   "name": "ジェンティルドンナ リバイバルピックアップ プリティーダービーガチャ/オルフェーヴル リバイバルピックアップ プリティーダービーガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/G-HAf3XaEAA1ao_.jpg": {
+   "x": 25.0,
+   "y": 48.5,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/G-_qS35aQAA4AU1.jpg": {
+   "x": 25.6,
+   "y": 47.3,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・セレクトピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/G_zTkizbYAAFAt0.jpg": {
+   "x": 38.4,
+   "y": 46.6,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HBFivQ0bYAA74OP.jpg": {
+   "x": 27.0,
+   "y": 43.5,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "5th Anniv.セレクトピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HB5DpCOaQAEXUKI.jpg": {
+   "x": 57.9,
+   "y": 19.3,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "5th Anniv. サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HB5CvOVaAAELyjt.jpg": {
+   "x": 57.9,
+   "y": 43.4,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "5th Anniv. プレミアム プリティーダービーガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HDGStzpaMAAeRCY.jpg": {
+   "x": 17.6,
+   "y": 42.8,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HDvfZrxbIAA_eUg.jpg": {
+   "x": 22.4,
+   "y": 38.5,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・5th Anniv.セレクトピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HEoI1S_aIAAXORt.jpg": {
+   "x": 12.7,
+   "y": 44.1,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HFgyu0_bYAAGX9B.jpg": {
+   "x": 24.7,
+   "y": 48.2,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HGUSZusbkAAv-iw.jpg": {
+   "x": 25.3,
+   "y": 49.5,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・セレクトピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HHHx_Lua0AAegcu.jpg": {
+   "x": 10.5,
+   "y": 47.0,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HIAbYjvbQAAr2Ql.jpg": {
+   "x": 25.4,
+   "y": 45.9,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HIuxx3JbYAE64Vv.jpg": {
+   "x": 27.1,
+   "y": 49.1,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・セレクトピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HJdIOApaAAAw_Y4.jpg": {
+   "x": 38.3,
+   "y": 47.6,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HK0rNC1bMAAoUZk.jpg": {
+   "x": 25.8,
+   "y": 48.9,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・セレクトピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HL8xuWUacAA4iZ3.jpg": {
+   "x": 47.1,
+   "y": 29.9,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "新育成シナリオ開幕 サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HL8xZ1HbkAAGKMl.jpg": {
+   "x": 50.4,
+   "y": 42.4,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "新育成シナリオ開幕 プリティーダービーガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HM1bDbFbcAAy5YR.jpg": {
+   "x": 23.6,
+   "y": 45.3,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HNuEa37aEAAYWDg.jpg": {
+   "x": 26.2,
+   "y": 48.4,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・セレクトピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HOca5m4bMAA0CfT.jpg": {
+   "x": 37.4,
+   "y": 48.1,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HSd6TINasAAWO6K.jpg": {
+   "x": 24.9,
+   "y": 43.4,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・5.5th Anniv.セレクトピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HQdK0cdbAAA91vr.jpg": {
+   "x": 39.0,
+   "y": 26.0,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "5.5th Anniv. サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HQdKj8QbwAAZvNU.jpg": {
+   "x": 48.9,
+   "y": 43.8,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "5.5th Anniv. プレミアム プリティーダービーガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HRBNjCtaAAAdDTB.jpg": {
+   "x": 36.8,
+   "y": 49.3,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HR53NyebcAEo22N.jpg": {
+   "x": 25.2,
+   "y": 47.3,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HTbtZifbwAAWyH9.jpg": {
+   "x": 12.2,
+   "y": 49.0,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HUep37HbAAAWnZa.jpg": {
+   "x": 29.3,
+   "y": 47.0,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "「ピックアップ プリティーダービーガチャ・セレクトピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HVhm895aQAEqQQD.jpg": {
+   "x": 65.1,
+   "y": 23.0,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "新育成シナリオ開幕 サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HVhmpkqaoAAEiUn.jpg": {
+   "x": 52.3,
+   "y": 51.2,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "新育成シナリオ開幕 プリティーダービーガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HWu2ZetaMAAZNLx.jpg": {
+   "x": 23.1,
+   "y": 47.3,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HXNwXqHaUAA9NXU.jpg": {
+   "x": 31.5,
+   "y": 56.3,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "セレクトピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HXNwDbsaEAAL_1X.jpg": {
+   "x": 48.6,
+   "y": 47.0,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "デアリングタクト登場! プレミアム プリティーダービーガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HYV2NhrboAAzrTT.jpg": {
+   "x": 12.8,
+   "y": 46.0,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
+   "v": 2
+  },
+  "https://pbs.twimg.com/media/HamDMiobcAEUyrG.jpg": {
+   "x": 37.6,
+   "y": 48.1,
+   "w": 1024,
+   "h": 576,
+   "det": true,
+   "name": "ピックアップ プリティーダービーガチャ・ピックアップ サポートカードガチャ",
    "v": 2
   }
  },
@@ -4520,5 +5709,15 @@
    "v": 2
   }
  },
- "silverpalace": {}
+ "silverpalace": {
+  "https://appmedia.jp/wp-content/uploads/2026/12/140545_gbacz.webp": {
+   "x": 61.7,
+   "y": 29.3,
+   "w": 1000,
+   "h": 547,
+   "det": true,
+   "name": "シンデレラ",
+   "v": 2
+  }
+ }
 }

@@ -5,11 +5,11 @@
  "unit": "億G",
  "source": "https://game-i.daa.jp/?%E3%82%AC%E3%83%81%E3%83%A3%E5%88%86%E6%9E%90/%E9%B3%B4%E6%BD%AE",
  "banners_from": "game-i",
- "updated": "2026-12-31T17:54:09Z",
- "count": 29,
+ "updated": "2026-12-31T18:36:06Z",
+ "count": 46,
  "now": {
   "ios": 182,
-  "android": 39,
+  "android": 36,
   "month": 181,
   "next_add": 39662829,
   "ym": "2027/01",
@@ -155,14 +155,14 @@
     20,
     27
    ],
-   "agents": [
-    "Jiyan"
-   ],
-   "en": "Jiyan",
+   "bar": "#52e5e3",
    "icons": [
     "icons/faces/wuwa/2024-05-23-1a620b.webp"
    ],
-   "bar": "#52e5e3"
+   "agents": [
+    "Jiyan"
+   ],
+   "en": "Jiyan"
   },
   {
    "name": "吟霖",
@@ -201,14 +201,14 @@
     99,
     72
    ],
-   "agents": [
-    "Yinlin"
-   ],
-   "en": "Yinlin",
+   "bar": "#614c8a",
    "icons": [
     "icons/faces/wuwa/2024-06-06-f5c453.webp"
    ],
-   "bar": "#614c8a"
+   "agents": [
+    "Yinlin"
+   ],
+   "en": "Yinlin"
   },
   {
    "name": "今汐",
@@ -251,14 +251,14 @@
     118,
     74
    ],
-   "agents": [
-    "Jinhsi"
-   ],
-   "en": "Jinhsi",
+   "bar": "#2c96aa",
    "icons": [
     "icons/faces/wuwa/2024-06-28-810afa.webp"
    ],
-   "bar": "#2c96aa"
+   "agents": [
+    "Jinhsi"
+   ],
+   "en": "Jinhsi"
   },
   {
    "name": "長離",
@@ -300,14 +300,14 @@
     99,
     85
    ],
-   "agents": [
-    "Changli"
-   ],
-   "en": "Changli",
+   "bar": "#cba59a",
    "icons": [
     "icons/faces/wuwa/2024-07-22-35d494.webp"
    ],
-   "bar": "#cba59a"
+   "agents": [
+    "Changli"
+   ],
+   "en": "Changli"
   },
   {
    "name": "折枝",
@@ -349,14 +349,14 @@
     null,
     null
    ],
-   "agents": [
-    "Zhezhi"
-   ],
-   "en": "Zhezhi",
+   "bar": "#d39692",
    "icons": [
     "icons/faces/wuwa/2024-08-15-3aa805.webp"
    ],
-   "bar": "#d39692"
+   "agents": [
+    "Zhezhi"
+   ],
+   "en": "Zhezhi"
   },
   {
    "name": "相里要",
@@ -396,14 +396,14 @@
     null,
     null
    ],
-   "agents": [
-    "Xiangli Yao"
-   ],
-   "en": "Xiangli Yao",
+   "bar": "#85bae0",
    "icons": [
     "icons/faces/wuwa/2024-09-07-0cc42c.webp"
    ],
-   "bar": "#85bae0"
+   "agents": [
+    "Xiangli Yao"
+   ],
+   "en": "Xiangli Yao"
   },
   {
    "name": "ショアキーパー",
@@ -447,14 +447,14 @@
     163,
     157
    ],
-   "agents": [
-    "Shorekeeper"
-   ],
-   "en": "Shorekeeper",
+   "bar": "#3551a1",
    "icons": [
     "icons/faces/wuwa/2024-09-29-bbacf0.webp"
    ],
-   "bar": "#3551a1"
+   "agents": [
+    "Shorekeeper"
+   ],
+   "en": "Shorekeeper"
   },
   {
    "name": "忌炎復刻",
@@ -493,14 +493,14 @@
     null,
     197
    ],
-   "agents": [
-    "Jiyan"
-   ],
-   "en": "Jiyan",
+   "bar": "#07cecf",
    "icons": [
     "icons/faces/wuwa/2024-10-24-48541f.webp"
    ],
-   "bar": "#07cecf"
+   "agents": [
+    "Jiyan"
+   ],
+   "en": "Jiyan"
   },
   {
    "name": "ツバキ",
@@ -547,14 +547,14 @@
     104,
     100
    ],
-   "agents": [
-    "Camellya"
-   ],
-   "en": "Camellya",
+   "bar": "#9f4037",
    "icons": [
     "icons/faces/wuwa/2024-11-14-c43c7f.webp"
    ],
-   "bar": "#9f4037"
+   "agents": [
+    "Camellya"
+   ],
+   "en": "Camellya"
   },
   {
    "name": "吟霖復刻&相里要復刻",
@@ -593,14 +593,14 @@
     175,
     158
    ],
-   "agents": [
-    "Yinlin"
-   ],
-   "en": "Yinlin",
+   "bar": "#964156",
    "icons": [
     "icons/faces/wuwa/2024-12-12-b856e5.webp"
    ],
-   "bar": "#964156"
+   "agents": [
+    "Yinlin"
+   ],
+   "en": "Yinlin"
   },
   {
    "name": "カルロッタ&折枝復刻",
@@ -640,14 +640,14 @@
     69,
     51
    ],
-   "agents": [
-    "Carlotta"
-   ],
-   "en": "Carlotta",
+   "bar": "#906b46",
    "icons": [
     "icons/faces/wuwa/2025-01-02-e5d337.webp"
    ],
-   "bar": "#906b46"
+   "agents": [
+    "Carlotta"
+   ],
+   "en": "Carlotta"
   },
   {
    "name": "ロココ&今汐復刻",
@@ -686,14 +686,14 @@
     80,
     71
    ],
-   "agents": [
-    "Roccia"
-   ],
-   "en": "Roccia",
+   "bar": "#3342a3",
    "icons": [
     "icons/faces/wuwa/2025-01-23-f387fa.webp"
    ],
-   "bar": "#3342a3"
+   "agents": [
+    "Roccia"
+   ],
+   "en": "Roccia"
   },
   {
    "name": "フィービー",
@@ -733,14 +733,14 @@
     147,
     118
    ],
-   "agents": [
-    "Phoebe"
-   ],
-   "en": "Phoebe",
+   "bar": "#3b5e9b",
    "icons": [
     "icons/faces/wuwa/2025-02-13-4ab033.webp"
    ],
-   "bar": "#3b5e9b"
+   "agents": [
+    "Phoebe"
+   ],
+   "en": "Phoebe"
   },
   {
    "name": "ブラント&長離復刻",
@@ -779,14 +779,14 @@
     92,
     84
    ],
-   "agents": [
-    "Brant"
-   ],
-   "en": "Brant",
+   "bar": "#38599e",
    "icons": [
     "icons/faces/wuwa/2025-03-06-3e3b26.webp"
    ],
-   "bar": "#38599e"
+   "agents": [
+    "Brant"
+   ],
+   "en": "Brant"
   },
   {
    "name": "カンタレラ&ツバキ復刻",
@@ -826,14 +826,14 @@
     120,
     94
    ],
-   "agents": [
-    "Cantarella"
-   ],
-   "en": "Cantarella",
+   "bar": "#2353b3",
    "icons": [
     "icons/faces/wuwa/2025-03-27-2bed11.webp"
    ],
-   "bar": "#2353b3"
+   "agents": [
+    "Cantarella"
+   ],
+   "en": "Cantarella"
   },
   {
    "name": "ショアキーパー復刻",
@@ -863,14 +863,14 @@
     63,
     57
    ],
-   "agents": [
-    "Shorekeeper"
-   ],
-   "en": "Shorekeeper",
+   "bar": "#375f9f",
    "icons": [
     "icons/faces/wuwa/2025-04-17-7c5f23.webp"
    ],
-   "bar": "#375f9f"
+   "agents": [
+    "Shorekeeper"
+   ],
+   "en": "Shorekeeper"
   },
   {
    "name": "ザンニー",
@@ -912,14 +912,14 @@
     56,
     50
    ],
-   "agents": [
-    "Zani"
-   ],
-   "en": "Zani",
+   "bar": "#cec097",
    "icons": [
     "icons/faces/wuwa/2025-04-29-2b0d76.webp"
    ],
-   "bar": "#cec097"
+   "agents": [
+    "Zani"
+   ],
+   "en": "Zani"
   },
   {
    "name": "シャコンヌ",
@@ -958,14 +958,14 @@
     64,
     58
    ],
-   "agents": [
-    "Ciaccona"
-   ],
-   "en": "Ciaccona",
+   "bar": "#3a919c",
    "icons": [
     "icons/faces/wuwa/2025-05-22-b93e27.webp"
    ],
-   "bar": "#3a919c"
+   "agents": [
+    "Ciaccona"
+   ],
+   "en": "Ciaccona"
   },
   {
    "name": "カルテジア",
@@ -1004,14 +1004,14 @@
     91,
     64
    ],
-   "agents": [
-    "Cartethyia"
-   ],
-   "en": "Cartethyia",
+   "bar": "#80c3e5",
    "icons": [
     "icons/faces/wuwa/2025-06-12-22b106.webp"
    ],
-   "bar": "#80c3e5"
+   "agents": [
+    "Cartethyia"
+   ],
+   "en": "Cartethyia"
   },
   {
    "name": "ルパ",
@@ -1050,14 +1050,14 @@
     143,
     122
    ],
-   "agents": [
-    "Lupa"
-   ],
-   "en": "Lupa",
+   "bar": "#a24834",
    "icons": [
     "icons/faces/wuwa/2025-07-03-54d4ac.webp"
    ],
-   "bar": "#a24834"
+   "agents": [
+    "Lupa"
+   ],
+   "en": "Lupa"
   },
   {
    "name": "フローヴァ",
@@ -1097,14 +1097,14 @@
     114,
     102
    ],
-   "agents": [
-    "Phrolova"
-   ],
-   "en": "Phrolova",
+   "bar": "#a53e31",
    "icons": [
     "icons/faces/wuwa/2025-07-24-5e63b1.webp"
    ],
-   "bar": "#a53e31"
+   "agents": [
+    "Phrolova"
+   ],
+   "en": "Phrolova"
   },
   {
    "name": "カンタレラ復刻&ブラント復刻",
@@ -1136,14 +1136,14 @@
     129,
     111
    ],
-   "agents": [
-    "Cantarella"
-   ],
-   "en": "Cantarella",
+   "bar": "#2353b3",
    "icons": [
     "icons/faces/wuwa/2025-08-14-e5bb26.webp"
    ],
-   "bar": "#2353b3"
+   "agents": [
+    "Cantarella"
+   ],
+   "en": "Cantarella"
   },
   {
    "name": "オーガスタ",
@@ -1182,14 +1182,14 @@
     87,
     75
    ],
-   "agents": [
-    "Augusta"
-   ],
-   "en": "Augusta",
+   "bar": "#a44b33",
    "icons": [
     "icons/faces/wuwa/2025-08-28-ab5298.webp"
    ],
-   "bar": "#a44b33"
+   "agents": [
+    "Augusta"
+   ],
+   "en": "Augusta"
   },
   {
    "name": "ユーノ",
@@ -1229,14 +1229,14 @@
     103,
     98
    ],
-   "agents": [
-    "Iuno"
-   ],
-   "en": "Iuno",
+   "bar": "#1f71b7",
    "icons": [
     "icons/faces/wuwa/2025-09-17-e6469b.webp"
    ],
-   "bar": "#1f71b7"
+   "agents": [
+    "Iuno"
+   ],
+   "en": "Iuno"
   },
   {
    "name": "ガルブレーナ",
@@ -1276,14 +1276,14 @@
     125,
     110
    ],
-   "agents": [
-    "Galbrena"
-   ],
-   "en": "Galbrena",
+   "bar": "#2842ae",
    "icons": [
     "icons/faces/wuwa/2025-10-09-3a784c.webp"
    ],
-   "bar": "#2842ae"
+   "agents": [
+    "Galbrena"
+   ],
+   "en": "Galbrena"
   },
   {
    "name": "仇遠",
@@ -1322,14 +1322,14 @@
     108,
     81
    ],
-   "agents": [
-    "Qiuyuan"
-   ],
-   "en": "Qiuyuan",
+   "bar": "#93b5cf",
    "icons": [
     "icons/faces/wuwa/2025-10-30-c55a5b.webp"
    ],
-   "bar": "#93b5cf"
+   "agents": [
+    "Qiuyuan"
+   ],
+   "en": "Qiuyuan"
   },
   {
    "name": "千咲",
@@ -1369,14 +1369,14 @@
     74,
     57
    ],
-   "agents": [
-    "Chisa"
-   ],
-   "en": "Chisa",
+   "bar": "#8faad6",
    "icons": [
     "icons/faces/wuwa/2025-11-20-a4a1e8.webp"
    ],
-   "bar": "#8faad6"
+   "agents": [
+    "Chisa"
+   ],
+   "en": "Chisa"
   },
   {
    "name": "フローヴァ&カンタレラ復刻",
@@ -1408,14 +1408,14 @@
     88,
     79
    ],
-   "agents": [
-    "Phrolova"
-   ],
-   "en": "Phrolova",
+   "bar": "#a14035",
    "icons": [
     "icons/faces/wuwa/2025-12-11-7ccffa.webp"
    ],
-   "bar": "#a14035"
+   "agents": [
+    "Phrolova"
+   ],
+   "en": "Phrolova"
   },
   {
    "name": "リンネー&カルテジア&シャコンヌ",
@@ -1455,15 +1455,805 @@
     77,
     69
    ],
+   "bar": "#372aac",
+   "icons": [
+    "icons/faces/overrides/ba13613f.webp"
+   ],
    "agents": [
     "Lynae"
    ],
    "en": "Lynae",
-   "icons": [
-    "icons/faces/overrides/ba13613f.webp"
+   "accent": "#70f3ff"
+  },
+  {
+   "name": "モーニエ",
+   "start": "2026-01-15",
+   "end": "2026-02-04",
+   "rev": 5.02,
+   "yrank": 5,
+   "ytot": 17,
+   "cum": 11,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "モーニエ\n2025年へ",
+   "banner_img": "https://i.mopix.cc/XlW1yn.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    69,
+    7,
+    12,
+    21,
+    29,
+    51,
+    60,
+    71,
+    86,
+    82,
+    86,
+    93,
+    94,
+    101,
+    99,
+    118,
+    111,
+    110,
+    78,
+    92,
+    93
    ],
-   "accent": "#70f3ff",
-   "bar": "#372aac"
+   "bar": "#3657a0",
+   "icons": [
+    "icons/faces/wuwa/2026-01-15-30021a.webp"
+   ],
+   "agents": [
+    "Mornye"
+   ],
+   "en": "Mornye"
+  },
+  {
+   "name": "エイメス",
+   "start": "2026-02-05",
+   "end": "2026-02-26",
+   "rev": 10.98,
+   "yrank": 1,
+   "ytot": 17,
+   "cum": 1,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/YaWroI.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    76,
+    1,
+    5,
+    14,
+    20,
+    24,
+    30,
+    30,
+    49,
+    55,
+    58,
+    60,
+    57,
+    57,
+    69,
+    79,
+    68,
+    77,
+    61,
+    58,
+    53,
+    45
+   ],
+   "bar": "#3246a4",
+   "icons": [
+    "icons/faces/wuwa/2026-02-05-01b739.webp"
+   ],
+   "agents": [
+    "Aemeath"
+   ],
+   "en": "Aemeath"
+  },
+  {
+   "name": "リューク・ヘルセン",
+   "start": "2026-02-26",
+   "end": "2026-03-18",
+   "rev": 3.85,
+   "yrank": 9,
+   "ytot": 17,
+   "cum": 17,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/LYaAaB.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    45,
+    18,
+    34,
+    85,
+    79,
+    87,
+    87,
+    128,
+    128,
+    113,
+    97,
+    74,
+    111,
+    85,
+    124,
+    161,
+    145,
+    139,
+    137,
+    32,
+    63
+   ],
+   "bar": "#178dbf",
+   "icons": [
+    "icons/faces/wuwa/2026-02-26-95fc9b.webp"
+   ],
+   "agents": [
+    "Luuk Herssen"
+   ],
+   "en": "Luuk Herssen"
+  },
+  {
+   "name": "シグリカ",
+   "start": "2026-03-19",
+   "end": "2026-04-09",
+   "rev": 2.52,
+   "yrank": 13,
+   "ytot": 17,
+   "cum": 32,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/kRp8lQ.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    72,
+    28,
+    45,
+    73,
+    106,
+    125,
+    159,
+    154,
+    176,
+    null,
+    null,
+    198,
+    null,
+    190,
+    147,
+    171,
+    198,
+    null,
+    199,
+    177,
+    135,
+    111
+   ],
+   "bar": "#eaa14d",
+   "icons": [
+    "icons/faces/wuwa/2026-03-19-55323e.webp"
+   ],
+   "agents": [
+    "Sigrika"
+   ],
+   "en": "Sigrika"
+  },
+  {
+   "name": "リンネー復刻&ザンニー復刻&フィービー復刻",
+   "start": "2026-04-09",
+   "end": "2026-04-29",
+   "rev": 1.88,
+   "yrank": 15,
+   "ytot": 17,
+   "cum": 39,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/Uim02C.jpg",
+   "rerun": true,
+   "ongoing": false,
+   "rank_series": [
+    111,
+    46,
+    65,
+    89,
+    135,
+    164,
+    191,
+    185,
+    null,
+    null,
+    170,
+    167,
+    190,
+    189,
+    null,
+    null,
+    null,
+    196,
+    159,
+    153,
+    134
+   ],
+   "bar": "#372aac",
+   "icons": [
+    "icons/faces/overrides/6819702f.webp"
+   ],
+   "agents": [
+    "Lynae"
+   ],
+   "en": "Lynae",
+   "accent": "#70f3ff"
+  },
+  {
+   "name": "緋雪",
+   "start": "2026-04-30",
+   "end": "2026-05-21",
+   "rev": 5.63,
+   "yrank": 3,
+   "ytot": 17,
+   "cum": 6,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/C2UOMU.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    120,
+    10,
+    24,
+    27,
+    41,
+    47,
+    53,
+    55,
+    65,
+    65,
+    70,
+    70,
+    75,
+    84,
+    90,
+    100,
+    105,
+    96,
+    89,
+    86,
+    82,
+    72
+   ],
+   "bar": "#8e9cd7",
+   "icons": [
+    "icons/faces/wuwa/2026-04-30-f1c782.webp"
+   ],
+   "agents": [
+    "Hiyuki"
+   ],
+   "en": "Hiyuki"
+  },
+  {
+   "name": "ダーニャ",
+   "start": "2026-05-21",
+   "end": "2026-06-07",
+   "rev": 4.06,
+   "yrank": 8,
+   "ytot": 17,
+   "cum": 16,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/Hk7KNj.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    72,
+    8,
+    13,
+    25,
+    43,
+    55,
+    68,
+    86,
+    109,
+    107,
+    104,
+    103,
+    72,
+    87,
+    99,
+    105,
+    107,
+    92
+   ],
+   "bar": "#3248a4",
+   "icons": [
+    "icons/faces/wuwa/2026-05-21-fe2777.webp"
+   ],
+   "agents": [
+    "Denia"
+   ],
+   "en": "Denia"
+  },
+  {
+   "name": "ルーシー&レベッカ&ルシラー",
+   "start": "2026-06-08",
+   "end": "2026-07-09",
+   "rev": 6.9,
+   "yrank": 2,
+   "ytot": 17,
+   "cum": 3,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/OforYt.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    77,
+    10,
+    14,
+    21,
+    42,
+    69,
+    13,
+    20,
+    27,
+    41,
+    52,
+    47,
+    55,
+    65,
+    77,
+    87,
+    99,
+    112,
+    111,
+    132,
+    109,
+    112,
+    121,
+    137,
+    86,
+    95,
+    114,
+    112,
+    105,
+    101,
+    88,
+    78
+   ],
+   "bar": "#415a95",
+   "icons": [
+    "icons/faces/overrides/919cc76c.webp",
+    "icons/faces/overrides/919cc76c-1.webp",
+    "icons/faces/overrides/919cc76c-2.webp"
+   ],
+   "agents": [
+    "Lucy",
+    "Rebecca",
+    "Lucilla"
+   ],
+   "en": "Lucy & Rebecca & Lucilla",
+   "accent": "#457aba"
+  },
+  {
+   "name": "秧秧．玄翎",
+   "start": "2026-07-10",
+   "end": "2026-07-30",
+   "rev": 5.0,
+   "yrank": 6,
+   "ytot": 17,
+   "cum": 12,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/pI0ghq.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    57,
+    10,
+    11,
+    20,
+    33,
+    57,
+    69,
+    83,
+    104,
+    119,
+    114,
+    121,
+    136,
+    157,
+    180,
+    143,
+    139,
+    136,
+    127,
+    127,
+    102
+   ],
+   "bar": "#83c7e2",
+   "icons": [
+    "icons/faces/wuwa/2026-07-10-8abe5a.webp"
+   ],
+   "agents": [
+    "Yangyang: Xuanling"
+   ],
+   "en": "Yangyang: Xuanling"
+  },
+  {
+   "name": "穗穗",
+   "start": "2026-07-30",
+   "end": "2026-08-19",
+   "rev": 4.82,
+   "yrank": 7,
+   "ytot": 17,
+   "cum": 13,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/B5K8b8.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    102,
+    13,
+    22,
+    34,
+    51,
+    72,
+    91,
+    116,
+    134,
+    137,
+    123,
+    133,
+    135,
+    134,
+    136,
+    147,
+    146,
+    157,
+    125,
+    122,
+    110
+   ],
+   "bar": "#ecd779",
+   "icons": [
+    "icons/faces/wuwa/2026-07-30-f25a28.webp"
+   ],
+   "agents": [
+    "Suisui"
+   ],
+   "en": "Suisui"
+  },
+  {
+   "name": "清宵",
+   "start": "2026-08-20",
+   "end": "2026-09-10",
+   "rev": 3.76,
+   "yrank": 10,
+   "ytot": 17,
+   "cum": 19,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/weNdVz.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    102,
+    17,
+    21,
+    43,
+    72,
+    96,
+    105,
+    122,
+    163,
+    169,
+    175,
+    192,
+    189,
+    127,
+    145,
+    170,
+    173,
+    178,
+    153,
+    165,
+    152,
+    157
+   ],
+   "bar": "#7ed4e7",
+   "icons": [
+    "icons/faces/wuwa/2026-08-20-4e4f9c.webp"
+   ],
+   "agents": [
+    "Qingxiao"
+   ],
+   "en": "Qingxiao"
+  },
+  {
+   "name": "景燃",
+   "start": "2026-09-10",
+   "end": "2026-09-29",
+   "rev": 2.44,
+   "yrank": 14,
+   "ytot": 17,
+   "cum": 34,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/fgN03v.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    157,
+    17,
+    33,
+    66,
+    90,
+    117,
+    136,
+    164,
+    188,
+    null,
+    193,
+    167,
+    181,
+    194,
+    197,
+    null,
+    null,
+    200,
+    172,
+    158
+   ],
+   "bar": "#3e7598",
+   "icons": [
+    "icons/faces/wuwa/2026-09-10-f8f8d0.webp"
+   ],
+   "agents": [
+    "Jingran"
+   ],
+   "en": "Jingran"
+  },
+  {
+   "name": "心",
+   "start": "2026-09-30",
+   "end": "2026-10-22",
+   "rev": 5.53,
+   "yrank": 4,
+   "ytot": 17,
+   "cum": 7,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/SVwg3P.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    130,
+    14,
+    17,
+    24,
+    44,
+    59,
+    68,
+    83,
+    97,
+    115,
+    126,
+    126,
+    116,
+    123,
+    121,
+    139,
+    129,
+    133,
+    148,
+    147,
+    148,
+    123,
+    97
+   ],
+   "bar": "#f6c56f",
+   "icons": [
+    "icons/faces/wuwa/2026-09-30-d4b99a.webp"
+   ],
+   "agents": [
+    "Hsin"
+   ],
+   "en": "Hsin"
+  },
+  {
+   "name": "鎖暝",
+   "start": "2026-10-22",
+   "end": "2026-11-11",
+   "rev": 3.75,
+   "yrank": 11,
+   "ytot": 17,
+   "cum": 20,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/s5hPam.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    97,
+    11,
+    17,
+    44,
+    73,
+    97,
+    134,
+    153,
+    178,
+    176,
+    null,
+    100,
+    122,
+    120,
+    171,
+    177,
+    null,
+    151,
+    127,
+    128,
+    76
+   ],
+   "bar": "#a63032",
+   "icons": [
+    "icons/faces/wuwa/2026-10-22-9ced38.webp"
+   ],
+   "agents": [
+    "Suoming"
+   ],
+   "en": "Suoming"
+  },
+  {
+   "name": "リリー",
+   "start": "2026-11-12",
+   "end": "2026-12-03",
+   "rev": 2.64,
+   "yrank": 12,
+   "ytot": 17,
+   "cum": 29,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/PH8ghr.jpg",
+   "rerun": false,
+   "ongoing": false,
+   "rank_series": [
+    80,
+    17,
+    25,
+    65,
+    95,
+    113,
+    160,
+    195,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    150,
+    158
+   ],
+   "bar": "#958dd8",
+   "icons": [
+    "icons/faces/wuwa/2026-11-12-539663.webp"
+   ],
+   "agents": [
+    "Lily"
+   ],
+   "en": "Lily"
+  },
+  {
+   "name": "秧秧・玄翎&穗穗&緋雪復刻",
+   "start": "2026-12-03",
+   "end": "2026-12-21",
+   "rev": 1.34,
+   "yrank": 17,
+   "ytot": 17,
+   "cum": 44,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.ibb.co/60QDHHPB/HYcto-OCas-AAUmmy-resized-1.png",
+   "rerun": true,
+   "ongoing": false,
+   "rank_series": [
+    158,
+    75,
+    92,
+    153,
+    155,
+    192,
+    null,
+    null,
+    null,
+    null,
+    null,
+    190,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    183
+   ],
+   "bar": "#e8d47d",
+   "icons": [
+    "icons/faces/wuwa/2026-12-03-68959f.webp"
+   ],
+   "agents": [
+    "Yangyang: Xuanling"
+   ],
+   "en": "Yangyang: Xuanling"
+  },
+  {
+   "name": "アンナ",
+   "start": "2026-12-22",
+   "end": "2027-01-14",
+   "rev": 1.77,
+   "yrank": 16,
+   "ytot": 17,
+   "cum": 40,
+   "cumtot": 46,
+   "year": 2026,
+   "related": "",
+   "banner_img": "https://i.mopix.cc/RHBCjC.jpg",
+   "rerun": false,
+   "ongoing": true,
+   "rank_series": [
+    166,
+    24,
+    45,
+    87,
+    113,
+    137,
+    154,
+    174,
+    174,
+    159,
+    181
+   ],
+   "bar": "#a9382d",
+   "icons": [
+    "icons/faces/wuwa/2026-12-22-e55e1a.webp"
+   ],
+   "agents": [
+    "Anna"
+   ],
+   "en": "Anna"
   }
  ]
 }
