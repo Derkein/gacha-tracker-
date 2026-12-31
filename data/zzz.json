@@ -1508,7 +1508,8 @@
    ],
    "accent": "#65dcc9",
    "bar": "#e3828a",
-   "rev_cloud": 1.25
+   "rev_cloud": 0.631,
+   "rev_cloud_gi": 1.25
   },
   {
    "name": "南宮羽",
@@ -1557,7 +1558,8 @@
    ],
    "accent": "#57ddca",
    "bar": "#e77eb8",
-   "rev_cloud": 0.619
+   "rev_cloud": 1.238,
+   "rev_cloud_gi": 0.619
   },
   {
    "name": "シーシィア",

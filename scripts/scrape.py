@@ -666,6 +666,31 @@ def cloud_app(tag):
     return {**c, "monthly": dict(sorted(m.items()))} if m else None
 
 
+# A wrong date typed into game-i's cloud page (its entries are password-protected, so only their
+# author can correct them). The first banner's end was entered as the NEXT one's, so game-i halves
+# every day of the next banner's run between the two: the next banner's published figure is one
+# half and the other half sits in the first's. Undone only while the wrong end date is still there.
+CLOUD_WRONG_END = {
+    "zzz": [{"start": "2026-03-04", "wrong_end": "2026-04-15", "next": "2026-03-24"}],   # Aria / Nangong Yu
+}
+
+
+def _undo_wrong_end(tag, rows):
+    for w in CLOUD_WRONG_END.get(tag, []):
+        a = [r for r in rows if r["start"] == w["start"] and r["end"] == w["wrong_end"]]
+        b = [r for r in rows if r["start"] == w["next"] and r["end"] <= w["wrong_end"]]
+        if len(a) != 1 or len(b) != 1 or a[0].get("_unfigured") or b[0].get("_unfigured"):
+            continue
+        a, b = a[0], b[0]
+        half = b["rev"]
+        if not 0 < half < a["rev"]:
+            continue
+        for r, v in ((a, a["rev"] - half), (b, b["rev"] + half)):
+            r["_gi"], r["rev"] = r["rev"], round(v, 4)
+        print(f"[{tag}] cloud app: wrong end date undone, {a['name']} {a['_gi']} -> {a['rev']}, "
+              f"{b['name']} {b['_gi']} -> {b['rev']}")
+
+
 def _cloud_page(apid):
     """The cloud app's own ガチャ分析 page, or None while nobody has entered its banners: game-i then
     sends the same link to the empty entry form."""
@@ -691,16 +716,16 @@ def cloud_banners(tag, banners):
                 rows += parse_banners(fetch(page_url(page, y)), y)
             if not rows:
                 raise ValueError("no banners read")
+            _undo_wrong_end(tag, rows)
     except Exception as e:
         print(f"[{tag}] cloud app banners failed (non-fatal), keeping the stored figures: {e}", file=sys.stderr)
         try:
             old = json.loads((DATA / f"{tag}.json").read_text(encoding="utf-8"))["banners"]
         except (OSError, ValueError, KeyError):
             return
-        had = {(b["start"], b["name"]): b["rev_cloud"] for b in old if "rev_cloud" in b}
+        had = {(b["start"], b["name"]): {k: b[k] for k in ("rev_cloud", "rev_cloud_gi") if k in b} for b in old}
         for b in banners:
-            if (b["start"], b["name"]) in had:
-                b["rev_cloud"] = had[b["start"], b["name"]]
+            b.update(had.get((b["start"], b["name"]), {}))
         return
     n, spare = 0, []
     for r in rows:
@@ -716,6 +741,8 @@ def cloud_banners(tag, banners):
             spare.append(f"{r['start']} {r['name']}")
             continue
         hit["rev_cloud"] = r["rev"]
+        if "_gi" in r:
+            hit["rev_cloud_gi"] = r["_gi"]          # what game-i shows, before the correction
         n += 1
     print(f"[{tag}] cloud app: game-i figure on {n} banner(s)" + (f"; not matched: {spare}" if spare else ""))
 

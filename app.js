@@ -5593,12 +5593,19 @@ function cloudLine(b){
   if(x.before) return `<p class="bm-note bm-both"><b>No cloud app yet.</b> ${esc(gameName())}'s cloud app in China (${nm}) came out on ${esc(per(x.c.released))}, after this banner.</p>`;
   return `<p class="bm-note bm-both"><b>${cloudIn()?"Cloud app included":"With the cloud app"}:</b> main app ${fmtUSD(x.main)} + ${nm} ${cvc(x.total, fmtUSD)} = <b>${fmtUSD(x.main+x.total)}</b>. ${esc(gameName())}'s cloud version is a separate app on China's App&nbsp;Store, so Qimai counts it apart. ${cloudIn() ? "Every figure on this tab <b>includes</b> it." : "The figures on this tab are the <b>main app only</b>."}${late} ${cloudSwitch(cloudIn())}</p>`;
 }
+// a cloud figure this site corrects (scrape.py CLOUD_WRONG_END): what game-i shows, and why it's off
+function cloudFixText(b){
+  const o=state.data.banners.find(x=>x!==b && x.rev_cloud_gi), v=jpCloudPart(b), nm=x=>esc(cmpDisp(x));
+  const [first,next]=!o ? [] : b.start<o.start ? [b,o] : [o,b];
+  return `<b>Corrected here:</b> game-i's cloud page shows ${G(v*b.rev_cloud_gi/b.rev_cloud)}`
+    + (o ? `, because ${nm(first)}'s end date was entered there as ${nm(next)}'s, so it splits ${nm(next)}'s days between the two. That half is moved back to ${nm(next)}; the two together stay the same. Approximate, and dropped once the date is fixed on game-i.` : ".");
+}
 // and Japan (game-i): its own figure for this banner on the cloud app, where it has one
 function jpCloudLine(b){
   const c=state.data && state.data.cloud_app; if(!c || !b || b._synthetic || b.end<c.released) return "";
   if(!(b.rev_cloud>0)) return `<p class="bm-note bm-both"><b>Main app only.</b> ${esc(gameName())} also has a cloud app in Japan (${esc(c.name)}), but game-i has no figure for this banner on it. The cloud app's monthly totals are in <b>by Month</b>.</p>`;
   if(jpIn()){ const v=jpCloudPart(b);
-    return `<p class="bm-note bm-both"><b>Cloud app included:</b> main app ${G(b.rev-v)} + ${esc(c.name)} ${cvc(v, G)} = <b>${G(b.rev)}</b>. Both are game-i's own figures for this banner; it analyses the cloud app as a separate app. ${cloudSwitch(true)}</p>`; }
+    return `<p class="bm-note bm-both"><b>Cloud app included:</b> main app ${G(b.rev-v)} + ${esc(c.name)} ${cvc(v, G)} = <b>${G(b.rev)}</b>. ${b.rev_cloud_gi ? cloudFixText(b) : "Both are game-i's own figures for this banner; it analyses the cloud app as a separate app."} ${cloudSwitch(true)}</p>`; }
   return `<p class="bm-note bm-both"><b>Main app only.</b> ${esc(gameName())} also has a cloud app in Japan (${esc(c.name)}), which game-i counts apart. ${cloudSwitch(false)}</p>`;
 }
 function bannerQimaiView(b){
@@ -5767,7 +5774,7 @@ function openBanner(b, keepStack){
       : `<p class="bm-note bm-recon">game-i publishes one figure per banner: its estimate of what the banner earned from mobile gacha <b>in Japan</b>, in its own "G" unit (1億G ≈ ¥100 million). It is the only per-banner revenue anyone publishes, which is why the other tabs lean on its shape.</p>`}
     <div class="bm-headline">
       <span><span class="l">Est. revenue${b.ongoing?" so far":""}</span><div class="v">${state.data.awaiting_gamei && !(b.rev>0) ? "Waiting for game-i" : cvEq(b.rev, jpCloudPart(b), G)}</div></span>
-      <span class="sub">Japan · mobile only · ${b.simulated?"simulated until game-i publishes its figure":extraNote(b)?"game-i's estimate, split with the rerun it includes":jpCloudPart(b)>0?"game-i's own estimates, main app + cloud app":"game-i's own estimate"}${usdOn()?` · yen at ${esc(fxLine())}`:""}</span></div>
+      <span class="sub">Japan · mobile only · ${b.simulated?"simulated until game-i publishes its figure":extraNote(b)?"game-i's estimate, split with the rerun it includes":jpCloudPart(b)>0?(b.rev_cloud_gi?"game-i's estimates, cloud app corrected here":"game-i's own estimates, main app + cloud app"):"game-i's own estimate"}${usdOn()?` · yen at ${esc(fxLine())}`:""}</span></div>
     ${b.simulated?`<p class="bm-note bm-warn"><b>Simulated.</b> ${esc(SIM_TIP)}</p>`:""}
     ${extraNote(b)?`<p class="bm-note bm-warn"><b>${b.extra?"Rerun not listed by game-i.":"Split with a rerun."}</b> ${esc(extraNote(b))}</p>`:""}
     ${webStoreNote(b)}
@@ -7261,7 +7268,7 @@ function cloudNote(show){
   el.hidden=!(show && (c || j)); if(el.hidden) return;
   const jt=j ? Object.values(j.monthly).reduce((a,v)=>a+v,0) : 0;
   el.innerHTML = `<b>Cloud app included <span class="cloudkey" aria-hidden="true"></span></b> — the light part of a bar, and every figure reads <b>main app + cloud = total</b>. `
-    + (j ? `<b>Japan:</b> ${esc(j.name)}, out since ${esc(per(j.released))}, <b>${G(jt)}</b> so far. ${state.data.banners.some(b=>b.rev_cloud>0) ? "Banners and months are both game-i's own figures; a banner it has no cloud figure for shows the main app only." : "game-i has no figure per banner for it yet, so it counts in the <b>monthly</b> totals only."} ` : "")
+    + (j ? `<b>Japan:</b> ${esc(j.name)}, out since ${esc(per(j.released))}, <b>${G(jt)}</b> so far. ${state.data.banners.some(b=>b.rev_cloud>0) ? "Banners and months are both game-i's own figures"+(state.data.banners.some(b=>b.rev_cloud_gi)?" (two banners corrected for a wrong date there, see their windows)":"")+"; a banner it has no cloud figure for shows the main app only." : "game-i has no figure per banner for it yet, so it counts in the <b>monthly</b> totals only."} ` : "")
     + (c ? `<b>China:</b> ${esc(c.name)}, out since ${esc(per(c.released))}, <b>${fmtUSD(cloudSum(()=>true))}</b> so far, from Qimai's daily figures. ` : "")
     + `Banners from before then have none, so they compare a little lower than newer ones. More in <b>How these numbers work → Qimai</b>.`;
 }
