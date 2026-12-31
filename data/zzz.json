@@ -1507,7 +1507,8 @@
     "Aria"
    ],
    "accent": "#65dcc9",
-   "bar": "#e3828a"
+   "bar": "#e3828a",
+   "rev_cloud": 1.25
   },
   {
    "name": "南宮羽",
@@ -1555,7 +1556,8 @@
     "Nangong Yu"
    ],
    "accent": "#57ddca",
-   "bar": "#e77eb8"
+   "bar": "#e77eb8",
+   "rev_cloud": 0.619
   },
   {
    "name": "シーシィア",
@@ -1601,7 +1603,8 @@
     "Cissia"
    ],
    "accent": "#da3674",
-   "bar": "#eccb79"
+   "bar": "#eccb79",
+   "rev_cloud": 0.6542
   },
   {
    "name": "プロメイア",
@@ -1648,7 +1651,8 @@
     "Promeia"
    ],
    "accent": "#9c69ff",
-   "bar": "#3a419c"
+   "bar": "#3a419c",
+   "rev_cloud": 0.7474
   },
   {
    "name": "スターライト・ビリー",
@@ -1694,7 +1698,8 @@
     "Starlight - Billy"
    ],
    "accent": "#c94b3d",
-   "bar": "#c70f12"
+   "bar": "#c70f12",
+   "rev_cloud": 0.4764
   },
   {
    "name": "ヴェリナ",
@@ -1741,7 +1746,8 @@
     "Velina"
    ],
    "accent": "#e8e7ea",
-   "bar": "#d9bd8c"
+   "bar": "#d9bd8c",
+   "rev_cloud": 1.07
   },
   {
    "name": "ノルムー",
@@ -1787,7 +1793,8 @@
     "Norma"
    ],
    "accent": "#e8e7ea",
-   "bar": "#e1c184"
+   "bar": "#e1c184",
+   "rev_cloud": 0.9173
   },
   {
    "name": "レミエール",
@@ -1854,7 +1861,8 @@
     "Remielle"
    ],
    "accent": "#e8e7ea",
-   "bar": "#e58090"
+   "bar": "#e58090",
+   "rev_cloud": 2.61
   },
   {
    "name": "シグリッド",
@@ -1900,7 +1908,8 @@
     "Sigrid"
    ],
    "accent": "#e8e7ea",
-   "bar": "#b22447"
+   "bar": "#b22447",
+   "rev_cloud": 0.6284
   },
   {
    "name": "クラレッタ",
@@ -1947,7 +1956,8 @@
     "Claret"
    ],
    "accent": "#e8e7ea",
-   "bar": "#fa1700"
+   "bar": "#fa1700",
+   "rev_cloud": 0.6969
   },
   {
    "name": "ロクシー",
@@ -1993,7 +2003,8 @@
     "Roxy"
    ],
    "accent": "#e8e7ea",
-   "bar": "#3a449d"
+   "bar": "#3a449d",
+   "rev_cloud": 0.5816
   },
   {
    "name": "フィオニー",
@@ -2040,7 +2051,8 @@
     "Phoenix"
    ],
    "accent": "#e8e7ea",
-   "bar": "#e84012"
+   "bar": "#e84012",
+   "rev_cloud": 1.0
   },
   {
    "name": "セヴェリアン",
@@ -2087,7 +2099,8 @@
     "Severian"
    ],
    "accent": "#e8e7ea",
-   "bar": "#334ca3"
+   "bar": "#334ca3",
+   "rev_cloud": 0.5458
   },
   {
    "name": "サンブリンガー",
@@ -2146,7 +2159,8 @@
    ],
    "accent": "#e8e7ea",
    "en": "Sunbringer & Robin",
-   "bar": "#8a8cdb"
+   "bar": "#8a8cdb",
+   "rev_cloud": 0.8068
   }
  ]
 }

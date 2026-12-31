@@ -666,6 +666,60 @@ def cloud_app(tag):
     return {**c, "monthly": dict(sorted(m.items()))} if m else None
 
 
+def _cloud_page(apid):
+    """The cloud app's own ガチャ分析 page, or None while nobody has entered its banners: game-i then
+    sends the same link to the empty entry form."""
+    req = urllib.request.Request(BASE + f"?cmd=app_gacha&apid={apid}", headers=UA)
+    with urllib.request.urlopen(req, timeout=30) as r:
+        q = urllib.parse.unquote(urllib.parse.urlparse(r.geturl()).query).split("&")[0]
+    return q if q.startswith("ガチャ分析/") else None
+
+
+def cloud_banners(tag, banners):
+    """Put game-i's own figure for the cloud app on each banner (rev_cloud, 億G), from the cloud
+    app's ガチャ分析 page. A banner game-i has no cloud figure for gets none: nothing is estimated.
+    If the page can't be read, the figures already on disk are kept."""
+    c = CLOUD_JP.get(tag)
+    if not c:
+        return
+    key = lambda b: _HEAD_STRIP.sub("", b["name"])
+    day = lambda b: date.fromisoformat(b["start"])
+    try:
+        page, rows = _cloud_page(c["apid"]), []
+        if page:
+            for y in range(int(c["released"][:4]), _jst_now().year + 1):
+                rows += parse_banners(fetch(page_url(page, y)), y)
+            if not rows:
+                raise ValueError("no banners read")
+    except Exception as e:
+        print(f"[{tag}] cloud app banners failed (non-fatal), keeping the stored figures: {e}", file=sys.stderr)
+        try:
+            old = json.loads((DATA / f"{tag}.json").read_text(encoding="utf-8"))["banners"]
+        except (OSError, ValueError, KeyError):
+            return
+        had = {(b["start"], b["name"]): b["rev_cloud"] for b in old if "rev_cloud" in b}
+        for b in banners:
+            if (b["start"], b["name"]) in had:
+                b["rev_cloud"] = had[b["start"], b["name"]]
+        return
+    n, spare = 0, []
+    for r in rows:
+        if r.get("_unfigured"):
+            continue
+        # the same banner: same name, opening within 10 days (people type these in by hand);
+        # else the only one that opened that very day
+        near = sorted((b for b in banners if key(b) == key(r) and abs((day(b) - day(r)).days) <= 10),
+                      key=lambda b: abs((day(b) - day(r)).days))
+        same = [b for b in banners if b["start"] == r["start"]]
+        hit = near[0] if near else same[0] if len(same) == 1 else None
+        if hit is None or "rev_cloud" in hit:
+            spare.append(f"{r['start']} {r['name']}")
+            continue
+        hit["rev_cloud"] = r["rev"]
+        n += 1
+    print(f"[{tag}] cloud app: game-i figure on {n} banner(s)" + (f"; not matched: {spare}" if spare else ""))
+
+
 def attach_rank_series(apid, banners, tag=None):
     """Per-banner daily iOS top-grossing rank across each run, stitched from the
     monthly feeds and aligned to the banner's start date (index 0 = start day).
@@ -874,6 +928,7 @@ def main():
                 except Exception as e:
                     print(f"[{tag}] FAILED: {e} — keeping the previous data", file=sys.stderr)
                     continue
+        cloud_banners(tag, banners)
         out = {
             "game": tag,
             "name": meta["name"],
