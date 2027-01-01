@@ -4,9 +4,9 @@
    "game": "zzz",
    "name": "Zenless Zone Zero",
    "jp": "ゼンレスゾーンゼロ",
-   "count": 42,
-   "total_oku": 238.9,
-   "updated": "2026-12-31T21:58:46Z",
+   "count": 43,
+   "total_oku": 240.5,
+   "updated": "2027-01-01T17:22:09Z",
    "icon": "icons/games/zzz.png"
   },
   {
@@ -14,8 +14,8 @@
    "name": "Honkai: Star Rail",
    "jp": "崩壊：スターレイル",
    "count": 66,
-   "total_oku": 841.5,
-   "updated": "2026-12-31T21:59:07Z",
+   "total_oku": 842.2,
+   "updated": "2027-01-01T17:22:30Z",
    "icon": "icons/games/hsr.png"
   },
   {
@@ -23,8 +23,8 @@
    "name": "Wuthering Waves",
    "jp": "鳴潮",
    "count": 46,
-   "total_oku": 169.7,
-   "updated": "2026-12-31T21:59:25Z",
+   "total_oku": 170.1,
+   "updated": "2027-01-01T17:22:49Z",
    "icon": "icons/games/wuwa.png"
   },
   {
@@ -32,8 +32,8 @@
    "name": "Genshin Impact",
    "jp": "原神",
    "count": 110,
-   "total_oku": 1133.8,
-   "updated": "2026-12-31T21:59:48Z",
+   "total_oku": 1134.7,
+   "updated": "2027-01-01T17:23:13Z",
    "icon": "icons/games/genshin.png"
   },
   {
@@ -42,7 +42,7 @@
    "jp": "アークナイツ：エンドフィールド",
    "count": 18,
    "total_oku": 49.0,
-   "updated": "2026-12-31T22:00:02Z",
+   "updated": "2027-01-01T17:23:28Z",
    "icon": "icons/games/endfield.png"
   },
   {
@@ -50,8 +50,8 @@
    "name": "Neverness to Everness",
    "jp": "NTE： Neverness to Everness",
    "count": 13,
-   "total_oku": 36.8,
-   "updated": "2026-12-31T22:00:15Z",
+   "total_oku": 37.0,
+   "updated": "2027-01-01T17:23:41Z",
    "icon": "icons/games/nte.png"
   },
   {
@@ -60,7 +60,7 @@
    "jp": "ステラソラ",
    "count": 26,
    "total_oku": 5.5,
-   "updated": "2026-12-31T22:02:33Z",
+   "updated": "2027-01-01T17:25:55Z",
    "icon": "icons/games/stellasora.png"
   },
   {
@@ -69,7 +69,7 @@
    "jp": "カオスゼロナイトメア",
    "count": 21,
    "total_oku": 18.2,
-   "updated": "2026-12-31T22:04:05Z",
+   "updated": "2027-01-01T17:27:41Z",
    "icon": "icons/games/czn.png"
   },
   {
@@ -77,8 +77,8 @@
    "name": "Love and Deepspace",
    "jp": "恋と深空",
    "count": 86,
-   "total_oku": 110.3,
-   "updated": "2026-12-31T22:06:27Z",
+   "total_oku": 110.5,
+   "updated": "2027-01-01T17:29:49Z",
    "icon": "icons/games/lads.png"
   },
   {
@@ -87,7 +87,7 @@
    "jp": "アズールプロミリア",
    "count": 2,
    "total_oku": 1.5,
-   "updated": "2026-12-31T22:06:39Z",
+   "updated": "2027-01-01T17:30:02Z",
    "icon": "icons/games/azurp.png"
   },
   {
@@ -95,8 +95,8 @@
    "name": "Silver Palace",
    "jp": "白銀の城",
    "count": 1,
-   "total_oku": 4.2,
-   "updated": "2026-12-31T22:06:45Z",
+   "total_oku": 4.9,
+   "updated": "2027-01-01T17:30:08Z",
    "icon": "icons/games/silverpalace.png"
   },
   {
@@ -104,8 +104,8 @@
    "name": "Umamusume: Pretty Derby",
    "jp": "ウマ娘 プリティーダービー",
    "count": 224,
-   "total_oku": 2826.0,
-   "updated": "2026-12-31T22:07:10Z",
+   "total_oku": 2828.9,
+   "updated": "2027-01-01T17:30:35Z",
    "icon": "icons/games/uma.png"
   }
  ]
