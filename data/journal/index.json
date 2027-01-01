@@ -1,6 +1,46 @@
 {
- "built": "2026-12-28",
+ "built": "2027-01-01",
  "issues": [
+  {
+   "ym": "2026-12",
+   "number": 76,
+   "cover": {
+    "label": "Tsaritsa & Danica",
+    "tag": "genshin",
+    "game": "Genshin Impact",
+    "img": "https://upload-os-bbs.hoyolab.com/upload/2026/12/11/9ca435e9a097c5f7726222b88f8e5ccd_1091326230492386308.jpg",
+    "face": [
+     47.2,
+     25.6
+    ],
+    "art": null,
+    "art_face": null,
+    "color": "#7fc8e0",
+    "rev_month": 5.6481,
+    "rerun": false
+   },
+   "headline": null,
+   "zl": false,
+   "zl_pending": true,
+   "gcover": null,
+   "ghead": null,
+   "zl_total": null,
+   "games": [
+    "hsr",
+    "zzz",
+    "genshin",
+    "wuwa",
+    "nte",
+    "endfield",
+    "uma",
+    "silverpalace",
+    "azurp",
+    "lads",
+    "czn",
+    "stellasora"
+   ],
+   "written": false
+  },
   {
    "ym": "2026-11",
    "number": 75,

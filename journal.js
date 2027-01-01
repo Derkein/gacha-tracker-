@@ -485,9 +485,9 @@ function globalChart(f){
 const pctOf = m => m && !m.break && m.same_prev>0 ? (m.same/m.same_prev-1)*100 : null;
 function yearPhrase(m, ym){
   if(!m || m.year_n<3) return "";
-  const y=ym.slice(0,4);
-  if(m.year_rank===1) return `its best month of ${y} so far`;
-  if(m.year_rank===m.year_n) return `its worst month of ${y} so far`;
+  const y=ym.slice(0,4), yEnd=ym.slice(5)==="12" ? "" : " so far";        // December closes the year
+  if(m.year_rank===1) return `its best month of ${y}${yEnd}`;
+  if(m.year_rank===m.year_n) return `its worst month of ${y}${yEnd}`;
   return `${ord(m.year_rank)} of ${m.year_n} months in ${y}`;
 }
 function marketCopy(f){
@@ -790,7 +790,7 @@ function render(iss, focus){
   const newer=idx[at-1], older=idx[at+1];
   const c=(GL ? f.gcover||f.cover : f.cover)||{};
   const lines=nt.coverlines||(GL?autoCoverLinesGL(f):autoCoverLines(f));
-  const head=nt.headline||(GL ? glHead(f.gcover, f.ym) : c.label?`${c.label} leads the month's openings`:monthName(f.ym));
+  const head=nt.headline||(GL ? glHead(f.gcover, f.ym) : c.label?`${c.label} ${vb(c.label,"leads","lead")} the month's openings`:monthName(f.ym));
   const games=gameOrder(f);
   const toc=games.map(g=>`<a href="#${f.ym}/${g.tag}" style="--acc:${GAME_ACCENT[g.tag]}"><img src="${g.icon}" alt=""><span>${esc(SHORT[g.tag])}</span></a>`).join("");
   const letter=(nt.letter||[]).map(t=>`<p>${t}</p>`).join("");

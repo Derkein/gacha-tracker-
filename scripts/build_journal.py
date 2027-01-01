@@ -67,11 +67,13 @@ async (tag) => {
   const ver = b => { try { return versionOf(b); } catch (e) { return null; } };
   const g = (state.qimai && state.qimai.games && state.qimai.games[tag]) || null;
   const real = state.data.banners.filter(b => !b._synthetic && !b.pending);
+  // among real banners only: the tracker's b._rank also counts its "No banner" gap rows (87th of 86)
+  const byRev = [...real].sort((a, b) => b.rev - a.rev);
   const banners = real.map(b => {
     const qm = bannerQimai(b), cn = (typeof cnRunSeries === "function" && cnRunSeries(b)) || [];
     return { i: b._i, name: b.name, en: b.en || "", agents: b.agents || [], leads: b.leads || [],
       rerun: !!b.rerun, ongoing: !!b.ongoing, start: b.start, end: b.end, rev: b.rev,
-      rank: b._rank, year: b.year, yrank: b.yrank, ytot: b.ytot, version: ver(b),
+      rank: byRev.indexOf(b) + 1, year: b.year, yrank: b.yrank, ytot: b.ytot, version: ver(b),
       img: b.banner_img || "", icons: b.icons || [], color: barColor(b),
       // the art's face point (the Compare collage's own lookup: manual override, else the detector's)
       face: (() => { const f = typeof cmpFace === "function" && cmpFace(tag, b.name, b.banner_img); return f ? [f.x, f.y] : null; })(),
