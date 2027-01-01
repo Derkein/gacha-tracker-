@@ -654,20 +654,38 @@
    "_rough": true
   },
   "2026-11": {
-   "hsr": 57050000,
-   "genshin": 37982500,
-   "arknights": 34542500,
-   "fgo": 26305000,
-   "lads": 19415000,
-   "wuwa": 12452500,
-   "uma": 10582500,
-   "endfield": 9364500,
-   "zzz": 7439000,
-   "nte": 5400000,
-   "czn": 4522500,
-   "bluearchive": 3642500,
-   "azurp": 2012500,
-   "stellasora": 655000,
+   "hsr": 57322500,
+   "genshin": 38095000,
+   "arknights": 34682500,
+   "fgo": 27857500,
+   "lads": 19492500,
+   "wuwa": 12642500,
+   "uma": 11072500,
+   "endfield": 9317000,
+   "zzz": 8429000,
+   "nte": 5455000,
+   "czn": 4672500,
+   "bluearchive": 3772500,
+   "azurp": 2142500,
+   "stellasora": 675000,
+   "_rough": true
+  },
+  "2026-12": {
+   "genshin": 94072500,
+   "zzz": 46335000,
+   "lads": 28820000,
+   "fgo": 27675000,
+   "hsr": 19707500,
+   "silverpalace": 15042500,
+   "wuwa": 12895000,
+   "uma": 10730000,
+   "arknights": 10280000,
+   "azurp": 5870000,
+   "nte": 4150000,
+   "endfield": 3314000,
+   "bluearchive": 2768500,
+   "czn": 2697500,
+   "stellasora": 535000,
    "_rough": true
   }
  },
@@ -675,7 +693,8 @@
   "czn": "Sensor Tower via revenue.ennead.cc (GLOBAL + CN apps, summed)",
   "stellasora": "Sensor Tower via revenue.ennead.cc (JP + GLOBAL + KR + HK + CN apps, summed)",
   "lads": "Sensor Tower via revenue.ennead.cc (JP + GLOBAL + KR + HK/TW/MO + CN apps, summed; CN = iOS only); from Sep 2026 the published report's COMBINED figure, which includes its CN Android estimate",
-  "azurp": "Sensor Tower via revenue.ennead.cc (COMBINED: JP + KR + TW + CN; no global server yet)"
+  "azurp": "Sensor Tower via revenue.ennead.cc (COMBINED: JP + KR + TW + CN; no global server yet)",
+  "silverpalace": "Sensor Tower via revenue.ennead.cc (COMBINED: GLOBAL + CN, CN incl. its Android estimate); launched Dec 14, 2026"
  },
  "month_notes": {}
 }
